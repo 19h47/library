@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T09:20:59+00:00\n"
+"POT-Creation-Date: 2026-12-12T09:27:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: library\n"
@@ -21,11 +21,11 @@ msgstr ""
 #: app/class-page.php:148
 #: app/class-page.php:364
 #: app/class-page.php:365
-#: app/partials/library-app.php:52
-#: app/partials/library-app.php:71
-#: app/partials/library-app.php:169
-#: app/partials/library-app.php:621
-#: app/partials/library-app.php:890
+#: app/partials/library-app.php:74
+#: app/partials/library-app.php:93
+#: app/partials/library-app.php:191
+#: app/partials/library-app.php:640
+#: app/partials/library-app.php:909
 msgid "Library"
 msgstr ""
 
@@ -53,8 +53,8 @@ msgstr ""
 #: admin/class-achievements-page.php:71
 #: admin/partials/library-achievements.php:20
 #: app/class-page.php:334
-#: app/partials/library-app.php:350
-#: app/partials/library-app.php:562
+#: app/partials/library-app.php:369
+#: app/partials/library-app.php:581
 msgid "Achievements"
 msgstr ""
 
@@ -64,9 +64,9 @@ msgstr ""
 
 #: admin/class-books-list.php:90
 #: app/components/book-fields.php:23
-#: app/partials/library-app.php:404
-#: app/partials/library-app.php:422
-#: app/partials/library-app.php:813
+#: app/partials/library-app.php:423
+#: app/partials/library-app.php:441
+#: app/partials/library-app.php:832
 msgid "Authors"
 msgstr ""
 
@@ -122,7 +122,7 @@ msgstr ""
 
 #: admin/class-books-list.php:416
 #: admin/class-metaboxes.php:217
-#: app/partials/library-app.php:170
+#: app/partials/library-app.php:192
 msgid "My shelves"
 msgstr ""
 
@@ -191,7 +191,7 @@ msgstr ""
 #: admin/class-dashboard.php:285
 #: admin/class-dashboard.php:379
 #: app/components/partial-date.php:69
-#: app/partials/library-app.php:260
+#: app/partials/library-app.php:281
 msgid "Year"
 msgstr ""
 
@@ -206,7 +206,7 @@ msgstr ""
 #: admin/class-dashboard.php:288
 #: app/components/partial-date.php:31
 #: app/components/partial-date.php:64
-#: app/partials/library-app.php:261
+#: app/partials/library-app.php:282
 msgid "Month"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgid "Average rating by year read"
 msgstr ""
 
 #: admin/class-dashboard.php:380
-#: app/partials/library-app.php:552
+#: app/partials/library-app.php:571
 msgid "Average rating"
 msgstr ""
 
@@ -297,7 +297,7 @@ msgid "The ISBN was not saved. %s"
 msgstr ""
 
 #: admin/class-metaboxes.php:298
-#: includes/class-rest-api.php:778
+#: includes/class-rest-api.php:789
 msgid "A book you have read stays on your shelves. Mark it as not kept instead."
 msgstr ""
 
@@ -460,8 +460,8 @@ msgstr[1] ""
 
 #: admin/partials/library-achievements.php:27
 #: admin/partials/library-dashboard-achievements.php:37
-#: app/partials/library-app.php:137
-#: app/partials/library-app.php:343
+#: app/partials/library-app.php:159
+#: app/partials/library-app.php:362
 msgid "Close to it"
 msgstr ""
 
@@ -509,7 +509,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/partials/library-dashboard-idea.php:24
-#: includes/class-rest-api.php:1316
+#: includes/class-rest-api.php:1329
 msgid "No book to read."
 msgstr ""
 
@@ -621,12 +621,12 @@ msgid "Start of the reading"
 msgstr ""
 
 #: admin/partials/library-reading.php:40
-#: app/partials/library-app.php:1014
+#: app/partials/library-app.php:1033
 msgid "Remove this reading"
 msgstr ""
 
 #: admin/partials/library-shelf.php:32
-#: app/partials/library-app.php:622
+#: app/partials/library-app.php:641
 #: app/js/lib/book-lines.js:106
 msgid "On none of my shelves"
 msgstr ""
@@ -636,12 +636,12 @@ msgid "Not kept: read but not in my library. To buy: not in my library yet. The 
 msgstr ""
 
 #: admin/partials/library-shelf.php:62
-#: app/partials/library-app.php:635
+#: app/partials/library-app.php:654
 msgid "Started"
 msgstr ""
 
 #: admin/partials/library-shelf.php:84
-#: app/partials/library-app.php:657
+#: app/partials/library-app.php:676
 msgid "Add a reading"
 msgstr ""
 
@@ -669,7 +669,7 @@ msgid "Idea"
 msgstr ""
 
 #: app/class-page.php:335
-#: app/partials/library-app.php:439
+#: app/partials/library-app.php:458
 #: app/js/bricks/library-nav.js:52
 msgid "To buy"
 msgstr ""
@@ -745,7 +745,7 @@ msgstr ""
 
 #: app/components/partial-date.php:30
 #: app/components/partial-date.php:56
-#: app/partials/library-app.php:262
+#: app/partials/library-app.php:283
 msgid "Day"
 msgstr ""
 
@@ -803,12 +803,22 @@ msgstr ""
 msgid "Try"
 msgstr ""
 
-#: app/partials/library-app.php:119
+#: app/partials/library-app.php:50
+msgid "Any rating"
+msgstr ""
+
+#. translators: %s: rating out of 10, e.g. 8/10.
+#: app/partials/library-app.php:57
+#, php-format
+msgid "%s or more"
+msgstr ""
+
+#: app/partials/library-app.php:141
 msgid "Latest readings"
 msgstr ""
 
-#: app/partials/library-app.php:146
-#: app/partials/library-app.php:222
+#: app/partials/library-app.php:168
+#: app/partials/library-app.php:245
 #: app/js/bricks/library-api.js:273
 #: app/js/bricks/library-book.js:40
 #: app/js/bricks/library-recap.js:262
@@ -817,217 +827,217 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: app/partials/library-app.php:158
+#: app/partials/library-app.php:180
 msgid "Reading state"
 msgstr ""
 
-#: app/partials/library-app.php:161
+#: app/partials/library-app.php:183
 #: includes/class-shelf.php:101
 #: app/js/bricks/library-volumes.js:107
 #: app/js/lib/book-lines.js:127
 msgid "Read"
 msgstr ""
 
-#: app/partials/library-app.php:162
+#: app/partials/library-app.php:184
 #: app/js/lib/book-lines.js:138
 msgid "To read"
 msgstr ""
 
-#: app/partials/library-app.php:191
+#: app/partials/library-app.php:214
 msgid "Order"
 msgstr ""
 
-#: app/partials/library-app.php:193
+#: app/partials/library-app.php:216
 msgid "Latest added"
 msgstr ""
 
-#: app/partials/library-app.php:194
-#: app/partials/library-app.php:804
+#: app/partials/library-app.php:217
+#: app/partials/library-app.php:823
 msgid "Title"
 msgstr ""
 
-#: app/partials/library-app.php:196
+#: app/partials/library-app.php:219
 msgid "Latest read"
 msgstr ""
 
-#: app/partials/library-app.php:201
+#: app/partials/library-app.php:224
 msgid "Reading order"
 msgstr ""
 
-#: app/partials/library-app.php:224
-#: app/partials/library-app.php:258
+#: app/partials/library-app.php:247
+#: app/partials/library-app.php:279
 #: app/js/bricks/library-nav.js:48
 msgid "Calendar"
 msgstr ""
 
-#: app/partials/library-app.php:283
+#: app/partials/library-app.php:302
 msgid "Before"
 msgstr ""
 
-#: app/partials/library-app.php:285
+#: app/partials/library-app.php:304
 #: app/js/bricks/library-calendar.js:343
 msgid "Up"
 msgstr ""
 
-#: app/partials/library-app.php:286
+#: app/partials/library-app.php:305
 msgid "After"
 msgstr ""
 
-#: app/partials/library-app.php:306
+#: app/partials/library-app.php:325
 #: includes/class-shelf.php:94
 msgid "Readings"
 msgstr ""
 
-#: app/partials/library-app.php:307
+#: app/partials/library-app.php:326
 #: includes/class-meta.php:136
 msgid "Pages"
 msgstr ""
 
-#: app/partials/library-app.php:320
+#: app/partials/library-app.php:339
 msgid "No book finished that day."
 msgstr ""
 
-#: app/partials/library-app.php:411
+#: app/partials/library-app.php:430
 msgid "Publisher:"
 msgstr ""
 
-#: app/partials/library-app.php:416
+#: app/partials/library-app.php:435
 msgid "Collection:"
 msgstr ""
 
-#: app/partials/library-app.php:421
+#: app/partials/library-app.php:440
 msgid "Collections"
 msgstr ""
 
-#: app/partials/library-app.php:481
+#: app/partials/library-app.php:500
 msgid "A year of reading"
 msgstr ""
 
-#: app/partials/library-app.php:488
+#: app/partials/library-app.php:507
 #: includes/class-taxonomies.php:630
 msgid "Books read"
 msgstr ""
 
-#: app/partials/library-app.php:495
+#: app/partials/library-app.php:514
 msgid "Pages read"
 msgstr ""
 
-#: app/partials/library-app.php:503
+#: app/partials/library-app.php:522
 msgid "Month by month"
 msgstr ""
 
-#: app/partials/library-app.php:513
+#: app/partials/library-app.php:532
 msgid "Day by day"
 msgstr ""
 
-#: app/partials/library-app.php:525
+#: app/partials/library-app.php:544
 msgid "Read the most"
 msgstr ""
 
-#: app/partials/library-app.php:530
+#: app/partials/library-app.php:549
 #: includes/class-achievement-family.php:40
 msgid "Discoveries"
 msgstr ""
 
-#: app/partials/library-app.php:550
+#: app/partials/library-app.php:569
 msgid "Favourites"
 msgstr ""
 
-#: app/partials/library-app.php:557
+#: app/partials/library-app.php:576
 msgid "Records"
 msgstr ""
 
-#: app/partials/library-app.php:568
+#: app/partials/library-app.php:587
 msgid "The pile"
 msgstr ""
 
-#: app/partials/library-app.php:577
+#: app/partials/library-app.php:596
 msgid "Other years"
 msgstr ""
 
-#: app/partials/library-app.php:615
+#: app/partials/library-app.php:634
 msgctxt "a reading"
 msgid "Abandon"
 msgstr ""
 
-#: app/partials/library-app.php:661
+#: app/partials/library-app.php:680
 msgid "Add a reading with an unknown date"
 msgstr ""
 
-#: app/partials/library-app.php:699
+#: app/partials/library-app.php:718
 msgid "Photograph my copy"
 msgstr ""
 
-#: app/partials/library-app.php:700
+#: app/partials/library-app.php:719
 msgid "Remove the photo of my copy"
 msgstr ""
 
-#: app/partials/library-app.php:733
+#: app/partials/library-app.php:752
 msgid "Dashboard"
 msgstr ""
 
-#: app/partials/library-app.php:734
+#: app/partials/library-app.php:753
 msgid "Top"
 msgstr ""
 
-#: app/partials/library-app.php:752
+#: app/partials/library-app.php:771
 msgid "Dark theme"
 msgstr ""
 
-#: app/partials/library-app.php:753
+#: app/partials/library-app.php:772
 msgid "Light or dark theme"
 msgstr ""
 
-#: app/partials/library-app.php:785
+#: app/partials/library-app.php:804
 msgid "Choose a cover"
 msgstr ""
 
-#: app/partials/library-app.php:786
+#: app/partials/library-app.php:805
 msgid "Remove the cover"
 msgstr ""
 
-#: app/partials/library-app.php:826
+#: app/partials/library-app.php:845
 msgid "Role"
 msgstr ""
 
-#: app/partials/library-app.php:827
+#: app/partials/library-app.php:846
 msgid "Add a person"
 msgstr ""
 
-#: app/partials/library-app.php:861
+#: app/partials/library-app.php:880
 msgid "Collection"
 msgstr ""
 
-#: app/partials/library-app.php:878
+#: app/partials/library-app.php:897
 msgid "Choose a form"
 msgstr ""
 
-#: app/partials/library-app.php:903
+#: app/partials/library-app.php:922
 msgid "More details"
 msgstr ""
 
-#: app/partials/library-app.php:937
-#: app/partials/library-app.php:948
+#: app/partials/library-app.php:956
+#: app/partials/library-app.php:967
 msgid "Add a language"
 msgstr ""
 
-#: app/partials/library-app.php:972
+#: app/partials/library-app.php:991
 msgid "Excerpt"
 msgstr ""
 
-#: app/partials/library-app.php:986
+#: app/partials/library-app.php:1005
 msgid "Saving…"
 msgstr ""
 
-#: app/partials/library-app.php:986
+#: app/partials/library-app.php:1005
 msgid "Save"
 msgstr ""
 
-#: app/partials/library-app.php:990
+#: app/partials/library-app.php:1009
 msgid "Edit in the dashboard"
 msgstr ""
 
-#: app/partials/library-app.php:1045
+#: app/partials/library-app.php:1064
 msgid "Remove this person"
 msgstr ""
 
@@ -2031,105 +2041,108 @@ msgstr ""
 msgid "Number of months per page."
 msgstr ""
 
-#: includes/class-rest-api.php:358
-#: includes/class-rest-api.php:409
-msgid "Term IDs of forms: only the readings of the books of one of them; all of them, none given."
-msgstr ""
-
-#: includes/class-rest-api.php:376
+#: includes/class-rest-api.php:370
 #: includes/class-rest-schemas.php:472
 msgid "Position in the week's list of ideas, 0 for the idea of the week."
 msgstr ""
 
-#: includes/class-rest-api.php:404
+#: includes/class-rest-api.php:398
 #: includes/class-rest-schemas.php:502
 msgid "Year of the calendar."
 msgstr ""
 
-#: includes/class-rest-api.php:427
+#: includes/class-rest-api.php:415
 #: includes/class-rest-schemas.php:536
 msgid "Year of the recap."
 msgstr ""
 
-#: includes/class-rest-api.php:444
+#: includes/class-rest-api.php:432
 msgid "Term ID of the series, or of the cycle."
 msgstr ""
 
-#: includes/class-rest-api.php:461
+#: includes/class-rest-api.php:449
 msgid "Term ID of the collection, or of the publisher."
 msgstr ""
 
-#: includes/class-rest-api.php:478
+#: includes/class-rest-api.php:466
 msgid "Term ID of the person, or of one of their other names."
 msgstr ""
 
-#: includes/class-rest-api.php:503
+#: includes/class-rest-api.php:491
 #: includes/class-rest-schemas.php:376
 msgid "Title of the book."
 msgstr ""
 
-#: includes/class-rest-api.php:512
+#: includes/class-rest-api.php:500
 #: includes/class-rest-schemas.php:377
 msgid "Summary of the book in a few words, its excerpt."
 msgstr ""
 
-#: includes/class-rest-api.php:517
+#: includes/class-rest-api.php:505
 #: includes/class-rest-schemas.php:380
 msgid "People of the book, by their name or another one, each with its role, such as colorist; a name not found adds a person."
 msgstr ""
 
-#: includes/class-rest-api.php:523
+#: includes/class-rest-api.php:511
 #: includes/class-rest-schemas.php:383
 msgid "Name of the publisher; a name not found adds a publisher."
 msgstr ""
 
-#: includes/class-rest-api.php:528
+#: includes/class-rest-api.php:516
 #: includes/class-rest-schemas.php:384
 msgid "Collection, under the publisher and sent with it, a sub-collection after its collection, separated with commas, such as “Folio, Science-fiction”; a name not found adds a collection."
 msgstr ""
 
-#: includes/class-rest-api.php:533
+#: includes/class-rest-api.php:521
 #: includes/class-rest-schemas.php:385
 msgid "Series, after its cycles, separated with commas, such as “Star Wars, Young Jedi Knights”; a name not found adds a series, or a cycle."
 msgstr ""
 
-#: includes/class-rest-api.php:538
+#: includes/class-rest-api.php:526
 #: includes/class-rest-schemas.php:386
 msgid "Term IDs of the original languages."
 msgstr ""
 
-#: includes/class-rest-api.php:544
+#: includes/class-rest-api.php:532
 #: includes/class-rest-schemas.php:387
 msgid "Term ID of the form, such as a novel or a comic."
 msgstr ""
 
-#: includes/class-rest-api.php:549
+#: includes/class-rest-api.php:537
 msgid "ID of the image uploaded as the cover, 0 for none."
 msgstr ""
 
-#: includes/class-rest-api.php:554
+#: includes/class-rest-api.php:542
 #: includes/class-rest-schemas.php:388
 msgid "Book meta by their names, without the prefix of their keys, such as isbn, as the book form saves them."
 msgstr ""
 
-#: includes/class-rest-api.php:565
+#: includes/class-rest-api.php:553
 msgid "The shelf of the current user to put the book on, and their copy of it, as the shelf endpoint accepts them."
 msgstr ""
 
-#: includes/class-rest-api.php:593
+#: includes/class-rest-api.php:581
 msgid "No book has this ID."
 msgstr ""
 
-#: includes/class-rest-api.php:694
+#: includes/class-rest-api.php:682
 #: app/js/components/catalogue-status.js:76
 msgid "The catalogue of the BnF has no book of this ISBN."
 msgstr ""
 
-#: includes/class-rest-api.php:755
+#: includes/class-rest-api.php:743
+msgid "Term IDs of forms: only the readings of the books of one of them; all of them, none given."
+msgstr ""
+
+#: includes/class-rest-api.php:749
+msgid "Rating out of 10: only the readings rated it or more; all of them, rated or not, none given."
+msgstr ""
+
+#: includes/class-rest-api.php:766
 msgid "The shelf to put the book on for the current user: in-library, not-kept or to-buy."
 msgstr ""
 
-#: includes/class-rest-api.php:924
+#: includes/class-rest-api.php:935
 msgid "No photo was sent, in the file field."
 msgstr ""
 
@@ -3265,7 +3278,7 @@ msgid "The books could not be loaded."
 msgstr ""
 
 #: app/js/lib/behaviors.js:45
-#: app/js/lib/store.js:1164
+#: app/js/lib/store.js:1195
 msgid "No book found."
 msgstr ""
 
@@ -3330,14 +3343,14 @@ msgid_plural "%s other authors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/js/lib/store.js:867
+#: app/js/lib/store.js:898
 msgid "Reading undone."
 msgstr ""
 
-#: app/js/lib/store.js:880
+#: app/js/lib/store.js:911
 msgid "Reading saved."
 msgstr ""
 
-#: app/js/lib/store.js:881
+#: app/js/lib/store.js:912
 msgid "Undo"
 msgstr ""

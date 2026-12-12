@@ -89,6 +89,7 @@ import {
  * @property {string}                 read         The read state of the books shown: "", "yes", "no" or "progress".
  * @property {string}                 shelf        The shelf of the books shown: "" for any of the reader, or a status.
  * @property {string[]}               forms        The term IDs of the forms of the books and the readings shown, none for any.
+ * @property {string}                 rating       The lowest rating of the books and the readings shown, out of 10, "" for any.
  * @property {string}                 sort         The order of the books, "" for the latest added.
  * @property {boolean}                covers       Whether the lists of books show as a grid of their covers.
  * @property {string}                 view         The view shown, none until the router shows the one of the URL.
@@ -123,6 +124,7 @@ const SAVED = [
 	'read',
 	'shelf',
 	'forms',
+	'rating',
 	'sort',
 	'covers',
 ];
@@ -130,9 +132,11 @@ const SAVED = [
 const STATUSES = statuses.split( ',' );
 // The orders of the books besides the latest added, as the API names them: by title from A, the others highest or latest first.
 const SORTS = [ 'title', 'rating', 'read' ];
-// The filters of the books, none chosen, and their order: see load(). The forms filter the readings of the diary too.
-const NO_FILTERS = { read: '', shelf: '', forms: [], sort: '' };
+// The filters of the books, none chosen, and their order: see load().
+const NO_FILTERS = { read: '', shelf: '', forms: [], rating: '', sort: '' };
 const FILTERS = Object.keys( NO_FILTERS );
+// The filters of the books that filter the readings of the diary and of its calendar too.
+const READING_FILTERS = [ 'forms', 'rating' ];
 // Every form, which the config gives separated with commas, by term ID.
 const FORMS = forms.split( ',' );
 // The page of a book, opened from its card, its cover or a link.
@@ -174,7 +178,7 @@ const darkQuery = matchMedia( '(prefers-color-scheme: dark)' );
  * What localStorage holds, checked: anything else falls back. The theme chosen is the one the theme script read from
  * it before the first paint, on <html data-theme>.
  *
- * @return {Pick<State, 'theme'|'themeChosen'|'read'|'shelf'|'forms'|'sort'|'covers'>} What it holds.
+ * @return {Pick<State, 'theme'|'themeChosen'|'read'|'shelf'|'forms'|'rating'|'sort'|'covers'>} What it holds.
  */
 function load() {
 	let saved = null;
@@ -201,10 +205,30 @@ function load() {
 		forms: Array.isArray( saved?.forms )
 			? FORMS.filter( ( form ) => saved.forms.includes( form ) )
 			: [],
+		// "" for any, or the lowest rating of the books shown, out of 10, such as 8.
+		rating: isRating( saved?.rating ) ? saved.rating : '',
 		// "" for the latest added, or one of SORTS.
 		sort: SORTS.includes( saved?.sort ) ? saved.sort : '',
 		covers: true === saved?.covers,
 	};
+}
+
+/**
+ * Whether `value` is a rating, out of 10, as a string: from 1 to 10, by half points.
+ *
+ * @param {unknown} value The value.
+ * @return {boolean} Whether it is one.
+ */
+function isRating( value ) {
+	const rating = Number( value );
+
+	return (
+		'string' === typeof value &&
+		'' !== value &&
+		rating >= 1 &&
+		rating <= 10 &&
+		Number.isInteger( rating * 2 )
+	);
 }
 
 /**
@@ -236,16 +260,19 @@ export function isHome( state ) {
 }
 
 /**
- * The search sent to the API: the query, and the read state as the keyword read:, or the reading in progress as progress:.
+ * The search sent to the API: the query, the read state as the keyword read:, or the reading in progress as progress:,
+ * and the lowest rating as rating:.
  *
- * @param {State} state The state, its query and its read state.
+ * @param {State} state The state, its query, its read state and its rating.
  * @return {string} The search.
  */
-function searchOf( { query, read } ) {
+function searchOf( { query, read, rating } ) {
 	const keyword =
 		'progress' === read ? 'progress:yes' : read && `read:${ read }`;
 
-	return [ query.trim(), keyword ].filter( Boolean ).join( ' ' );
+	return [ query.trim(), keyword, rating && `rating:${ rating }` ]
+		.filter( Boolean )
+		.join( ' ' );
 }
 
 /**
@@ -514,7 +541,7 @@ class LibraryStore extends Store {
 
 	/**
 	 * A filter of the books, or their order, one of FILTERS, "" or none for none: the books found load again, and the
-	 * diary loaded, as the forms change.
+	 * diary and the calendar loaded, as one of READING_FILTERS changes.
 	 *
 	 * @param {string}          filter The filter.
 	 * @param {string|string[]} value  Its value, "" for none; the values of the forms, none for any.
@@ -527,13 +554,17 @@ class LibraryStore extends Store {
 		this.set( ( state ) => ( { ...state, [ filter ]: value } ) );
 		this.#fetchList( 'search' );
 
+		if ( ! READING_FILTERS.includes( filter ) ) {
+			return;
+		}
+
 		const { diary, calendar: days } = this.get();
 
-		if ( 'forms' === filter && ( diary.page || diary.loading ) ) {
+		if ( diary.page || diary.loading ) {
 			this.#fetchDiary( 1 );
 		}
 
-		if ( 'forms' === filter && ( days.loaded || days.loading ) ) {
+		if ( days.loaded || days.loading ) {
 			this.#fetchCalendar();
 		}
 	}
@@ -1429,7 +1460,7 @@ class LibraryStore extends Store {
 	}
 
 	/**
-	 * A page of the diary, of the forms chosen, with the books of its readings. `fresh`, they load all, as the page
+	 * A page of the diary, of the forms and the rating chosen, with the books of its readings. `fresh`, they load all, as the page
 	 * preloads them the first time, rather than the ones not loaded yet.
 	 *
 	 * @param {number}      number           The page, from 1.
@@ -1439,9 +1470,12 @@ class LibraryStore extends Store {
 	 * @return {Promise<{months: Month[], total: number, pages: number}>} Its months, how many readings in all, and how many pages.
 	 */
 	async #fetchReadings( number, { fresh = false, signal } = {} ) {
-		const readings = await api.getReadings( number, this.get().forms, {
-			signal,
-		} );
+		const { forms: chosen, rating } = this.get();
+		const readings = await api.getReadings(
+			number,
+			{ forms: chosen, rating },
+			{ signal }
+		);
 
 		await this.#fetchBooks(
 			readings.months.flatMap( ( { readings: items } ) =>
@@ -1594,19 +1628,21 @@ class LibraryStore extends Store {
 	}
 
 	/**
-	 * The days of reading of the year of the calendar, of the forms chosen, with the books finished on them.
+	 * The days of reading of the year of the calendar, of the forms and the rating chosen, with the books finished on them.
 	 * Another year cancels the one loading.
 	 *
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchCalendar() {
 		const signal = this.#signal( 'calendar' );
-		const { calendar: current, forms: chosen } = this.get();
+		const { calendar: current, forms: chosen, rating } = this.get();
 
 		return this.#request( 'calendar', async () => {
-			const loaded = await api.getCalendar( current.year, chosen, {
-				signal,
-			} );
+			const loaded = await api.getCalendar(
+				current.year,
+				{ forms: chosen, rating },
+				{ signal }
+			);
 
 			await this.#fetchBooks(
 				[ ...new Set( Object.values( loaded.ends ).flat() ) ],
@@ -1627,10 +1663,10 @@ class LibraryStore extends Store {
 		const { year } = this.get().recap;
 
 		return this.#request( 'recap', async () => {
-			// Its days, of every form, are the ones of its calendar.
+			// Its days, of every form and every rating, are the ones of its calendar.
 			const [ loaded, days ] = await Promise.all( [
 				api.getRecap( year, { signal } ),
-				api.getCalendar( year, [], { signal } ),
+				api.getCalendar( year, {}, { signal } ),
 			] );
 
 			await this.#fetchBooks( loaded.books, { signal } );

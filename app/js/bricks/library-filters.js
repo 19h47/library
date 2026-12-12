@@ -88,9 +88,10 @@ class LibraryFiltersElement extends Brick {
 					} );
 				}
 			),
-			// Its filters hide while they would find nothing whatever the forms, such as a month without readings.
+			// Its filters hide while they would find nothing whatever the forms, such as a month without readings; those
+			// of a library without forms, which has no filter of the forms, show.
 			store.select( FORM_COUNTS[ list ], ( counts ) => {
-				if ( counts ) {
+				if ( counts && sheetFilters.includes( 'forms' ) ) {
 					$sheet.counts = { forms: counts };
 					this.hidden = ! Object.values( counts ).some( Boolean );
 				}

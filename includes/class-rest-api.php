@@ -354,13 +354,7 @@ class Rest_API {
 						'maximum'     => 12,
 						'default'     => 3,
 					),
-					'forms'    => array(
-						'description' => __( 'Term IDs of forms: only the readings of the books of one of them; all of them, none given.', 'library' ),
-						'type'        => 'array',
-						'items'       => array( 'type' => 'integer' ),
-						'default'     => array(),
-					),
-				),
+				) + self::get_reading_filter_args(),
 			),
 		);
 
@@ -397,21 +391,15 @@ class Rest_API {
 			'calendars/(?P<year>\d{4})',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Calendar::get_diary_calendar( (int) $request['year'], $request['forms'] ) ),
+				'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Calendar::get_diary_calendar( (int) $request['year'], $request['forms'], $request['rating'] ) ),
 				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
 				'args'                => array(
-					'year'  => array(
+					'year' => array(
 						'description' => __( 'Year of the calendar.', 'library' ),
 						'type'        => 'integer',
 						'minimum'     => 1,
 					),
-					'forms' => array(
-						'description' => __( 'Term IDs of forms: only the readings of the books of one of them; all of them, none given.', 'library' ),
-						'type'        => 'array',
-						'items'       => array( 'type' => 'integer' ),
-						'default'     => array(),
-					),
-				),
+				) + self::get_reading_filter_args(),
 			),
 		);
 
@@ -744,6 +732,29 @@ class Rest_API {
 	}
 
 	/**
+	 * The filters of the readings the routes of the diary and of its calendar take: the forms of their books, and the
+	 * lowest rating, a reading without rating left out with one.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	private static function get_reading_filter_args(): array {
+		return array(
+			'forms'  => array(
+				'description' => __( 'Term IDs of forms: only the readings of the books of one of them; all of them, none given.', 'library' ),
+				'type'        => 'array',
+				'items'       => array( 'type' => 'integer' ),
+				'default'     => array(),
+			),
+			'rating' => array(
+				'description' => __( 'Rating out of 10: only the readings rated it or more; all of them, rated or not, none given.', 'library' ),
+				'type'        => 'number',
+				'minimum'     => Readings::RATING_LIMITS['minimum'],
+				'maximum'     => Readings::RATING_LIMITS['maximum'],
+			),
+		);
+	}
+
+	/**
 	 * What the route of a shelf takes, each optional: where the book goes for the reader, and their copy, by the names of
 	 * Shelf::NAMES, as a book gives them in its shelf.
 	 *
@@ -939,7 +950,8 @@ class Rest_API {
 
 	/**
 	 * The readings by month, latest first, each with the ID of its book: one per read date, so a book read again comes once
-	 * per reading, kept or not; with forms, only those of the books of one of them.
+	 * per reading, kept or not; with forms, only those of the books of one of them; with a rating, only those rated it or
+	 * more.
 	 *
 	 * A page holds whole months, so a month never goes on in the next one; the totals in the X-WP-Total and
 	 * X-WP-TotalPages headers count months, X-Library-Reading-Count the readings of every page.
@@ -950,7 +962,8 @@ class Rest_API {
 	public function get_readings( WP_REST_Request $request ): WP_REST_Response {
 		$per_page = $request['per_page'];
 		$forms    = $request['forms'];
-		$readings = array_filter( Stats::get_readings(), fn( Book $reading ) => ! $forms || array_intersect( $reading->form_ids, $forms ) );
+		$rating   = $request['rating'];
+		$readings = array_filter( Stats::get_readings(), fn( Book $reading ) => ( ! $forms || array_intersect( $reading->form_ids, $forms ) ) && Readings::is_rated_at_least( $reading->rating, $rating ) );
 		$months   = array();
 
 		foreach ( $readings as $reading ) {

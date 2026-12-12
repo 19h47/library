@@ -58,6 +58,18 @@ final class Readings {
 	);
 
 	/**
+	 * Whether `$rating` is `$minimum` or more, as the filter of the ratings keeps a reading: any, rated or not, without a
+	 * minimum; one rated it or more with one.
+	 *
+	 * @param float|null $rating  Rating out of 10, null without.
+	 * @param float|null $minimum Lowest rating kept, null for any.
+	 * @return bool
+	 */
+	public static function is_rated_at_least( ?float $rating, ?float $minimum ): bool {
+		return null === $minimum || ( null !== $rating && $rating >= $minimum );
+	}
+
+	/**
 	 * The rating of a book, the one of its latest reading rated, null without: a reading read again without rating leaves
 	 * the one before.
 	 *

@@ -38,13 +38,14 @@ class Calendar {
 
 	/**
 	 * The days of `$year` gone by, from January 1st: the pages of the books finished on each and the books finished on
-	 * each, by their IDs.
+	 * each, by their IDs; with a rating, only the readings rated it or more.
 	 *
-	 * @param Book[] $books Books.
-	 * @param int    $year  Year.
+	 * @param Book[]     $books  Books.
+	 * @param int        $year   Year.
+	 * @param float|null $rating Lowest rating of the readings, null for any.
 	 * @return Calendar_Days
 	 */
-	public static function get_days( array $books, int $year ): array {
+	public static function get_days( array $books, int $year, ?float $rating = null ): array {
 		$count = Stats::count_days( $year );
 		$last  = new DateTimeImmutable( "$year-01-01", wp_timezone() )->modify( '+' . max( 0, $count - 1 ) . ' days' )->format( 'Y-m-d' );
 		$pages = array_fill( 0, $count, 0 );
@@ -54,7 +55,7 @@ class Calendar {
 			foreach ( Readings::get_finished( $book->readings ) as $reading ) {
 				$end = substr( $reading->end, 0, 10 );
 
-				if ( ! $count || ! str_starts_with( $end, "$year-" ) || $end > $last ) {
+				if ( ! $count || ! str_starts_with( $end, "$year-" ) || $end > $last || ! Readings::is_rated_at_least( $reading->rating, $rating ) ) {
 					continue;
 				}
 
@@ -113,18 +114,20 @@ class Calendar {
 	}
 
 	/**
-	 * The calendar of the diary for `$year`, of the books of `$form_ids`, of every form when none: the years with a
-	 * reading, the level of each day gone by and the pages finished on it, and the books finished on each day, by the day
-	 * from 0 for January 1st. The readings of each form ended on each day, of every form, by the day, then by term ID: its
-	 * filter counts them for the year, the month or the day shown.
+	 * The calendar of the diary for `$year`, of the books of `$form_ids`, of every form when none, and of the readings
+	 * rated `$rating` or more, of any rating when none: the years with a reading, the level of each day gone by and the
+	 * pages finished on it, and the books finished on each day, by the day from 0 for January 1st. The readings of each
+	 * form ended on each day, of every form and every rating, by the day, then by term ID: its filter counts them for the
+	 * year, the month or the day shown, as it counts the readings of the diary.
 	 *
-	 * @param int   $year     Year.
-	 * @param int[] $form_ids Term IDs of forms, none for every form.
+	 * @param int        $year     Year.
+	 * @param int[]      $form_ids Term IDs of forms, none for every form.
+	 * @param float|null $rating   Lowest rating of the readings, null for any.
 	 * @return Diary_Calendar
 	 */
-	public static function get_diary_calendar( int $year, array $form_ids = array() ): array {
+	public static function get_diary_calendar( int $year, array $form_ids = array(), ?float $rating = null ): array {
 		$books     = array_filter( Books::get_shelved(), fn( Book $book ) => ! $form_ids || array_intersect( $book->form_ids, $form_ids ) );
-		$days      = self::get_days( $books, $year );
+		$days      = self::get_days( $books, $year, $rating );
 		$form_ends = array();
 
 		foreach ( Stats::get_year_readings( $year ) as $ended ) {

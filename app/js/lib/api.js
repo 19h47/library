@@ -866,20 +866,41 @@ export async function findInBnf( isbn ) {
 }
 
 /**
- * A page of the diary: whole months, latest first, each with its readings and the IDs of their books; only the readings
- * of the books of one of `forms`, if any.
+ * The filters of the readings of the diary and of its calendar, as the API takes them.
  *
- * @param {number}      page             The page, from 1.
- * @param {string[]}    forms            The term IDs of the forms, none for all of them.
- * @param {Object}      [options]        Options.
- * @param {AbortSignal} [options.signal] Cancels the request.
+ * @typedef {Object} ReadingFilters
+ * @property {string[]} [forms]  The term IDs of the forms of their books, none for all of them.
+ * @property {string}   [rating] The lowest rating of the readings, out of 10, "" for any, rated or not.
+ */
+
+/**
+ * The query of the filters of the readings: only those given.
+ *
+ * @param {ReadingFilters} filters The filters.
+ * @return {Object<string, string>} Their query.
+ */
+function readingFiltersQuery( { forms = [], rating = '' } ) {
+	return {
+		...( forms.length && { forms: forms.join() } ),
+		...( rating && { rating } ),
+	};
+}
+
+/**
+ * A page of the diary: whole months, latest first, each with its readings and the IDs of their books; only the readings
+ * of the books of one of the forms, if any, and rated the rating or more, if any.
+ *
+ * @param {number}         page             The page, from 1.
+ * @param {ReadingFilters} filters          The filters of the readings.
+ * @param {Object}         [options]        Options.
+ * @param {AbortSignal}    [options.signal] Cancels the request.
  * @return {Promise<{months: Month[], total: number, pages: number}>} Its months, how many readings in all, and how many pages.
  */
-export async function getReadings( page, forms, { signal } = {} ) {
+export async function getReadings( page, filters, { signal } = {} ) {
 	const response = await apiFetch( {
 		path: addQueryArgs( '/library/v1/readings', {
 			page,
-			...( forms.length && { forms: forms.join() } ),
+			...readingFiltersQuery( filters ),
 		} ),
 		parse: false,
 		signal,
@@ -969,19 +990,21 @@ export async function getRecap( year, { signal } = {} ) {
  */
 
 /**
- * The days of reading of `year`, of the books of `forms`, of every form when none.
+ * The days of reading of `year`, of the books of the forms, of every form when none, and of the readings rated the
+ * rating or more, of any rating when none.
  *
- * @param {number}      year             The year.
- * @param {string[]}    forms            The forms, by term ID.
- * @param {Object}      [options]        Options.
- * @param {AbortSignal} [options.signal] Cancels the request.
+ * @param {number}         year             The year.
+ * @param {ReadingFilters} filters          The filters of the readings.
+ * @param {Object}         [options]        Options.
+ * @param {AbortSignal}    [options.signal] Cancels the request.
  * @return {Promise<Calendar>} Its days.
  */
-export function getCalendar( year, forms, { signal } = {} ) {
+export function getCalendar( year, filters, { signal } = {} ) {
 	return apiFetch( {
-		path: addQueryArgs( `/library/v1/calendars/${ year }`, {
-			...( forms.length && { forms: forms.join() } ),
-		} ),
+		path: addQueryArgs(
+			`/library/v1/calendars/${ year }`,
+			readingFiltersQuery( filters )
+		),
 		signal,
 	} );
 }

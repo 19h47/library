@@ -31,6 +31,7 @@
  */
 
 use Library\App\Page;
+use Library\Books;
 use Library\Markup;
 use Library\Meta;
 
@@ -41,6 +42,27 @@ $form_filter = array(
 	'options'  => $form_choices,
 	'multiple' => true,
 );
+// The lowest rating of the books shown, as the search keyword rating: reads it, and of the readings, each by its own: 10
+// alone, then 9 or more down to 5 or more.
+$rating_filter = array(
+	'label'   => Meta::get_label( 'library_rating' ),
+	'options' => array(
+		''   => __( 'Any rating', 'library' ),
+		'10' => Books::format_rating_out_of_ten( 10 ),
+	),
+);
+
+foreach ( range( 9, 5 ) as $lowest_rating ) {
+	/* translators: %s: rating out of 10, e.g. 8/10. */
+	$rating_filter['options'][ (string) $lowest_rating ] = sprintf( __( '%s or more', 'library' ), Books::format_rating_out_of_ten( $lowest_rating ) );
+}
+
+// The filters of the readings of the diary and of its calendar.
+$reading_filters = array( 'rating' => $rating_filter );
+
+if ( $form_choices ) {
+	$reading_filters['forms'] = $form_filter + array( 'counts' => $form_counts['form_reading_counts'] );
+}
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -154,7 +176,7 @@ $form_filter = array(
 						<?php
 						// The filters of the books and their choices: their fields in a dialog, the choices made as pills that remove them.
 						$book_filters = array(
-							'read'  => array(
+							'read'   => array(
 								'label'   => __( 'Reading state', 'library' ),
 								'options' => array(
 									''         => $labels->all_items,
@@ -165,10 +187,11 @@ $form_filter = array(
 								),
 							),
 							// The shelves of the reader, or each of them: the app lists their books, never the whole catalogue.
-							'shelf' => array(
+							'shelf'  => array(
 								'label'   => __( 'Library', 'library' ),
 								'options' => array( '' => __( 'My shelves', 'library' ) ) + $status_choices,
 							),
+							'rating' => $rating_filter,
 						);
 
 						if ( $form_choices ) {
@@ -223,21 +246,19 @@ $form_filter = array(
 						</h2>
 						<a class="app-text-s app-text-muted app-font-ui app-uppercase library-title__action" href="<?php echo esc_url( add_query_arg( 'view', 'calendar', $views['books']['url'] ) ); ?>"><?php esc_html_e( 'Calendar', 'library' ); ?></a>
 					</div>
-					<?php if ( $form_choices ) : ?>
-						<div class="app-controls">
-							<library-filters list="diary">
-								<?php
-								Markup::render_component(
-									'filters-sheet',
-									array(
-										'id'      => 'library-diary-filters-dialog',
-										'filters' => array( 'forms' => $form_filter + array( 'counts' => $form_counts['form_reading_counts'] ) ),
-									)
-								);
-								?>
-							</library-filters>
-						</div>
-					<?php endif; ?>
+					<div class="app-controls">
+						<library-filters list="diary">
+							<?php
+							Markup::render_component(
+								'filters-sheet',
+								array(
+									'id'      => 'library-diary-filters-dialog',
+									'filters' => $reading_filters,
+								)
+							);
+							?>
+						</library-filters>
+					</div>
 					<library-diary>
 						<p class="app-status" data-field="status" hidden></p>
 						<div class="library-sections library-diary__months" data-list="months"></div>
@@ -265,19 +286,17 @@ $form_filter = array(
 									)
 								);
 								?>
-								<?php if ( $form_choices ) : ?>
-									<library-filters list="calendar">
-										<?php
-										Markup::render_component(
-											'filters-sheet',
-											array(
-												'id'      => 'library-calendar-filters-dialog',
-												'filters' => array( 'forms' => $form_filter + array( 'counts' => $form_counts['form_reading_counts'] ) ),
-											)
-										);
-										?>
-									</library-filters>
-								<?php endif; ?>
+								<library-filters list="calendar">
+									<?php
+									Markup::render_component(
+										'filters-sheet',
+										array(
+											'id'      => 'library-calendar-filters-dialog',
+											'filters' => $reading_filters,
+										)
+									);
+									?>
+								</library-filters>
 							</div>
 							<p class="app-toolbar">
 								<a class="app-control" data-part="previous" aria-label="<?php esc_attr_e( 'Before', 'library' ); ?>" title="<?php esc_attr_e( 'Before', 'library' ); ?>"><?php Markup::render_icon( 'arrow_back' ); ?></a>
