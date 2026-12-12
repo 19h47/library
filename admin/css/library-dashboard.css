@@ -124,7 +124,6 @@
 .library-graph-bar-fill {
 	width: 14px;
 	max-width: 100%;
-	min-height: 3px;
 	border-radius: 4px 4px 0 0;
 	background: var(--wp-admin-theme-color, #2271b1);
 	opacity: 0.75;
@@ -134,7 +133,16 @@
 	opacity: 1;
 }
 
+/* Values left out before it, such as years without readings: a dashed line breaks the axis. */
+.library-graph-bar--break {
+	align-self: stretch;
+	justify-content: flex-end;
+	padding-inline-start: 4px;
+	border-inline-start: 1px dashed #c3c4c7;
+}
+
 .library-graph-bar-label {
+	min-height: 1.2em;
 	font-size: 10px;
 	color: #646970;
 	line-height: 1.2;

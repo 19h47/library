@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.0
+Stable tag: 10.13.1
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,10 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.1 =
+* Changed: dashboard: the charts by year of the Reading and Ratings widgets leave out the years without readings, a dashed line breaking the axis where years are left out; the current year is kept. Past twenty years, only the first, those after a break, each fifth year and the last are labelled, every year still in the tooltip of its bar and in the table read by screen readers.
+* Fixed: dashboard: a bar of nothing, such as a month without readings, no longer shows as a bar of one.
 
 = 10.13.0 =
 * Reading app: the filters of the books, of the diary and of the calendar have a rating: 10/10, then 9/10 or more down to 5/10 or more. The books keep their rating, the one of their latest reading rated; the diary and the calendar keep each reading by its own, a reading without rating left out. The rating chosen is the same in the three views, and kept as the forms are. The REST API takes it in `rating`, on the routes of the readings and of the calendars.

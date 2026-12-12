@@ -29,7 +29,7 @@ use Library\Taxonomies;
  * @subpackage Library/admin
  * @author     Jérémy Levron <jeremylevron@19h47.fr>
  *
- * @phpstan-type Chart_Item array{label:string,name:string,value:int|float,text:string}
+ * @phpstan-type Chart_Item array{label:string,name:string,value:int|float,text:string,break?:bool}
  * @phpstan-type Chart array{title:string,column:string,value_column:string,peak:string,max?:int,items:list<Chart_Item>}
  */
 class Dashboard {
@@ -40,6 +40,14 @@ class Dashboard {
 	 * @var int
 	 */
 	private const int LIST_LENGTH = 5;
+
+	/**
+	 * The most bars of years whose labels fit side by side in a widget of 400 pixels; more, they are labelled sparsely:
+	 * see build_year_items().
+	 *
+	 * @var int
+	 */
+	private const int MOST_YEAR_LABELS = 20;
 
 	/**
 	 * Register hooks.
@@ -229,17 +237,52 @@ class Dashboard {
 	}
 
 	/**
-	 * Years from the first year with data to the current year.
+	 * The years with data, and the current year, even before its first data: a year without any is left out, rather than
+	 * a bar of nothing, such as the years before the reading was kept.
 	 *
 	 * @param array<int,mixed> $by_year Values keyed by year.
 	 * @return list<int>
 	 */
 	private static function get_reading_years( array $by_year ): array {
-		$current_year = (int) wp_date( 'Y' );
-		$first_year   = $by_year ? min( array_keys( $by_year ) ) : $current_year;
-		$last_year    = $by_year ? max( $current_year, ...array_keys( $by_year ) ) : $current_year;
+		$years = array_unique( array( ...array_keys( $by_year ), (int) wp_date( 'Y' ) ) );
 
-		return range( $first_year, $last_year );
+		sort( $years );
+
+		return $years;
+	}
+
+	/**
+	 * The bars of years: a bar after years left out breaks the axis; too many to label each, only the first, the last,
+	 * those after a break and each fifth year but the one just before the last are, as an axis of dates labels them, the
+	 * others named in their tooltip and in the data table.
+	 *
+	 * @param int[]    $years Years, in ascending order: see get_reading_years().
+	 * @param callable $build The bar of a year.
+	 * @return list<Chart_Item>
+	 *
+	 * @phpstan-param list<int> $years
+	 * @phpstan-param callable(int): Chart_Item $build
+	 */
+	private static function build_year_items( array $years, callable $build ): array {
+		$crowded = count( $years ) > self::MOST_YEAR_LABELS;
+		$last    = array_key_last( $years );
+
+		return array_map(
+			function ( int $index, int $year ) use ( $years, $build, $crowded, $last ): array {
+				$item  = $build( $year );
+				$break = $index > 0 && $year - $years[ $index - 1 ] > 1;
+
+				$fifth = 0 === $year % 5 && $index !== $last - 1;
+
+				if ( $crowded && $index > 0 && $index !== $last && ! $break && ! $fifth ) {
+					$item['label'] = '';
+				}
+
+				return $item + array( 'break' => $break );
+			},
+			array_keys( $years ),
+			$years
+		);
 	}
 
 	/**
@@ -266,9 +309,9 @@ class Dashboard {
 		$books_this_year = Stats::count_by_month( Stats::get_year_readings( $current_year ) );
 		$books_by_month  = Stats::count_by_month( Stats::get_readings() );
 
-		$year_items = array_map(
-			fn( int $year ) => self::build_chart_item( self::format_short_year( $year ), (string) $year, $books_by_year[ $year ] ?? 0, Books::format_books( $books_by_year[ $year ] ?? 0 ) ),
-			self::get_reading_years( $books_by_year )
+		$year_items = self::build_year_items(
+			self::get_reading_years( $books_by_year ),
+			fn( int $year ) => self::build_chart_item( self::format_short_year( $year ), (string) $year, $books_by_year[ $year ] ?? 0, Books::format_books( $books_by_year[ $year ] ?? 0 ) )
 		);
 
 		$month_items = fn( array $books ) => array_map(
@@ -363,15 +406,15 @@ class Dashboard {
 		$years           = array_keys( Stats::count_by_year() );
 		$average_by_year = array_filter( array_combine( $years, array_map( fn( int $year ) => Books::get_average_rating( Stats::get_year_books( $year ) ), $years ) ), 'is_float' );
 
-		$items = array_map(
+		$items = self::build_year_items(
+			self::get_reading_years( $average_by_year ),
 			function ( int $year ) use ( $average_by_year ) {
 				$average = $average_by_year[ $year ] ?? 0;
 				/* translators: %s: average rating, e.g. 7.5. */
 				$text = $average ? sprintf( __( '%s/10', 'library' ), number_format_i18n( $average, 1 ) ) : __( 'No rating', 'library' );
 
 				return self::build_chart_item( self::format_short_year( $year ), (string) $year, $average, $text );
-			},
-			self::get_reading_years( $average_by_year )
+			}
 		);
 
 		return array(

@@ -3,11 +3,12 @@
  * Dashboard bar chart.
  *
  * The bars are hidden from assistive technologies, which read the same data in a table, named by the caption of the chart.
+ * A bar after values left out, such as years without readings, breaks the axis before it.
  *
  * @package Library
  * @subpackage Library/admin/partials
  *
- * @var array{title:string,column:string,value_column:string,peak:string,max?:int,items:array<int,array{label:string,name:string,value:int|float,text:string}>} $chart
+ * @var array{title:string,column:string,value_column:string,peak:string,max?:int,items:array<int,array{label:string,name:string,value:int|float,text:string,break?:bool}>} $chart
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,7 +44,7 @@ $title_id = wp_unique_id( 'library-chart-title-' );
 					$item['text']
 				);
 				?>
-				<div class="library-graph-bar<?php echo $item === $peak ? ' library-graph-bar--peak' : ''; ?>" title="<?php echo esc_attr( $bar_title ); ?>">
+				<div class="library-graph-bar<?php echo $item === $peak ? ' library-graph-bar--peak' : ''; ?><?php echo empty( $item['break'] ) ? '' : ' library-graph-bar--break'; ?>" title="<?php echo esc_attr( $bar_title ); ?>">
 					<div class="library-graph-bar-fill" style="height: <?php echo (int) $height; ?>px;"></div>
 					<span class="library-graph-bar-label"><?php echo esc_html( $item['label'] ); ?></span>
 				</div>
