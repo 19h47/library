@@ -2,21 +2,21 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Library 10.13.0\n"
+"Project-Id-Version: Library 10.13.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T14:24:57+00:00\n"
+"POT-Creation-Date: 2026-12-12T14:59:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: library\n"
 
 #. Plugin Name of the plugin
 #: library.php:11
-#: admin/class-dashboard.php:82
+#: admin/class-dashboard.php:90
 #: app/class-login.php:207
 #: app/class-page.php:148
 #: app/class-page.php:364
@@ -137,41 +137,41 @@ msgstr ""
 msgid "Loading percent read..."
 msgstr ""
 
-#: admin/class-dashboard.php:79
+#: admin/class-dashboard.php:87
 msgid "Reading"
 msgstr ""
 
-#: admin/class-dashboard.php:80
+#: admin/class-dashboard.php:88
 msgid "Ratings"
 msgstr ""
 
-#: admin/class-dashboard.php:81
+#: admin/class-dashboard.php:89
 msgid "Reading pile"
 msgstr ""
 
-#: admin/class-dashboard.php:130
+#: admin/class-dashboard.php:138
 #: includes/class-taxonomies.php:590
 msgctxt "library forms general name"
 msgid "Forms"
 msgstr ""
 
-#: admin/class-dashboard.php:135
+#: admin/class-dashboard.php:143
 msgid "Most present authors"
 msgstr ""
 
-#: admin/class-dashboard.php:139
+#: admin/class-dashboard.php:147
 msgid "Most present publishers"
 msgstr ""
 
-#: admin/class-dashboard.php:143
+#: admin/class-dashboard.php:151
 msgid "Most present collections"
 msgstr ""
 
-#: admin/class-dashboard.php:147
+#: admin/class-dashboard.php:155
 msgid "Most present original languages"
 msgstr ""
 
-#: admin/class-dashboard.php:224
+#: admin/class-dashboard.php:232
 #: includes/class-posts.php:144
 #: includes/class-posts.php:146
 #: includes/class-posts.php:180
@@ -179,69 +179,69 @@ msgid "Books"
 msgstr ""
 
 #. translators: 1: year, month or rating, 2: number of books, e.g. "2022 (71 books)".
-#: admin/class-dashboard.php:226
+#: admin/class-dashboard.php:234
 #, php-format
 msgid "Most: %1$s (%2$s)"
 msgstr ""
 
-#: admin/class-dashboard.php:285
+#: admin/class-dashboard.php:328
 msgid "Books read by year"
 msgstr ""
 
-#: admin/class-dashboard.php:285
-#: admin/class-dashboard.php:379
+#: admin/class-dashboard.php:328
+#: admin/class-dashboard.php:422
 #: app/components/partial-date.php:69
 #: app/partials/library-app.php:281
 msgid "Year"
 msgstr ""
 
 #. translators: %d: year.
-#: admin/class-dashboard.php:287
+#: admin/class-dashboard.php:330
 #, php-format
 msgid "Books read in %d by month"
 msgstr ""
 
 #. translators: %d: year.
-#: admin/class-dashboard.php:287
-#: admin/class-dashboard.php:288
+#: admin/class-dashboard.php:330
+#: admin/class-dashboard.php:331
 #: app/components/partial-date.php:31
 #: app/components/partial-date.php:64
 #: app/partials/library-app.php:282
 msgid "Month"
 msgstr ""
 
-#: admin/class-dashboard.php:288
+#: admin/class-dashboard.php:331
 msgid "Reading distribution by month"
 msgstr ""
 
-#: admin/class-dashboard.php:307
+#: admin/class-dashboard.php:350
 msgid "Printing year distribution"
 msgstr ""
 
-#: admin/class-dashboard.php:307
+#: admin/class-dashboard.php:350
 msgid "Printing year"
 msgstr ""
 
-#: admin/class-dashboard.php:324
+#: admin/class-dashboard.php:367
 msgid "Printing year distribution (by decade)"
 msgstr ""
 
-#: admin/class-dashboard.php:324
+#: admin/class-dashboard.php:367
 msgid "Printing years"
 msgstr ""
 
-#: admin/class-dashboard.php:353
+#: admin/class-dashboard.php:396
 msgid "Rating distribution"
 msgstr ""
 
-#: admin/class-dashboard.php:353
+#: admin/class-dashboard.php:396
 #: includes/class-shelf.php:112
 msgid "Rating"
 msgstr ""
 
 #. translators: %s: average rating, e.g. 7.5.
 #. translators: %s: rating, e.g. 7.5.
-#: admin/class-dashboard.php:370
+#: admin/class-dashboard.php:414
 #: includes/class-books.php:551
 #: app/js/lib/format.js:142
 #, php-format,js-format
@@ -249,28 +249,28 @@ msgid "%s/10"
 msgstr ""
 
 #. translators: %s: average rating, e.g. 7.5.
-#: admin/class-dashboard.php:370
+#: admin/class-dashboard.php:414
 #: includes/class-meta.php:397
 msgid "No rating"
 msgstr ""
 
-#: admin/class-dashboard.php:378
+#: admin/class-dashboard.php:421
 msgid "Average rating by year read"
 msgstr ""
 
-#: admin/class-dashboard.php:380
+#: admin/class-dashboard.php:423
 #: app/partials/library-app.php:571
 msgid "Average rating"
 msgstr ""
 
 #. translators: 1: year, 2: average rating, e.g. "2011 (8.1/10)".
-#: admin/class-dashboard.php:382
+#: admin/class-dashboard.php:425
 #, php-format
 msgid "Best: %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: number of books read, after the number of books of a person, a series or a collection.
-#: admin/class-dashboard.php:430
+#: admin/class-dashboard.php:473
 #: app/js/lib/format.js:75
 #, php-format,js-format
 msgid "%s read"
@@ -280,7 +280,7 @@ msgstr[1] ""
 
 #. translators: 1: number of books, 2: number of books read.
 #. translators: 1: series, or the title of a volume without series, 2: volume, e.g. "vol. 3".
-#: admin/class-dashboard.php:433
+#: admin/class-dashboard.php:476
 #: includes/class-books.php:383
 #, php-format
 msgid "%1$s, %2$s"
@@ -479,7 +479,7 @@ msgstr ""
 #. translators: 1: title, 2: subtitle.
 #. translators: 1: series, 2: title.
 #. translators: 1: name of a month, 2: number of books read in it.
-#: admin/partials/library-dashboard-chart.php:41
+#: admin/partials/library-dashboard-chart.php:42
 #: includes/class-books.php:369
 #: includes/class-books.php:374
 #: includes/class-books.php:392
