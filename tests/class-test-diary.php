@@ -95,6 +95,55 @@ class Test_Diary extends TestCase {
 	}
 
 	/**
+	 * With a rating, only the readings rated it or more come, each by its own rating, whatever the one of its book: a book
+	 * read twice comes for its reading rated 9, not for the one rated 6; a reading without rating never comes.
+	 *
+	 * @return void
+	 */
+	public function test_readings_of_the_rating_asked_for(): void {
+		$read_twice = $this->add_book( array( 'shelf' => array( 'readings' => array( '/2026-09-12#9', '/2026-10-03#6' ) ) ) );
+		$this->add_book( array( 'shelf' => array( 'readings' => array( '/2026-10-20' ) ) ) );
+		$half_point = $this->add_book( array( 'shelf' => array( 'readings' => array( '/2026-11-02#8.5' ) ) ) );
+
+		$nine = $this->get_readings( array( 'rating' => 9 ) );
+
+		$this->assertSame( array( '2026-09' ), array_column( $nine->get_data(), 'month' ) );
+		$this->assertSame( array( $read_twice ), array_column( $nine->get_data()[0]['readings'], 'book_id' ) );
+		$this->assertSame( '1', $nine->get_headers()['X-Library-Reading-Count'] );
+
+		$eight = $this->get_readings( array( 'rating' => '8' ) );
+
+		$this->assertSame( array( '2026-11', '2026-09' ), array_column( $eight->get_data(), 'month' ) );
+		$this->assertSame( array( $half_point ), array_column( $eight->get_data()[0]['readings'], 'book_id' ) );
+		$this->assertSame( '4', $this->get_readings( array() )->get_headers()['X-Library-Reading-Count'] );
+	}
+
+	/**
+	 * The calendar of the readings rated a rating or more: the others left out of its days, but counted by form all the
+	 * same, as the filter of the forms counts every reading.
+	 *
+	 * @return void
+	 */
+	public function test_calendar_of_the_rating_asked_for(): void {
+		$novel   = $this->get_form( 'Novel' );
+		$liked   = $this->add_book(
+			array(
+				'form'  => $novel,
+				'meta'  => array( 'pages' => 200 ),
+				'shelf' => array( 'readings' => array( '/2025-01-02#8' ) ),
+			)
+		);
+		$unrated = $this->add_read( '2025-03-01', array( 'form' => $novel ) );
+
+		$calendar = $this->get_calendar( 2025, array( 'rating' => 7.5 ) )->get_data();
+
+		$this->assertSame( array( 1 => array( $liked ) ), (array) $calendar['ends'] );
+		$this->assertSame( array( 1 => 200 ), array_filter( $calendar['pages'] ) );
+		$this->assertSame( array( 1, 59 ), array_keys( (array) $calendar['form_ends'] ) );
+		$this->assertContains( $unrated, ( (array) $this->get_calendar( 2025, array() )->get_data()['ends'] )[59] );
+	}
+
+	/**
 	 * A reading counts on its end alone, with all its pages; a reading in progress, of a year gone by, on none of its days.
 	 *
 	 * @return void
