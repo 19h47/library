@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T16:03:37+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:15:51+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -229,7 +229,7 @@ msgstr "Note"
 
 #. translators: %s: average rating, e.g. 7.5.
 #. translators: %s: rating, e.g. 7.5.
-#: admin/class-dashboard.php:414 includes/class-books.php:539
+#: admin/class-dashboard.php:414 includes/class-books.php:551
 #: app/js/lib/format.js:142
 #, php-format
 msgid "%s/10"
@@ -264,7 +264,7 @@ msgstr[1] "%s lus"
 
 #. translators: 1: number of books, 2: number of books read.
 #. translators: 1: series, or the title of a volume without series, 2: volume, e.g. "vol. 3".
-#: admin/class-dashboard.php:476 includes/class-books.php:372
+#: admin/class-dashboard.php:476 includes/class-books.php:384
 #, php-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
@@ -454,8 +454,8 @@ msgstr "Tous les succès (%s)"
 #. translators: 1: title, 2: subtitle.
 #. translators: 1: series, 2: title.
 #. translators: 1: name of a month, 2: number of books read in it.
-#: admin/partials/library-dashboard-chart.php:42 includes/class-books.php:358
-#: includes/class-books.php:363 includes/class-books.php:381
+#: admin/partials/library-dashboard-chart.php:42 includes/class-books.php:370
+#: includes/class-books.php:375 includes/class-books.php:393
 #: app/js/components/months-chart.js:69
 #, php-format
 msgid "%1$s: %2$s"
@@ -482,7 +482,7 @@ msgstr[0] "%s langue d’origine"
 msgstr[1] "%s langues d’origine"
 
 #: admin/partials/library-dashboard-idea.php:24
-#: includes/class-rest-api.php:1359
+#: includes/class-rest-api.php:1394
 msgid "No book to read."
 msgstr "Aucun livre à lire."
 
@@ -1500,27 +1500,27 @@ msgid "The catalogue of the BnF does not answer: try again later."
 msgstr "Le catalogue de la BnF ne répond pas : réessayez plus tard."
 
 #. translators: %s: volume number.
-#: includes/class-books.php:368
+#: includes/class-books.php:380
 #, php-format
 msgid "vol. %s"
 msgstr "t. %s"
 
 #. translators: %s: volume number.
 #. translators: %s: number of the book in its collection.
-#: includes/class-books.php:368 includes/class-books.php:458
+#: includes/class-books.php:380 includes/class-books.php:470
 #: app/js/lib/render.js:234
 #, php-format
 msgid "no. %s"
 msgstr "n° %s"
 
 #. translators: %s: names of the publishing directors of a collective work.
-#: includes/class-books.php:425
+#: includes/class-books.php:437
 #, php-format
 msgid "%s (dir.)"
 msgstr "%s (dir.)"
 
 #. translators: %s: number of books.
-#: includes/class-books.php:485 app/js/lib/format.js:47
+#: includes/class-books.php:497 app/js/lib/format.js:47
 #, php-format
 msgid "%s book"
 msgid_plural "%s books"
@@ -1684,13 +1684,13 @@ msgid "Abandoned"
 msgstr "Abandonné"
 
 #. translators: %s: label of a book meta, e.g. Edition date.
-#: includes/class-meta.php:607
+#: includes/class-meta.php:597
 #, php-format
 msgid "%s: the value sent is not valid."
 msgstr "%s : la valeur envoyée n’est pas valide."
 
 #. translators: %s: ISBN typed, e.g. 978-2-07-036042-6.
-#: includes/class-meta.php:628
+#: includes/class-meta.php:618
 #, php-format
 msgid ""
 "The last digit of the ISBN %s, its check digit, does not match the others: "
@@ -1700,7 +1700,7 @@ msgstr ""
 "autres : vérifiez-les."
 
 #. translators: 1: ISBN typed, e.g. 978-2-07-036042-6, 2: title of the book that has it.
-#: includes/class-meta.php:661
+#: includes/class-meta.php:651
 #, php-format
 msgid ""
 "The ISBN %1$s already belongs to “%2$s” in the catalogue. Add that book to "
@@ -2095,53 +2095,53 @@ msgstr ""
 "livre, de la plus large, chacune une fois, avec son ID de terme : un livre "
 "de Folio Science-fiction donne Gallimard, Folio, puis Science-fiction."
 
-#: includes/class-rest-api.php:251 includes/class-rest-schemas.php:454
+#: includes/class-rest-api.php:263 includes/class-rest-schemas.php:454
 #: includes/class-rest-schemas.php:472
 msgid "ID of the book."
 msgstr "ID du livre."
 
-#: includes/class-rest-api.php:321
+#: includes/class-rest-api.php:333
 msgid "ISBN of the book, with or without hyphens."
 msgstr "ISBN du livre, avec ou sans tirets."
 
-#: includes/class-rest-api.php:357
+#: includes/class-rest-api.php:369
 msgid "Page of the months."
 msgstr "Page des mois."
 
-#: includes/class-rest-api.php:363
+#: includes/class-rest-api.php:375
 msgid "Number of months per page."
 msgstr "Nombre de mois par page."
 
-#: includes/class-rest-api.php:385 includes/class-rest-schemas.php:474
+#: includes/class-rest-api.php:397 includes/class-rest-schemas.php:474
 msgid "Position in the week's list of ideas, 0 for the idea of the week."
 msgstr ""
 "Position dans la liste des idées de la semaine, 0 pour l’idée de la semaine."
 
-#: includes/class-rest-api.php:419 includes/class-rest-schemas.php:504
+#: includes/class-rest-api.php:431 includes/class-rest-schemas.php:504
 msgid "Year of the calendar."
 msgstr "Année du calendrier."
 
-#: includes/class-rest-api.php:439 includes/class-rest-schemas.php:538
+#: includes/class-rest-api.php:451 includes/class-rest-schemas.php:538
 msgid "Year of the recap."
 msgstr "Année du bilan."
 
-#: includes/class-rest-api.php:459
+#: includes/class-rest-api.php:471
 msgid "Term ID of the series, or of the cycle."
 msgstr "ID du terme de la série, ou du cycle."
 
-#: includes/class-rest-api.php:479
+#: includes/class-rest-api.php:491
 msgid "Term ID of the collection, or of the publisher."
 msgstr "ID du terme de la collection, ou de l’éditeur."
 
-#: includes/class-rest-api.php:499
+#: includes/class-rest-api.php:511
 msgid "Term ID of the person, or of one of their other names."
 msgstr "ID du terme de la personne, ou de l’un de ses autres noms."
 
-#: includes/class-rest-api.php:526
+#: includes/class-rest-api.php:538
 msgid "ID of the image uploaded as the cover, 0 for none."
 msgstr "ID de l’image téléversée comme couverture, 0 pour aucune."
 
-#: includes/class-rest-api.php:539
+#: includes/class-rest-api.php:551
 msgid ""
 "The shelf of the current user to put the book on, and their copy of it, as "
 "the shelf endpoint accepts them."
@@ -2149,15 +2149,15 @@ msgstr ""
 "L’étagère de l’utilisatrice ou de l’utilisateur actuel où ranger le livre, "
 "et son exemplaire, tels que les accepte la route de l’étagère."
 
-#: includes/class-rest-api.php:565
+#: includes/class-rest-api.php:577
 msgid "No book has this ID."
 msgstr "Aucun livre n’a cet ID."
 
-#: includes/class-rest-api.php:675 app/js/components/catalogue-status.js:76
+#: includes/class-rest-api.php:687 app/js/components/catalogue-status.js:76
 msgid "The catalogue of the BnF has no book of this ISBN."
 msgstr "Le catalogue de la BnF n’a aucun livre de cet ISBN."
 
-#: includes/class-rest-api.php:738
+#: includes/class-rest-api.php:750
 msgid ""
 "Term IDs of forms: only the readings of the books of one of them; all of "
 "them, none given."
@@ -2165,7 +2165,7 @@ msgstr ""
 "ID des termes de formes : seulement les lectures des livres de l’une "
 "d’elles ; toutes, sans aucune."
 
-#: includes/class-rest-api.php:744
+#: includes/class-rest-api.php:756
 msgid ""
 "Rating out of 10: only the readings rated it or more; all of them, rated or "
 "not, none given."
@@ -2173,7 +2173,7 @@ msgstr ""
 "Note sur 10 : seulement les lectures notées autant ou plus ; toutes, notées "
 "ou non, sans aucune."
 
-#: includes/class-rest-api.php:761
+#: includes/class-rest-api.php:773
 msgid ""
 "The shelf to put the book on for the current user: in-library, not-kept or "
 "to-buy."
@@ -2181,11 +2181,11 @@ msgstr ""
 "L’étagère où ranger le livre pour l’utilisatrice ou l’utilisateur actuel : "
 "in-library, not-kept ou to-buy."
 
-#: includes/class-rest-api.php:797
+#: includes/class-rest-api.php:809
 msgid "This image cannot be the cover of this book."
 msgstr "Cette image ne peut pas être la couverture de ce livre."
 
-#: includes/class-rest-api.php:965
+#: includes/class-rest-api.php:977
 msgid "No photo was sent, in the file field."
 msgstr "Aucune photo n’a été envoyée dans le champ file."
 

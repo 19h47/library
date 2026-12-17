@@ -120,4 +120,47 @@ class Test_Rest_Names extends TestCase {
 
 		$this->assertSame( 'library-book-publisher', $schema['properties']['publisher_names']['items']['title'] );
 	}
+
+	/**
+	 * Every name the plugin gives is plain text, as core saves it escaped: & rather than &amp;; a search by that name finds
+	 * its books.
+	 *
+	 * @return void
+	 */
+	public function test_names_are_plain_text(): void {
+		$book_id = $this->add_book(
+			array(
+				'publisher' => 'Arthaud & Co',
+				'people'    => array(
+					array(
+						'name' => 'Laurel & Hardy',
+						'role' => 'translator',
+					),
+				),
+			)
+		);
+		$person  = get_term_by( 'slug', 'laurel-hardy', 'library_person' );
+		$request = new WP_REST_Request( 'GET', '/wp/v2/books/' . $book_id );
+
+		$request->set_query_params( array( '_fields' => 'names,publisher_names' ) );
+
+		$data = rest_do_request( $request )->get_data();
+
+		$this->assertSame( 'Laurel &amp; Hardy', $person->name );
+		$this->assertSame( 'Laurel & Hardy', $data['names'][0]['name'] );
+		$this->assertSame( 'Arthaud & Co', $data['publisher_names'][0]['name'] );
+		$this->assertSame( 'Arthaud & Co', rest_do_request( new WP_REST_Request( 'GET', '/library/v1/books/' . $book_id ) )->get_data()['publisher'] );
+		$this->assertSame( 'Laurel & Hardy', rest_do_request( new WP_REST_Request( 'GET', '/library/v1/people/' . $person->term_id ) )->get_data()['name'] );
+
+		$search = new WP_REST_Request( 'GET', '/wp/v2/books' );
+
+		$search->set_query_params(
+			array(
+				'search'  => 'translator:"Laurel & Hardy"',
+				'_fields' => 'id',
+			)
+		);
+
+		$this->assertSame( array( $book_id ), array_column( rest_do_request( $search )->get_data(), 'id' ) );
+	}
 }

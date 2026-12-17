@@ -107,7 +107,7 @@ class Rest_API {
 				),
 			),
 			'form_name'              => array(
-				'get_callback' => fn( array $book ) => (string) ( current( Taxonomies::get_book_terms( $book['id'], 'library_form' ) )->name ?? '' ),
+				'get_callback' => fn( array $book ) => self::get_form_name( $book['id'] ),
 				'schema'       => array(
 					'description' => __( 'Name of the form of the book, such as a novel, or empty.', 'library' ),
 					'type'        => 'string',
@@ -180,11 +180,23 @@ class Rest_API {
 			array_map(
 				fn( WP_Term $term ) => array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => Taxonomies::get_plain_name( $term ),
 				),
 				$terms
 			)
 		);
+	}
+
+	/**
+	 * The name of the form of a book, such as a novel, or empty.
+	 *
+	 * @param int $book_id Book ID.
+	 * @return string
+	 */
+	private static function get_form_name( int $book_id ): string {
+		$form = current( Taxonomies::get_book_terms( $book_id, 'library_form' ) );
+
+		return $form instanceof WP_Term ? Taxonomies::get_plain_name( $form ) : '';
 	}
 
 	/**
@@ -643,7 +655,7 @@ class Rest_API {
 				'title'      => $book->post_title,
 				'excerpt'    => $book->post_excerpt,
 				'people'     => self::get_names( $book->ID ),
-				'publisher'  => $publisher instanceof WP_Term ? $publisher->name : '',
+				'publisher'  => $publisher instanceof WP_Term ? Taxonomies::get_plain_name( $publisher ) : '',
 				'collection' => $collection ? Taxonomies::get_collection_name( $collection ) : '',
 				'series'     => Taxonomies::get_series_name( $book->ID ),
 				'languages'  => $languages,
@@ -1060,7 +1072,6 @@ class Rest_API {
 				'taxonomy'   => 'library_person',
 				'parent'     => $person->term_id,
 				'hide_empty' => false,
-				'fields'     => 'names',
 			)
 		);
 		$book_count  = array_count_values( array_filter( array_column( $books, 'series_id' ) ) );
@@ -1096,8 +1107,8 @@ class Rest_API {
 
 		return rest_ensure_response(
 			self::build_page( $person, $books, $wishes, 'author' ) + array(
-				'name'        => $person->name,
-				'other_names' => is_array( $other_names ) ? $other_names : array(),
+				'name'        => Taxonomies::get_plain_name( $person ),
+				'other_names' => array_map( array( Taxonomies::class, 'get_plain_name' ), is_array( $other_names ) ? $other_names : array() ),
 				'series'      => array_map(
 					fn( WP_Term $term ) => array(
 						'id'          => $term->term_id,
@@ -1275,7 +1286,7 @@ class Rest_API {
 
 		return array(
 			'id'   => $term->term_id,
-			'name' => $name ? $name( $term ) : wp_specialchars_decode( $term->name, ENT_QUOTES ),
+			'name' => $name ? $name( $term ) : Taxonomies::get_plain_name( $term ),
 		);
 	}
 
@@ -1325,7 +1336,7 @@ class Rest_API {
 		return array_map(
 			fn( WP_Term $term ) => array(
 				'id'   => $term->term_id,
-				'name' => $term->name,
+				'name' => Taxonomies::get_plain_name( $term ),
 				'role' => $roles[ $term->term_id ] ?? 'author',
 			),
 			Taxonomies::get_book_terms( $book_id, 'library_person' )
@@ -1362,7 +1373,7 @@ class Rest_API {
 		return array_map(
 			fn( WP_Term $author ) => array(
 				'id'          => $author->term_id,
-				'name'        => wp_specialchars_decode( $author->name, ENT_QUOTES ),
+				'name'        => Taxonomies::get_plain_name( $author ),
 				'description' => term_description( $author->term_id ),
 				'book_count'  => $book_count[ $author->term_id ],
 			),

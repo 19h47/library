@@ -11,6 +11,8 @@
 
 namespace Library;
 
+use WP_Term;
+
 /**
  * Loads all the books, with their meta and terms, kept until a book changes, and says a book, a number of books and a rating the same way everywhere.
  *
@@ -155,23 +157,33 @@ class Books {
 				edition_date:       $edition_date,
 				printed_date:       $printed_date,
 				added:              Shelf::get_added( $post->ID, $reader ),
-				authors:            wp_list_pluck( $authors, 'name' ),
+				authors:            array_map( array( Taxonomies::class, 'get_plain_name' ), $authors ),
 				author_ids:         wp_list_pluck( $authors, 'term_id' ),
 				contributor_ids:    wp_list_pluck( $contributors, 'term_id' ),
-				translators:        wp_list_pluck( $translators, 'name' ),
+				translators:        array_map( array( Taxonomies::class, 'get_plain_name' ), $translators ),
 				collections:        array_map( array( Taxonomies::class, 'get_collection_name' ), $collections ),
 				collection_ids:     wp_list_pluck( $collections, 'term_id' ),
 				publisher_ids:      wp_list_pluck( $publishers, 'term_id' ),
 				collection_number:  (string) get_post_meta( $post->ID, 'library_collection_number', true ),
-				languages:          wp_list_pluck( $languages, 'name', 'slug' ),
+				languages:          self::get_names_by_slug( $languages ),
 				language_ids:       wp_list_pluck( $languages, 'term_id' ),
-				edition_languages:  wp_list_pluck( array_intersect_key( $language_terms, array_flip( Meta::get_edition_languages( $post->ID ) ) ), 'name', 'slug' ),
-				forms:              wp_list_pluck( $forms, 'name' ),
+				edition_languages:  self::get_names_by_slug( array_intersect_key( $language_terms, array_flip( Meta::get_edition_languages( $post->ID ) ) ) ),
+				forms:              array_map( array( Taxonomies::class, 'get_plain_name' ), $forms ),
 				form_ids:           wp_list_pluck( $forms, 'term_id' ),
 			);
 		}
 
 		return $books;
+	}
+
+	/**
+	 * The names of terms in plain text by their slugs, such as the languages of a book by their codes: "it" => "Italien".
+	 *
+	 * @param WP_Term[] $terms Terms.
+	 * @return array<string,string>
+	 */
+	private static function get_names_by_slug( array $terms ): array {
+		return array_combine( wp_list_pluck( $terms, 'slug' ), array_map( array( Taxonomies::class, 'get_plain_name' ), $terms ) );
 	}
 
 	/**

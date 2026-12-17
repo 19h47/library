@@ -83,7 +83,10 @@ test.describe( 'Store', () => {
 				}
 			);
 		await openApp( page );
-		await page.getByRole( 'link', { name: 'Store Book 1' } ).click();
+		await page
+			.getByRole( 'link', { name: 'Store Book 1' } )
+			.first()
+			.click();
 		await page.waitForFunction( () => 'book' === window.store.get().view );
 		await page.getByRole( 'button', { name: 'Edit Book' } ).click();
 		await page.goBack();
