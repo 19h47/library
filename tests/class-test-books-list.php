@@ -82,4 +82,21 @@ class Test_Books_List extends TestCase {
 		$this->assertStringContainsString( 'href="' . esc_url( Books_List::get_url() ) . '"', $views['all'] );
 		$this->assertStringContainsString( 'all_posts=1', $views['all'] );
 	}
+
+	/**
+	 * The checkbox of the column Read keeps the attribute its script finds it by, through the HTML the column allows.
+	 *
+	 * @return void
+	 */
+	public function test_the_read_checkbox_keeps_its_hook(): void {
+		$book_id = $this->add_read( '2026-01-02' );
+
+		ob_start();
+		new Books_List()->render_custom_columns( 'library_read', $book_id );
+		$column = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'data-part="read"', $column );
+		$this->assertStringContainsString( "data-post-id=\"$book_id\"", $column );
+		$this->assertStringContainsString( 'checked', $column );
+	}
 }

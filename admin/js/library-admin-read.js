@@ -22,7 +22,7 @@
 	const checkboxes = document.querySelectorAll( '[data-part="read"]' );
 
 	// The read date of the book and the percentage as the server renders them, from the list again: the date in the
-	// format of the site, the readings counted. Quick edit reads the inline data, so it follows the dates kept too.
+	// format of the site, the readings counted.
 	const refresh = async ( id ) => {
 		const response = await fetch( location.href, {
 			credentials: 'same-origin',
@@ -31,18 +31,13 @@
 			await response.text(),
 			'text/html'
 		);
+		const selector = `#post-${ id } .column-library_read_date`;
+		const rendered = list.querySelector( selector );
+		const shown = document.querySelector( selector );
 
-		[
-			`#post-${ id } .column-library_read_date`,
-			`#inline_${ id } .library_read_date`,
-		].forEach( ( selector ) => {
-			const rendered = list.querySelector( selector );
-			const shown = document.querySelector( selector );
-
-			if ( rendered && shown ) {
-				shown.textContent = rendered.textContent;
-			}
-		} );
+		if ( rendered && shown ) {
+			shown.textContent = rendered.textContent;
+		}
 
 		const label = list.querySelector( percentSelector )?.textContent ?? '—';
 
