@@ -145,8 +145,6 @@ const BOOK_VIEW = 'book';
 const RECAP_VIEW = 'recap';
 // The calendar, opened from the diary, its year, its month or its day in its URL.
 const CALENDAR_VIEW = 'calendar';
-// The reference of the API, for development, opened by searching its name: it loads as it first shows, and never goes stale.
-const API_VIEW = 'api';
 // The home, the books view without a query, shows the books being read, the latest readings, the reading idea and the achievements close to be earned.
 /** @type {string[]} */
 const HOME = [ 'inProgress', 'diary', 'idea', 'achievements' ];
@@ -161,6 +159,8 @@ const VIEW_RESOURCES = {
 	'to-buy': 'toBuy',
 	...Object.fromEntries( api.PAGE_VIEWS.map( ( view ) => [ view, view ] ) ),
 	[ RECAP_VIEW ]: 'recap',
+	// The reference of the API, for development, opened by searching its name: it never goes stale.
+	api: 'reference',
 };
 // A search waits for a pause in the typing.
 const SEARCH_DELAY = 250;
@@ -409,6 +409,17 @@ class LibraryStore extends Store {
 			load: () => this.#fetchAchievements(),
 			reload: () => this.#fetchAchievements(),
 		},
+		reference: {
+			empty: reference,
+			load: () => this.#fetchReference(),
+			reload: () => {},
+		},
+		// The names the form of a book suggests: no view shows them, so a book saved has them load again as it opens.
+		terms: {
+			empty: terms,
+			load: () => this.#fetchTerms(),
+			reload: () => this.#fetchTerms(),
+		},
 		...Object.fromEntries(
 			api.PAGE_VIEWS.map( ( view ) => [
 				view,
@@ -439,8 +450,6 @@ class LibraryStore extends Store {
 				volumes: volumes(),
 				saving: saving(),
 				editing: editing(),
-				terms: terms(),
-				reference: reference(),
 				notice: null,
 				moved: '',
 			} )
@@ -567,7 +576,7 @@ class LibraryStore extends Store {
 
 		const { diary, calendar: days } = this.get();
 
-		if ( diary.page || diary.loading ) {
+		if ( diary.loaded || diary.loading ) {
 			this.#fetchDiary( 1 );
 		}
 
@@ -651,11 +660,7 @@ class LibraryStore extends Store {
 			editing: { ...editing( id, book ), open: true, error },
 		} ) );
 
-		const { loaded, loading } = this.get().terms;
-
-		if ( ! loaded && ! loading ) {
-			this.#fetchTerms();
-		}
+		this.#load( 'terms' );
 	}
 
 	closeEdit() {
@@ -769,7 +774,8 @@ class LibraryStore extends Store {
 			this.#addBooks( [
 				await api.saveShelf( id, { status: inLibrary } ),
 			] );
-			this.#reloadAdded();
+			// In place, rather than emptied, which made what shows go and come back.
+			this.#reloadLoaded();
 
 			return id;
 		} catch ( error ) {
@@ -799,7 +805,8 @@ class LibraryStore extends Store {
 				await api.addBook( { ...book, featured_media: coverId } ),
 			] );
 
-			this.#reloadAdded();
+			// In place, rather than emptied, which made what shows go and come back.
+			this.#reloadLoaded();
 
 			return id;
 		} catch ( error ) {
@@ -878,12 +885,8 @@ class LibraryStore extends Store {
 			}
 
 			this.#addBooks( [ await api.saveBook( id, changes ) ] );
-			// The form closes on the book; the names to suggest load again the next time it opens.
-			this.set( ( state ) => ( {
-				...state,
-				editing: editing(),
-				terms: terms(),
-			} ) );
+			// The form closes on the book; the names to suggest load again the next time it opens: see #reloadLoaded().
+			this.set( ( state ) => ( { ...state, editing: editing() } ) );
 			this.#reloadLoaded( id );
 		} catch ( error ) {
 			this.#update( 'editing', () => ( {
@@ -1169,10 +1172,6 @@ class LibraryStore extends Store {
 			this.#loadBook( id );
 		}
 
-		if ( API_VIEW === view ) {
-			this.#loadReference();
-		}
-
 		this.#loadShown();
 	}
 
@@ -1260,21 +1259,11 @@ class LibraryStore extends Store {
 			...this.get()[ view ].wishes,
 		] );
 
-		this.set( ( state ) => ( { ...state, terms: terms() } ) );
 		this.#reloadLoaded();
 		// The book open with them, though they are loaded, as they may have changed elsewhere.
 		this.#fetchBooks( [ ...( book ? [ book ] : [] ), ...pageBooks ], {
 			fresh: true,
 		} ).catch( () => {} );
-	}
-
-	/**
-	 * After a book was added or bought: what was loaded loads again in place, as after a book saved, rather than
-	 * emptied, which made what shows go and come back; the names to suggest load again the next time the form opens.
-	 */
-	#reloadAdded() {
-		this.set( ( state ) => ( { ...state, terms: terms() } ) );
-		this.#reloadLoaded();
 	}
 
 	/**
@@ -1708,34 +1697,30 @@ class LibraryStore extends Store {
 		} );
 	}
 
-	/** The reference of the API, unless it is loading or loaded: once it could not, it loads again as it shows. */
-	#loadReference() {
-		const { loading, loaded, error } = this.get().reference;
+	/**
+	 * The reference of the API: its routes.
+	 *
+	 * @return {Promise<boolean>} Whether it loaded.
+	 */
+	#fetchReference() {
+		return this.#request( 'reference', async () => {
+			const routes = await getReference();
 
-		if ( ! loading && ( ! loaded || error ) ) {
-			this.#request( 'reference', async () => {
-				const routes = await getReference();
-
-				return () => ( { routes } );
-			} );
-		}
+			return () => ( { routes } );
+		} );
 	}
 
-	/** The names the form of a book suggests. */
-	async #fetchTerms() {
-		this.#update( 'terms', () => ( { loading: true } ) );
-
-		try {
+	/**
+	 * The names the form of a book suggests.
+	 *
+	 * @return {Promise<boolean>} Whether they loaded.
+	 */
+	#fetchTerms() {
+		return this.#request( 'terms', async () => {
 			const found = await api.getTerms();
 
-			this.#update( 'terms', () => ( {
-				...found,
-				loading: false,
-				loaded: true,
-			} ) );
-		} catch {
-			this.#update( 'terms', () => ( { loading: false } ) );
-		}
+			return () => found;
+		} );
 	}
 
 	/** The reading stats; they stay as they were if they could not load. */

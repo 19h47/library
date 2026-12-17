@@ -89,7 +89,7 @@
 /**
  * The names the form of a book suggests, and whether they are loading or loaded.
  *
- * @typedef {Suggestions & Omit<Loading, 'error'>} Terms
+ * @typedef {Suggestions & Loading} Terms
  */
 
 /**
@@ -444,6 +444,7 @@ export function terms() {
 		series: [],
 		loading: false,
 		loaded: false,
+		error: '',
 	};
 }
 
