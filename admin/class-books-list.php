@@ -243,7 +243,7 @@ class Books_List {
 		}
 
 		foreach ( Meta::QUICK_EDIT_KEYS as $key ) {
-			printf( '<div class="%1$s">%2$s</div>', esc_attr( $key ), esc_textarea( (string) get_post_meta( $post->ID, $key, true ) ) );
+			printf( '<div data-key="%1$s">%2$s</div>', esc_attr( $key ), esc_textarea( (string) get_post_meta( $post->ID, $key, true ) ) );
 		}
 	}
 
