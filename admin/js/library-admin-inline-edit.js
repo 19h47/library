@@ -20,15 +20,17 @@
 			return;
 		}
 
-		inlineData.querySelectorAll( '[data-key]' ).forEach( ( value ) => {
-			/** @type {HTMLInputElement|HTMLSelectElement} */
-			const control = editRow.querySelector(
-				`[name="${ value.dataset.key }"]`
-			);
+		inlineData
+			.querySelectorAll( '[data-key]' )
+			.forEach( ( /** @type {HTMLElement} */ value ) => {
+				/** @type {HTMLInputElement|HTMLSelectElement} */
+				const control = editRow.querySelector(
+					`[name="${ value.dataset.key }"]`
+				);
 
-			if ( control ) {
-				control.value = value.textContent;
-			}
-		} );
+				if ( control ) {
+					control.value = value.textContent;
+				}
+			} );
 	};
 } )();
