@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.1
+Stable tag: 10.13.2
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,9 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.2 =
+* Fixed: reading app: an ISBN typed in the form of a book to add whose check digit is wrong, or that no range of the ISBN agency gives, says that it does not exist, no longer that the catalogue of the BnF does not answer.
 
 = 10.13.1 =
 * Changed: dashboard: the charts by year of the Reading and Ratings widgets leave out the years without readings, a dashed line breaking the axis where years are left out; the current year is kept. Past twenty years, only the first, those after a break, each fifth year and the last are labelled, every year still in the tooltip of its bar and in the table read by screen readers.
