@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.2
+Stable tag: 10.13.3
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,11 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.3 =
+* Fixed: reading app: the search of the catalogue of the BnF refuses an ISBN by its check digit alone, as the forms of a book do, and says so with their words. An ISBN of a publisher newer than the ranges of the plugin is searched, no longer said not to exist.
+* Fixed: an answer of the catalogue of the BnF without its records, such as a page of maintenance, says that the catalogue does not answer, and is asked again the next time, rather than that the catalogue does not know the ISBN, for a day.
+* Code only: the error codes of the route of the catalogue read in one place of the app.
 
 = 10.13.2 =
 * Fixed: reading app: an ISBN typed in the form of a book to add whose check digit is wrong, or that no range of the ISBN agency gives, says that it does not exist, no longer that the catalogue of the BnF does not answer.
