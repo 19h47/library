@@ -78,7 +78,7 @@ export class CatalogueStatusElement extends Component {
 				'library'
 			),
 			invalid: __(
-				'This ISBN does not exist: check its digits.',
+				'The last digit of the ISBN, its check digit, does not match the others: check them.',
 				'library'
 			),
 			unreachable: __(

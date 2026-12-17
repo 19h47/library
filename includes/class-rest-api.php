@@ -313,10 +313,11 @@ class Rest_API {
 				'permission_callback' => fn() => current_user_can( get_post_type_object( 'library_book' )->cap->publish_posts ),
 				'args'                => array(
 					'isbn' => array(
-						'description'       => __( 'ISBN of the book, with or without hyphens.', 'library' ),
-						'type'              => 'string',
-						'required'          => true,
-						'validate_callback' => fn( string $isbn ) => '' !== ISBN::format( $isbn ),
+						'description' => __( 'ISBN of the book, with or without hyphens.', 'library' ),
+						'type'        => 'string',
+						// The shape of an ISBN, as the field of the form takes it; its check digit is checked by the route.
+						'pattern'     => Meta::get_pattern( 'library_isbn' ),
+						'required'    => true,
 					),
 				),
 			),
@@ -670,12 +671,19 @@ class Rest_API {
 	/**
 	 * A book to add as the catalogue of the BnF describes it, from its ISBN, as its form takes it: its title, its people
 	 * with their roles, its publisher, collection and series, its original languages, its form and its meta by their names, its
-	 * edition languages among them, with the names of the library.
+	 * edition languages among them, with the names of the library. An ISBN whose check digit is wrong is refused before
+	 * the catalogue is asked, as the forms of a book refuse it.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function get_bnf_book( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$error = Meta::check_isbn_check_digit( $request['isbn'] );
+
+		if ( $error ) {
+			return $error;
+		}
+
 		$book = BnF::get_book( $request['isbn'] );
 
 		if ( null === $book ) {

@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.2
+Stable tag: 10.13.3
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -123,7 +123,7 @@ The routes of the plugin, under `/wp-json/library/v1`, to readers, the users who
 * `POST /books/<id>` – edits the record of a book, to users who can edit it: only the fields sent change, and a `featured_media` of 0 removes the cover of its edition. It gives the book back; 409 for an ISBN another book has.
 * `POST /books/<id>/shelf` – puts a book on the shelf of the reader its `status` says, and writes their copy: `printed_date`, `readings`, which replace theirs, `read`, `in_progress`, `rating`, `notes`, and `cover`, an image they uploaded, 0 to remove it. Only what is sent changes; a copy on a book on none of their shelves puts it among the books not kept. It gives the book back.
 * `DELETE /books/<id>/shelf` – takes a book off the shelves of the reader, unless they read it: 409.
-* `GET /books/bnf?isbn=<isbn>` – the book of an ISBN in the catalogue of the BnF, as `GET /books/<id>` gives a book; 404 when the catalogue does not know it, 502 when it does not answer. To users who can publish posts.
+* `GET /books/bnf?isbn=<isbn>` – the book of an ISBN in the catalogue of the BnF, as `GET /books/<id>` gives a book; 400 `library_isbn_check_digit` for an ISBN whose check digit is wrong, refused before the catalogue is asked, as the forms of a book refuse it; 404 when the catalogue does not know it, 502 when it does not answer, or answers without its records. To users who can publish posts.
 * `POST /covers` – uploads the photo of a cover, of an edition or of a copy, in its `file` field, named after its book from the fields of its form sent with it, `title`, `people`, `series` and `meta`: `charlie-adlard-walking-dead-vol-25-blood-for-blood.jpg`. It gives the image back as `wp/v2/media` does. To users who can upload files.
 * `GET /stats` – the books of the reader, the books read this year against last year, and the year the books to read would all be read at this pace.
 * `GET /readings` – the readings by month, latest first: `page` and `per_page` count months.
@@ -140,6 +140,11 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.3 =
+* Fixed: reading app: the search of the catalogue of the BnF refuses an ISBN by its check digit alone, as the forms of a book do, and says so with their words. An ISBN of a publisher newer than the ranges of the plugin is searched, no longer said not to exist.
+* Fixed: an answer of the catalogue of the BnF without its records, such as a page of maintenance, says that the catalogue does not answer, and is asked again the next time, rather than that the catalogue does not know the ISBN, for a day.
+* Code only: the error codes of the route of the catalogue read in one place of the app.
 
 = 10.13.2 =
 * Fixed: reading app: an ISBN typed in the form of a book to add whose check digit is wrong, or that no range of the ISBN agency gives, says that it does not exist, no longer that the catalogue of the BnF does not answer.

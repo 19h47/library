@@ -574,6 +574,25 @@ class Meta {
 	}
 
 	/**
+	 * Refuse an ISBN typed with a mistake, which its check digit tells, such as two digits swapped: the one rule of an ISBN
+	 * the forms of a book and the search of the catalogue of the BnF share. An ISBN of a range the agency gives after
+	 * the ranges of the plugin were updated passes.
+	 *
+	 * @param string $isbn ISBN typed.
+	 * @return WP_Error|null
+	 */
+	public static function check_isbn_check_digit( string $isbn ): ?WP_Error {
+		if ( ! ISBN::has_wrong_check_digit( $isbn ) ) {
+			return null;
+		}
+
+		/* translators: %s: ISBN typed, e.g. 978-2-07-036042-6. */
+		$message = sprintf( __( 'The last digit of the ISBN %s, its check digit, does not match the others: check them.', 'library' ), $isbn );
+
+		return new WP_Error( 'library_isbn_check_digit', $message, array( 'status' => 400 ) );
+	}
+
+	/**
 	 * Refuse an ISBN typed with a mistake, which its check digit tells, such as two digits swapped, or one another book of
 	 * the catalogue has, which the readers share: a reader puts that book on their shelves rather than adding it twice.
 	 * A new ISBN, or one that changes, so that a book saved with a wrong ISBN, or twice, before can still be edited. The
@@ -588,11 +607,10 @@ class Meta {
 			return null;
 		}
 
-		if ( ISBN::has_wrong_check_digit( $isbn ) ) {
-			/* translators: %s: ISBN typed, e.g. 978-2-07-036042-6. */
-			$message = sprintf( __( 'The last digit of the ISBN %s, its check digit, does not match the others: check them.', 'library' ), $isbn );
+		$error = self::check_isbn_check_digit( $isbn );
 
-			return new WP_Error( 'library_isbn_check_digit', $message, array( 'status' => 400 ) );
+		if ( $error ) {
+			return $error;
 		}
 
 		$book_id = self::find_isbn( $isbn, $post_id );

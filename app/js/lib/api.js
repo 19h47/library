@@ -842,11 +842,30 @@ export async function findTitle( title ) {
 }
 
 /**
- * The book of the ISBN `isbn` in the catalogue of the BnF, as its form takes it, or none when the catalogue has no book
- * of that ISBN.
+ * What the catalogue of the BnF answers for an ISBN: `found` and its book, as its form takes it; `unknown` for an ISBN
+ * it has no book of, `invalid` for one whose check digit is wrong, refused before it is asked, `unreachable` when it
+ * does not answer.
+ *
+ * @typedef {Object} BnfAnswer
+ * @property {'found'|'unknown'|'invalid'|'unreachable'} status What it answers.
+ * @property {CatalogBook|null}                          book   The book found, else none.
+ */
+
+/**
+ * What the catalogue of the BnF answers, by the code of the error of its route.
+ *
+ * @type {Object<string, BnfAnswer['status']>}
+ */
+const BNF_ERRORS = {
+	library_not_in_bnf: 'unknown',
+	library_isbn_check_digit: 'invalid',
+};
+
+/**
+ * What the catalogue of the BnF answers for the ISBN `isbn`: its book, as its form takes it, or why there is none.
  *
  * @param {string} isbn An ISBN.
- * @return {Promise<CatalogBook|null>} The book, or none.
+ * @return {Promise<BnfAnswer>} What the catalogue answers.
  */
 export async function findInBnf( isbn ) {
 	try {
@@ -855,13 +874,12 @@ export async function findInBnf( isbn ) {
 			path: addQueryArgs( '/library/v1/books/bnf', { isbn } ),
 		} );
 
-		return toForm( book );
+		return { status: 'found', book: toForm( book ) };
 	} catch ( error ) {
-		if ( 'library_not_in_bnf' === error?.code ) {
-			return null;
-		}
+		// Another error, such as a request that fails offline: the catalogue does not answer.
+		const status = BNF_ERRORS[ error?.code ] ?? 'unreachable';
 
-		throw error;
+		return { status, book: null };
 	}
 }
 

@@ -41,6 +41,13 @@ class BnF {
 	private const string API = 'https://catalogue.bnf.fr/api/SRU';
 
 	/**
+	 * Namespace of the elements of an answer of the SRU API around its records, such as their count.
+	 *
+	 * @var string
+	 */
+	private const string SRU = 'http://www.loc.gov/zing/srw/';
+
+	/**
 	 * Roles of the library by UNIMARC relator code: the author, the illustrator, who draws a comic, the translator, the
 	 * author of the work adapted or continued and the publishing director. Another role is left out, such as the author
 	 * of a preface, or the editor, who presents a classic as well as gathers texts.
@@ -169,14 +176,16 @@ class BnF {
 		);
 		$response = wp_remote_get( $url, array( 'timeout' => 15 ) );
 
-		// A catalogue that does not answer is asked again the next time.
-		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		$records = 200 === wp_remote_retrieve_response_code( $response ) ? self::parse( wp_remote_retrieve_body( $response ) ) : null;
+
+		// A catalogue that does not answer, or answers with a page or a diagnostic rather than its records, is asked again the next time.
+		if ( null === $records ) {
 			return new WP_Error( 'library_bnf_unreachable', __( 'The catalogue of the BnF does not answer: try again later.', 'library' ), array( 'status' => 502 ) );
 		}
 
 		// The catalogue finds an ISBN in other fields too, such as the one of another edition: the record of the book has it as its own.
 		$record = array_find(
-			self::parse( wp_remote_retrieve_body( $response ) ),
+			$records,
 			fn( array $item ) => (bool) array_intersect( $codes, self::get_isbns( $item ) )
 		);
 
@@ -187,16 +196,24 @@ class BnF {
 
 	/**
 	 * The records of an answer of the SRU API in UNIMARC, each as its fields by their tags, each field with its indicators
-	 * and its subfields by their codes; none for an answer that is not one.
+	 * and its subfields by their codes; none for an answer without records. Null for what is not an answer of the API, such
+	 * as a page of the site, or for a diagnostic, an error of the API, whose count of records is 0 all the same.
 	 *
 	 * @param string $xml Answer of the SRU API, its records in the schema unimarcXchange.
-	 * @return list<Record>
+	 * @return list<Record>|null
 	 */
-	public static function parse( string $xml ): array {
+	private static function parse( string $xml ): ?array {
 		$document = new DOMDocument();
 
 		if ( ! $xml || ! $document->loadXML( $xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING ) ) {
-			return array();
+			return null;
+		}
+
+		$count       = $document->getElementsByTagNameNS( self::SRU, 'numberOfRecords' )->length;
+		$diagnostics = $document->getElementsByTagNameNS( self::SRU, 'diagnostics' )->length;
+
+		if ( ! $count || $diagnostics ) {
+			return null;
 		}
 
 		$records = array();
