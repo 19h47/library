@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.7
+Stable tag: 10.14.0
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,9 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.14.0 =
+* Breaking: every row of `library_reading` has its `abandoned`, which the rows written before 10.8.0 lacked, and a reading of a known end is saved once, as an old import saved some twice: the plugin reads no other row. Migrate the data before updating, with your table prefix: `UPDATE wp_postmeta SET meta_value = JSON_SET( meta_value, '$.abandoned', JSON_EXTRACT( 'false', '$' ) ) WHERE meta_key LIKE 'library\_reading\_%' AND JSON_EXTRACT( meta_value, '$.abandoned' ) IS NULL`, then `DELETE m FROM wp_postmeta AS m INNER JOIN wp_postmeta AS o ON o.post_id = m.post_id AND o.meta_key = m.meta_key AND o.meta_value = m.meta_value AND o.meta_id < m.meta_id WHERE m.meta_key LIKE 'library\_reading\_%' AND IF( JSON_TYPE( JSON_EXTRACT( m.meta_value, '$.end' ) ) = 'STRING', JSON_UNQUOTE( JSON_EXTRACT( m.meta_value, '$.end' ) ), '' ) NOT IN ( '', '..' )` and `UPDATE wp_options SET option_value = option_value + 1 WHERE option_name = 'library_cache_generation'`. Readings of unknown dates stay each one of their own, as a book may have been read several times without dates.
 
 = 10.13.7 =
 * Code only: reading app: the form of a book is a sheet full screen on a phone rather than a dialog of its own; the fields of several inputs share the box of a field; a card a link covers, a text clamped to its lines and the title of a card each have one style; a reading of unknown dates says it in one attribute; the pill of the recap in the diary is a component of its own; a filter takes its label from its field; a date by its parts is a field of its form, through ElementInternals; nine classes no style nor script used are gone.
