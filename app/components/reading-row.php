@@ -28,6 +28,6 @@ $rating = Meta::get_ending_control(
 ?>
 <reading-row>
 	<?php Markup::render_component( 'reading-period' ); ?>
-	<span class="library-reading-row__unknown" data-part="unknown" hidden><?php esc_html_e( 'Unknown date', 'library' ); ?></span>
+	<span class="library-input library-reading-row__unknown"><?php esc_html_e( 'Unknown date', 'library' ); ?></span>
 	<?php echo $rating; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by WP_HTML_Tag_Processor, which escapes it. ?>
 </reading-row>

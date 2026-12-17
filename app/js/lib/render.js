@@ -588,8 +588,8 @@ export function renderMonth( month, count, $readings ) {
 }
 
 /**
- * Fills the link to the recap of `year`, the component recap-link, whichever its variant: its year, or its name, and where
- * it leads.
+ * Fills the link to the recap of `year`, the component recap-link or recap-pill: its year, or its name, and where it
+ * leads.
  *
  * @param {HTMLAnchorElement} $link The link.
  * @param {number}            year  The year.

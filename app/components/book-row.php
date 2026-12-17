@@ -21,9 +21,9 @@ $heading = Markup::get_heading( $args['level'] );
 <article class="app-item library-book-row" data-part="card">
 	<?php Markup::render_component( 'book-cover', array( 'attributes' => array( 'aria-hidden' => 'true' ) ) ); ?>
 	<div class="library-book-row__body">
-		<<?php echo esc_html( $heading ); ?> class="library-book-row__title">
+		<<?php echo esc_html( $heading ); ?> class="library-card-title">
 			<a class="library-card-link" data-part="link">
-				<span class="library-book-row__name" data-field="title"></span>
+				<span class="library-clamp library-book-row__name" data-field="title"></span>
 			</a>
 		</<?php echo esc_html( $heading ); ?>>
 		<p class="app-item__meta">

@@ -56,12 +56,14 @@ export function listenRows( $element, add, signal ) {
 
 			if ( $add ) {
 				const $row = add( $add );
+				// Its first field shown, however its row hides the others, else its button that removes it.
+				const $focus = [
+					...$row.querySelectorAll(
+						':is(input:not([type="hidden"]), select, textarea):enabled, [data-action="remove"]'
+					),
+				].find( ( $control ) => $control.checkVisibility() );
 
-				/** @type {HTMLElement} */ (
-					$row.querySelector(
-						':is(input:not([type="hidden"]), select, textarea):enabled:not([hidden] *), [data-action="remove"]'
-					)
-				).focus();
+				/** @type {HTMLElement} */ ( $focus ).focus();
 				$row.dispatchEvent( new Event( 'rowadd', { bubbles: true } ) );
 			}
 

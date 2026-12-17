@@ -121,10 +121,9 @@ export class FiltersSheetElement extends Component {
 	 * filter and how many values are checked, such as Forms · 3; empty while none is.
 	 *
 	 * @param {HTMLSelectElement|CheckboxesFieldElement} $field The field.
-	 * @param {string}                                   label  The label of its filter.
 	 * @return {string} What it chose.
 	 */
-	#chosen( $field, label ) {
+	#chosen( $field ) {
 		if ( $field instanceof HTMLSelectElement ) {
 			return $field.value ? $field.selectedOptions[ 0 ].textContent : '';
 		}
@@ -154,7 +153,7 @@ export class FiltersSheetElement extends Component {
 			);
 		}
 
-		return join( [ label, formatNumber( checked.length ) ] );
+		return join( [ $field.label, formatNumber( checked.length ) ] );
 	}
 
 	// The pills of the filters chosen and the button that opens them, as the fields stand.
@@ -166,8 +165,7 @@ export class FiltersSheetElement extends Component {
 		const chosen = [
 			...$chosen.querySelectorAll( '[data-filter]' ),
 		].filter( ( /** @type {HTMLElement} */ $pill ) => {
-			const { filter, label } = $pill.dataset;
-			const text = this.#chosen( this.#fieldOf( filter ), label );
+			const text = this.#chosen( this.#fieldOf( $pill.dataset.filter ) );
 
 			fill( $pill, { chosen: text } );
 			$pill.hidden = ! text;

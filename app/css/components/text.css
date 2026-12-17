@@ -1,7 +1,10 @@
 /**
  * Styles of text, atoms, as the text styles of a design file: the heading of a page or a dialog, large for the title
- * of a book, an excerpt, a text that starts with a capital and the text written in the admin. The sizes are tokens of
- * the base: --app-text-s to --app-text-3xl.
+ * of a book, an excerpt, a text clamped to its lines, a text that starts with a capital and the text written in the
+ * admin. The sizes are tokens of the base: --app-text-s to --app-text-3xl.
+ *
+ * Properties its place sets:
+ * - --library-clamp-lines: the lines of a text clamped, two by default.
  */
 
 @layer app.components {
@@ -23,14 +26,26 @@
 	}
 
 	/*
-	 * An excerpt, small and muted, three lines at most: the excerpt of a book card, the description of a term card.
-	 * Unprefixed line-clamp is in no stable browser yet: the prefixed one needs its box.
+	 * A text clamped to its lines, two unless its place says otherwise: a longer one ends in an ellipsis. Unprefixed
+	 * line-clamp is in no stable browser yet: the prefixed one needs its box.
 	 */
-	.library-excerpt {
+	.library-clamp {
 		display: -webkit-box;
 		overflow: hidden;
 		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 3;
+		-webkit-line-clamp: var(--library-clamp-lines, 2);
+	}
+
+	/* The title of a card, a book or a term: the size of the text, not bold, its heading level as its place sets it */
+	.library-card-title {
+		font-size: inherit;
+		font-weight: normal;
+	}
+
+	/* An excerpt, small and muted, three lines at most, clamped: the excerpt of a book card, the description of a term card */
+	.library-excerpt {
+		--library-clamp-lines: 3;
+
 		color: var(--app-text-muted);
 		font-family: var(--app-font-ui);
 		/* Small text, half a step below the title */

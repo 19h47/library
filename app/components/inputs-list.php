@@ -30,7 +30,7 @@ $description_id = "{$args['id']}-description";
 <inputs-list template="<?php echo esc_attr( $args['template'] ); ?>">
 <?php
 Markup::render_tag(
-	'<fieldset>',
+	'<fieldset class="library-field">',
 	$args['attributes'] + array(
 		'id'               => $args['id'],
 		'aria-describedby' => '' !== $args['description'] ? $description_id : null,

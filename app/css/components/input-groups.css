@@ -9,25 +9,13 @@
 		display: block;
 	}
 
-	input-groups > fieldset {
-		display: grid;
+	/* A field, its groups fields of their own, a field apart */
+	input-groups > .library-field {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--app-space-m);
-		min-inline-size: 0;
-		border: 0;
-	}
-
-	.library-input-groups__group {
-		min-inline-size: 0;
-		border: 0;
 	}
 
 	.library-input-groups__group:not(:has(li)) {
 		display: none;
-	}
-
-	/* A legend sits apart from the grid of its fieldset: its margin stands for the gap of a label */
-	.library-input-groups__group > legend {
-		margin-bottom: var(--app-space-xs);
 	}
 }

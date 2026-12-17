@@ -20,7 +20,7 @@ $args = wp_parse_args( $args, array( 'current' => false ) );
 <a class="<?php echo esc_attr( $args['current'] ? 'library-cover-link library-cover-link--current' : 'library-cover-link' ); ?>" data-part="link">
 	<?php Markup::render_component( 'book-cover' ); ?>
 	<?php if ( $args['current'] ) : ?>
-		<span class="library-cover-link__title" data-field="title"></span>
+		<span class="library-clamp library-cover-link__title" data-field="title"></span>
 		<span class="app-text-s app-font-ui app-uppercase library-tag library-tag--status" data-field="status" hidden></span>
 	<?php else : ?>
 		<span class="sr-only" data-field="state" hidden></span>

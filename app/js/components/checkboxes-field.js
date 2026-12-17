@@ -8,7 +8,7 @@ import { formatNumber } from 'library-app/format';
  * button may check them all, or uncheck them all once they are. The checkboxes are the field; the pills and that button
  * follow them, as the user checks them, as a reset of the form checks its defaults again, and as its place sets its value.
  *
- * Its API: `name`, the one of its checkboxes, which its form sends; `value`, the values checked, set without an event,
+ * Its API: `name`, the one of its checkboxes, which its form sends; `label`, the one of its legend; `value`, the values checked, set without an event,
  * as a checkbox checked by a script; `defaultValue`, the ones a reset of the form checks again; `options`, each choice,
  * its value and its label, in order, as those of a select; `counts`, how many each choice has, by value, such as the
  * books of a form, which its checkboxes show if they have room for it. A pill that removes a choice, and the button that
@@ -23,6 +23,11 @@ export class CheckboxesFieldElement extends Component {
 	/** @return {string} The name of its checkboxes, which its form sends. */
 	get name() {
 		return this.getAttribute( 'name' ) ?? '';
+	}
+
+	/** @return {string} Its label, the one of its legend. */
+	get label() {
+		return this.querySelector( 'legend' ).textContent.trim();
 	}
 
 	/** @return {string[]} The values checked. */

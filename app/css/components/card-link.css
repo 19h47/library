@@ -1,9 +1,23 @@
 /**
  * The link that covers a card, a molecule: the link of the title of a book card or of a book row, which opens the book from
- * anywhere on the card; the card shows its focus.
+ * anywhere on the card; the card that holds it shows that it is pointed at, and its focus.
  */
 
 @layer app.components {
+	/* The card it covers: its border firmer pointed at, its focus the one of the link */
+	.app-item:has(.library-card-link) {
+		position: relative;
+
+		&:hover {
+			border-color: var(--app-line);
+		}
+
+		&:has(.library-card-link:focus-visible) {
+			outline: var(--app-focus-outline);
+			outline-offset: var(--app-focus-outline-offset);
+		}
+	}
+
 	.library-card-link {
 		text-align: start;
 	}

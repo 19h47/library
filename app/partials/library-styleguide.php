@@ -116,7 +116,7 @@ $sizes = array(
 					<p class="library-heading library-heading--large">The title of a book</p>
 					<p class="app-text-s app-text-muted app-font-ui app-uppercase">A meta line · 2026</p>
 					<p class="library-capitalized">novembre 2026, as a month of the diary</p>
-					<p class="library-excerpt">The excerpt of a card, small and muted: a longer one ends in an ellipsis at the end of its third line, as this one does on a phone, where it goes on and on, well past the room of three lines of a card.</p>
+					<p class="library-excerpt library-clamp">The excerpt of a card, small and muted: a longer one ends in an ellipsis at the end of its third line, as this one does on a phone, where it goes on and on, well past the room of three lines of a card.</p>
 					<div class="library-prose">
 						<p>Text written in the admin, such as the notes of a book.</p>
 						<p>A second paragraph, with <em>a word in italics</em>.</p>
@@ -794,7 +794,7 @@ $sizes = array(
 			<figure>
 				<figcaption>
 					<h4 class="library-styleguide__name"><code>.library-sheet</code></h4>
-					<p>A dialog over the page, the filters or the choices of a field: <code>dialog-close</code> at its corner, a <code>.library-heading</code>, its fields and its main action; a sheet from the bottom of the screen on a phone, a dialog beyond, drawn here in its place</p>
+					<p>A dialog over the page, the filters or the choices of a field: <code>dialog-close</code> at its corner, a <code>.library-heading</code>, its fields and its main action; a sheet from the bottom of the screen on a phone, a dialog beyond, drawn here in its place. Full screen on a phone, <code>--screen</code>, the form of a book, its <code>dialog-close</code> fixed where the page has its toolbar</p>
 				</figcaption>
 				<div class="library-styleguide__frame">
 					<dialog class="library-sheet" id="library-styleguide-sheet" aria-labelledby="library-styleguide-sheet-title" open>
@@ -1001,7 +1001,7 @@ $sizes = array(
 								);
 								?>
 							</div>
-							<details class="library-disclosure library-reading__details">
+							<details class="library-disclosure">
 								<summary class="app-text-s app-text-muted app-font-ui app-uppercase">Read 2 times · April 4, 2025 · in 12 days</summary>
 								<p>Its readings, from their starts to their ends, each with the rating it ended with.</p>
 							</details>
@@ -1154,13 +1154,19 @@ $sizes = array(
 			<figure>
 				<figcaption>
 					<h4 class="library-styleguide__name"><code>recap-link</code></h4>
-					<p>The recap of a year: gone by, on the home in January, an <code>.app-item</code>; <code>pill</code>, in the diary before the latest month of a year gone by; <code>fillRecapLink()</code> fills both</p>
+					<p>The recap of a year gone by, on the home in January, an <code>.app-item</code>, its year large; <code>fillRecapLink()</code> fills it</p>
 				</figcaption>
 				<div class="library-styleguide__frame" data-sample="recap-link">
-					<?php
-					Markup::render_component( 'recap-link' );
-					Markup::render_component( 'recap-link', array( 'pill' => true ) );
-					?>
+					<?php Markup::render_component( 'recap-link' ); ?>
+				</div>
+			</figure>
+			<figure>
+				<figcaption>
+					<h4 class="library-styleguide__name"><code>recap-pill</code></h4>
+					<p>The recap of a year gone by, named in an <code>.app-pill</code>, in the diary before its latest month; <code>fillRecapLink()</code> fills it</p>
+				</figcaption>
+				<div class="library-styleguide__frame" data-sample="recap-pill">
+					<?php Markup::render_component( 'recap-pill' ); ?>
 				</div>
 			</figure>
 		</div>

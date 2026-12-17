@@ -71,4 +71,43 @@ test.describe( 'Dates', () => {
 
 		expect( meta.library_edition_date ).toBe( '2000-02-29' );
 	} );
+
+	test( 'a date by its parts is a field of its form, which sends it and resets it', async ( {
+		page,
+	} ) => {
+		await openApp( page, '&view=styleguide' );
+
+		const field = page
+			.locator( '[data-sample="partial-date"] partial-date' )
+			.first();
+		const date = field.getByRole( 'group' );
+
+		await date.getByLabel( 'Month' ).selectOption( '02' );
+		await date.getByLabel( 'Year' ).fill( '1999' );
+
+		const sent = await field.evaluate( ( $field ) => {
+			const $form = document.createElement( 'form' );
+
+			$field.before( $form );
+			$form.append( $field );
+
+			return new FormData( $form ).get( $field.getAttribute( 'name' ) );
+		} );
+
+		expect( sent ).toBe( '1999-02' );
+
+		// Its form reset empties its parts, and the day waits for a month again.
+		await field.evaluate( ( $field ) => $field.closest( 'form' ).reset() );
+		await expect( date.getByLabel( 'Month' ) ).toHaveValue( '' );
+		await expect( date.getByLabel( 'Day' ) ).toBeDisabled();
+		expect(
+			await field.evaluate( ( $field ) => {
+				const $form = $field.closest( 'form' );
+
+				return new FormData( $form ).get(
+					$field.getAttribute( 'name' )
+				);
+			} )
+		).toBe( '' );
+	} );
 } );

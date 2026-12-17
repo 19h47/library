@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T16:27:25+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:42:05+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -599,7 +599,7 @@ msgstr ""
 msgid "Start of the reading"
 msgstr "Début de la lecture"
 
-#: admin/partials/library-reading.php:40 app/partials/library-app.php:1033
+#: admin/partials/library-reading.php:40 app/partials/library-app.php:1032
 msgid "Remove this reading"
 msgstr "Retirer cette lecture"
 
@@ -690,7 +690,7 @@ msgid "Added"
 msgstr "Ajouté le"
 
 #: app/components/checkboxes-field.php:60
-#: app/js/components/checkboxes-field.js:103
+#: app/js/components/checkboxes-field.js:108
 msgid "Check all"
 msgstr "Tout cocher"
 
@@ -738,7 +738,7 @@ msgstr ""
 msgid "Day"
 msgstr "Jour"
 
-#: app/components/recap-link.php:25
+#: app/components/recap-link.php:16
 msgid "The recap of the year"
 msgstr "Le bilan de l’année"
 
@@ -998,27 +998,27 @@ msgstr "Choisir une forme"
 msgid "More details"
 msgstr "Plus de détails"
 
-#: app/partials/library-app.php:956 app/partials/library-app.php:967
+#: app/partials/library-app.php:955 app/partials/library-app.php:966
 msgid "Add a language"
 msgstr "Ajouter une langue"
 
-#: app/partials/library-app.php:991
+#: app/partials/library-app.php:990
 msgid "Excerpt"
 msgstr "Extrait"
 
-#: app/partials/library-app.php:1005
+#: app/partials/library-app.php:1004
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: app/partials/library-app.php:1005
+#: app/partials/library-app.php:1004
 msgid "Save"
 msgstr "Enregistrer"
 
-#: app/partials/library-app.php:1009
+#: app/partials/library-app.php:1008
 msgid "Edit in the dashboard"
 msgstr "Modifier dans le tableau de bord"
 
-#: app/partials/library-app.php:1064
+#: app/partials/library-app.php:1063
 msgid "Remove this person"
 msgstr "Retirer cette personne"
 
@@ -3466,7 +3466,7 @@ msgstr ""
 "Le dernier chiffre de l’ISBN, sa clé de contrôle, ne correspond pas aux "
 "autres : vérifiez-les."
 
-#: app/js/components/checkboxes-field.js:102
+#: app/js/components/checkboxes-field.js:107
 msgid "Uncheck all"
 msgstr "Tout décocher"
 
@@ -3476,7 +3476,7 @@ msgid "Show %s"
 msgstr "Afficher %s"
 
 #. translators: %s: values left out of a filter, e.g. Novel and Essay.
-#: app/js/components/filters-sheet.js:152
+#: app/js/components/filters-sheet.js:151
 msgid "All but %s"
 msgstr "Sauf %s"
 

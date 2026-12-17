@@ -58,15 +58,12 @@
 	}
 
 	/*
-	 * Four lines of the title fill the frame: a longer one ends in an ellipsis, its words broken with hyphens. Its height is
-	 * the one of its lines, as Safari still draws the lines after the ellipsis in a higher box. Unprefixed line-clamp is
-	 * in no stable browser yet: the prefixed one needs its box.
+	 * Four lines of the title fill the frame, clamped: a longer one ends in an ellipsis, its words broken with hyphens. Its
+	 * height is the one of its lines, as Safari still draws the lines after the ellipsis in a higher box.
 	 */
 	.library-book-cover__title {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 4;
-		overflow: hidden;
+		--library-clamp-lines: 4;
+
 		overflow-wrap: anywhere;
 		hyphens: auto;
 	}

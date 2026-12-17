@@ -1,6 +1,6 @@
 /**
  * A disclosure, a details: its summary, which opens it, then its contents, a gap apart, as are its contents with one
- * another, rather than a margin of each. Its place gives it a class of its own for what it holds.
+ * another, rather than a margin of each; a pill among them as wide as its text, rather than the line.
  *
  * Properties its place sets:
  * - --library-disclosure-gap: the gap between its summary and its contents, and between its contents, a step by default.
@@ -16,5 +16,9 @@
 	.library-disclosure[open]::details-content {
 		display: grid;
 		gap: var(--library-disclosure-gap, var(--app-space-m));
+	}
+
+	.library-disclosure > .app-pill {
+		justify-self: start;
 	}
 }

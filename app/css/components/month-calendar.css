@@ -99,14 +99,6 @@
 		object-fit: cover;
 	}
 
-	/* Its title, two lines at most. Unprefixed line-clamp is in no stable browser yet: the prefixed one needs its box. */
-	.library-month-calendar__title {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
-	}
-
 	.library-month-calendar__cover:not([hidden]) + .library-month-calendar__title {
 		position: absolute;
 		inline-size: 1px;

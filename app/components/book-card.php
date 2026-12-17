@@ -22,10 +22,10 @@ $heading = Markup::get_heading( $args['level'] );
 	<?php Markup::render_component( 'book-cover', array( 'attributes' => array( 'aria-hidden' => 'true' ) ) ); ?>
 	<div class="library-book-card__body">
 		<p class="app-item__meta" data-field="credits"></p>
-		<<?php echo esc_html( $heading ); ?> class="library-book-card__title">
+		<<?php echo esc_html( $heading ); ?> class="library-card-title library-book-card__title">
 			<a class="library-card-link" data-part="link" data-field="title"></a>
 		</<?php echo esc_html( $heading ); ?>>
-		<p class="library-excerpt" data-field="excerpt" hidden></p>
+		<p class="library-excerpt library-clamp" data-field="excerpt" hidden></p>
 		<p class="app-item__meta">
 			<span data-field="state"></span>
 			<span class="library-tag" data-field="form" hidden></span>

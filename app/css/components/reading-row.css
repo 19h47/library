@@ -1,6 +1,7 @@
 /**
  * A reading of a book on its row, a molecule, its custom element its root: its period, or that its dates are unknown,
- * then its rating under it, closer to it than to the rows around, the button that removes the row beside them.
+ * data-unknown, then its rating under it, closer to it than to the rows around, the button that removes the row beside
+ * them.
  */
 
 @layer app.components {
@@ -13,10 +14,12 @@
 	.library-reading-row__unknown {
 		display: flex;
 		align-items: center;
-		min-block-size: var(--app-control-size);
-		padding-inline: 1em;
-		border: 1px solid var(--app-line-soft);
-		border-radius: var(--app-radius-m);
 		color: var(--app-text-muted);
+	}
+
+	/* Its period, or that its dates are unknown, as data-unknown says */
+	reading-row[data-unknown] > reading-period,
+	reading-row:not([data-unknown]) > .library-reading-row__unknown {
+		display: none;
 	}
 }
