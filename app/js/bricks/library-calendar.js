@@ -9,28 +9,18 @@ import {
 	showBusy,
 } from 'library-app/behaviors';
 import { urlOf } from 'library-app/router';
-import { calendarId } from 'library-app/parts';
+import {
+	calendarDays,
+	calendarId,
+	calendarReadingCount,
+	dayOfYear,
+} from 'library-app/parts';
 import { formatDate, formatMonthName, formatNumber } from 'library-app/format';
 
 /**
  * @import { CalendarPeriod, CalendarScale, DiaryCalendar } from 'library-app/parts'
  * @import { CalendarDay } from '../components/month-calendar.js'
  */
-
-// A day, in milliseconds, to count the days of a year from its first one.
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-/**
- * The day of its year of a day of `month`, from 0 for January 1st.
- *
- * @param {number} year  The year.
- * @param {number} month The month, from 0.
- * @param {number} day   The day of the month, from 1.
- * @return {number} The day of the year.
- */
-function dayOfYear( year, month, day ) {
-	return ( Date.UTC( year, month, day ) - Date.UTC( year, 0, 1 ) ) / DAY_MS;
-}
 
 /**
  * A day as an ISO 8601 date: 2026-11-24.
@@ -243,24 +233,9 @@ class LibraryCalendarElement extends Brick {
 	 *
 	 * @param {DiaryCalendar} calendar The calendar.
 	 */
-	#fillStats( { year, month, day, scale, levels, pages, ends, error } ) {
-		const [ first, last ] = {
-			year: [ 0, levels.length ],
-			month: [
-				dayOfYear( year, month, 1 ),
-				dayOfYear( year, month + 1, 1 ),
-			],
-			day: [
-				dayOfYear( year, month, day ),
-				dayOfYear( year, month, day + 1 ),
-			],
-		}[ scale ];
-		const finished = Object.entries( ends )
-			.filter(
-				( [ index ] ) =>
-					Number( index ) >= first && Number( index ) < last
-			)
-			.flatMap( ( [ , ids ] ) => ids );
+	#fillStats( calendar ) {
+		const { year, month, day, scale, pages, error } = calendar;
+		const [ first, last ] = calendarDays( calendar );
 		const finishedPages = pages
 			.slice( first, last )
 			.reduce( ( sum, count ) => sum + count, 0 );
@@ -274,7 +249,7 @@ class LibraryCalendarElement extends Brick {
 				month: formatDate( isoDate( year, month, 1 ).slice( 0, 7 ) ),
 				day: formatDate( isoDate( year, month, day ), 'full' ),
 			}[ scale ],
-			readings: figure( finished.length ),
+			readings: figure( calendarReadingCount( calendar ) ),
 			pages: figure( finishedPages ),
 			status: error,
 		} );

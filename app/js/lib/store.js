@@ -597,9 +597,9 @@ class LibraryStore extends Store {
 	 * @param {PageView} key The page.
 	 */
 	loadMorePageBooks( key ) {
-		const { loading, page: current, pages: last } = this.get()[ key ];
+		const { loading, page: current, books } = this.get()[ key ];
 
-		if ( ! loading && current < last ) {
+		if ( ! loading && current * perPage < books.length ) {
 			this.#fetchPageBooks( key, current + 1 );
 		}
 	}
@@ -1262,14 +1262,10 @@ class LibraryStore extends Store {
 
 		this.set( ( state ) => ( { ...state, terms: terms() } ) );
 		this.#reloadLoaded();
-
-		if ( book ) {
-			api.getBook( book )
-				.then( ( loaded ) => this.#addBooks( [ loaded ] ) )
-				.catch( () => {} );
-		}
-
-		this.#fetchBooks( pageBooks, { fresh: true } ).catch( () => {} );
+		// The book open with them, though they are loaded, as they may have changed elsewhere.
+		this.#fetchBooks( [ ...( book ? [ book ] : [] ), ...pageBooks ], {
+			fresh: true,
+		} ).catch( () => {} );
 	}
 
 	/**
@@ -1310,22 +1306,25 @@ class LibraryStore extends Store {
 
 	/**
 	 * Loads the resource `key` through `request`, which returns what its state takes, from the state as it is then: it is
-	 * loading meanwhile, then loaded, or says why it could not; a request cancelled leaves it to the one that cancelled
-	 * it. `start` is what its state takes as it starts, `end` as it ends, either way. Returns whether it loaded.
+	 * loading meanwhile, then loaded, or says why it could not. It cancels the request of the resource running, if any,
+	 * whose state it then leaves to it: `request` takes the signal that cancels it. `start` is what its state takes as it
+	 * starts, `end` as it ends, either way. Returns whether it loaded.
 	 *
 	 * @template {Part} K
-	 * @param {K}                                                         key             The resource.
-	 * @param {() => Promise<( current: State[K] ) => Partial<State[K]>>} request         The request.
-	 * @param {Object}                                                    [options]       Options.
-	 * @param {Partial<State[K]>}                                         [options.start] What its state takes as it starts.
-	 * @param {Partial<State[K]>}                                         [options.end]   What its state takes as it ends.
+	 * @param {K}                                                                              key             The resource.
+	 * @param {( signal: AbortSignal ) => Promise<( current: State[K] ) => Partial<State[K]>>} request         The request.
+	 * @param {Object}                                                                         [options]       Options.
+	 * @param {Partial<State[K]>}                                                              [options.start] What its state takes as it starts.
+	 * @param {Partial<State[K]>}                                                              [options.end]   What its state takes as it ends.
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	async #request( key, request, { start = {}, end = {} } = {} ) {
+		const signal = this.#signal( key );
+
 		this.#update( key, () => ( { loading: true, error: '', ...start } ) );
 
 		try {
-			const update = await request();
+			const update = await request( signal );
 
 			this.#update( key, ( current ) => ( {
 				...update( current ),
@@ -1417,13 +1416,12 @@ class LibraryStore extends Store {
 			this.#timeout = 0;
 		}
 
-		const signal = this.#signal( list );
 		const query = queryOf( list, this.get() );
 		const size = Math.min( Math.max( count, perPage ), maxPerPage );
 
 		return this.#request(
 			list,
-			async () => {
+			async ( signal ) => {
 				const { books, total } = await api.findBooks( query, {
 					offset,
 					count: size,
@@ -1506,9 +1504,7 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchDiary( number ) {
-		const signal = this.#signal( 'diary' );
-
-		return this.#request( 'diary', async () => {
+		return this.#request( 'diary', async ( signal ) => {
 			const {
 				months,
 				total,
@@ -1563,10 +1559,10 @@ class LibraryStore extends Store {
 	 * @param {number} position Its position, from 0.
 	 */
 	async #fetchIdea( position ) {
-		const isLoaded = await this.#request( 'idea', async () => {
-			const found = await api.getIdea( position );
+		const isLoaded = await this.#request( 'idea', async ( signal ) => {
+			const found = await api.getIdea( position, { signal } );
 
-			await this.#fetchBooks( [ found.book_id ] );
+			await this.#fetchBooks( [ found.book_id ], { signal } );
 
 			return () => ( {
 				book_id: found.book_id,
@@ -1576,7 +1572,8 @@ class LibraryStore extends Store {
 			} );
 		} );
 
-		if ( ! isLoaded ) {
+		// Cancelled, it leaves the idea to the one loading.
+		if ( ! isLoaded && ! this.get().idea.loading ) {
 			this.#update( 'idea', () => ( { book_id: 0 } ) );
 		}
 	}
@@ -1589,8 +1586,7 @@ class LibraryStore extends Store {
 	 * @param {PageView} key The page.
 	 */
 	async #fetchPage( key ) {
-		const signal = this.#signal( key );
-		const isLoaded = await this.#request( key, async () => {
+		const isLoaded = await this.#request( key, async ( signal ) => {
 			const data = await api.getPage( key, this.get()[ key ].id, {
 				signal,
 			} );
@@ -1601,12 +1597,7 @@ class LibraryStore extends Store {
 
 			await this.#fetchBooks( [ ...items, ...data.wishes ], { signal } );
 
-			return () => ( {
-				...data,
-				items,
-				total: data.books.length,
-				pages: Math.ceil( data.books.length / perPage ),
-			} );
+			return () => ( { ...data, items } );
 		} );
 
 		if ( isLoaded && ! this.get()[ key ].page ) {
@@ -1622,13 +1613,12 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchPageBooks( key, number ) {
-		const { signal } = this.#controllers[ key ];
 		const ids = this.get()[ key ].books.slice(
 			( number - 1 ) * perPage,
 			number * perPage
 		);
 
-		return this.#request( key, async () => {
+		return this.#request( key, async ( signal ) => {
 			await this.#fetchBooks( ids, { signal } );
 
 			return ( current ) => ( {
@@ -1645,10 +1635,9 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchCalendar() {
-		const signal = this.#signal( 'calendar' );
 		const { calendar: current, forms: chosen, rating } = this.get();
 
-		return this.#request( 'calendar', async () => {
+		return this.#request( 'calendar', async ( signal ) => {
 			const loaded = await api.getCalendar(
 				current.year,
 				{ forms: chosen, rating },
@@ -1670,10 +1659,9 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchRecap() {
-		const signal = this.#signal( 'recap' );
 		const { year } = this.get().recap;
 
-		return this.#request( 'recap', async () => {
+		return this.#request( 'recap', async ( signal ) => {
 			// Its days, of every form and every rating, are the ones of its calendar.
 			const [ loaded, days ] = await Promise.all( [
 				api.getRecap( year, { signal } ),
@@ -1694,18 +1682,16 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether it loaded.
 	 */
 	#fetchVolumes( name ) {
-		const signal = this.#signal( 'volumes' );
-
 		if ( name !== this.get().volumes.name ) {
 			this.set( ( state ) => ( { ...state, volumes: volumes( name ) } ) );
 		}
 
-		return this.#request( 'volumes', async () => {
+		return this.#request( 'volumes', async ( signal ) => {
 			const ids = this.#addBooks(
 				await api.getVolumes( name, { signal } )
 			);
 
-			return () => ( { items: ids, total: ids.length } );
+			return () => ( { items: ids } );
 		} );
 	}
 
@@ -1715,8 +1701,8 @@ class LibraryStore extends Store {
 	 * @return {Promise<boolean>} Whether they loaded.
 	 */
 	#fetchAchievements() {
-		return this.#request( 'achievements', async () => {
-			const { earned, close } = await api.getAchievements();
+		return this.#request( 'achievements', async ( signal ) => {
+			const { earned, close } = await api.getAchievements( { signal } );
 
 			return () => ( { earned, close } );
 		} );
@@ -1755,7 +1741,9 @@ class LibraryStore extends Store {
 	/** The reading stats; they stay as they were if they could not load. */
 	async #fetchStats() {
 		try {
-			const stats = await api.getStats();
+			const stats = await api.getStats( {
+				signal: this.#signal( 'stats' ),
+			} );
 
 			this.set( ( state ) => ( { ...state, stats } ) );
 		} catch {}

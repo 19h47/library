@@ -17,7 +17,7 @@
  */
 
 // The end of a reading in progress, which has none yet, as an interval of ISO 8601-2 left open: 2026-11-08/..
-export const IN_PROGRESS = '..';
+const IN_PROGRESS = '..';
 // How a reading ended, abandoned, in the choice of its rating on its row of a form, rather than a rating.
 export const ABANDONED = 'abandoned';
 

@@ -3,6 +3,7 @@ import { Brick } from 'library-app/brick';
 import { __, _x, sprintf } from 'library-app/app';
 import { pathOf } from 'library-app/reference';
 import { clone, fill } from 'library-app/dom';
+import { showBusy } from 'library-app/behaviors';
 
 /**
  * @import { ApiArg, ApiEndpoint, ApiProperty, ApiRoute, ApiTry } from 'library-app/reference'
@@ -124,7 +125,7 @@ class LibraryApiElement extends Brick {
 				const values = Object.fromEntries(
 					[ ...new FormData( $form ) ].map( ( [ name, value ] ) => [
 						name,
-						String( value ).trim(),
+						value.toString().trim(),
 					] )
 				);
 
@@ -139,7 +140,7 @@ class LibraryApiElement extends Brick {
 				( state ) => state.reference,
 				( { loading, error } ) => {
 					fill( this, { status: error } );
-					$routes.setAttribute( 'aria-busy', String( loading ) );
+					showBusy( $routes, loading );
 				}
 			),
 			store.select(
@@ -148,7 +149,7 @@ class LibraryApiElement extends Brick {
 					this.#routes.clear();
 					$routes.replaceChildren(
 						...routes.map( ( route, index ) =>
-							this.#renderRoute( route, String( index ) )
+							this.#renderRoute( route, index.toString() )
 						)
 					);
 				}
@@ -259,7 +260,7 @@ class LibraryApiElement extends Brick {
 		/** @type {HTMLElement} */
 		const $answer = $endpoint.querySelector( '[data-row="answer"]' );
 		const status = tried.status
-			? String( tried.status )
+			? tried.status.toString()
 			: __( 'No answer', 'library' );
 		const total = tried.total
 			? /* translators: %s: number of items of a collection the API gives. */
@@ -267,7 +268,7 @@ class LibraryApiElement extends Brick {
 			: '';
 
 		$answer.hidden = false;
-		$answer.setAttribute( 'aria-busy', String( tried.loading ) );
+		showBusy( $answer, tried.loading );
 		$answer.querySelector( '[data-field="summary"]' ).textContent =
 			tried.loading
 				? __( 'Loading…', 'library' )

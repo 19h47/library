@@ -40,7 +40,7 @@ class LibraryVolumesElement extends Brick {
 			fill( this, {
 				name: series.name,
 				count: join( [
-					formatBooks( series.total ),
+					formatBooks( series.items.length ),
 					formatRead( read ),
 				] ),
 			} );

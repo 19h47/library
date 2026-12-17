@@ -710,20 +710,6 @@ export async function getBooks( ids, { signal } = {} ) {
 }
 
 /**
- * The book `id` from the API, though it is loaded, as it may have changed elsewhere.
- *
- * @param {number} id Book ID.
- * @return {Promise<Book>} The book.
- */
-export async function getBook( id ) {
-	return toBook(
-		await apiFetch( {
-			path: addQueryArgs( `/wp/v2/books/${ id }`, BOOK_QUERY ),
-		} )
-	);
-}
-
-/**
  * The books `query` finds from `offset`, `count` of them, and how many it finds in all: `query` as the API reads it, its
  * search, shelves, forms and order.
  *
@@ -924,12 +910,15 @@ export async function getReadings( page, filters, { signal } = {} ) {
 /**
  * The idea at `position` in the week's list, with the ID of its book.
  *
- * @param {number} position Its position, from 0.
+ * @param {number}      position         Its position, from 0.
+ * @param {Object}      [options]        Options.
+ * @param {AbortSignal} [options.signal] Cancels the request.
  * @return {Promise<Idea>} The idea.
  */
-export function getIdea( position ) {
+export function getIdea( position, { signal } = {} ) {
 	return apiFetch( {
 		path: addQueryArgs( '/library/v1/idea', { position } ),
+		signal,
 	} );
 }
 
@@ -1005,19 +994,23 @@ export function getCalendar( year, filters, { signal } = {} ) {
 /**
  * The achievements earned and close to be earned.
  *
+ * @param {Object}      [options]        Options.
+ * @param {AbortSignal} [options.signal] Cancels the request.
  * @return {Promise<Achievements>} The achievements.
  */
-export function getAchievements() {
-	return apiFetch( { path: '/library/v1/achievements' } );
+export function getAchievements( { signal } = {} ) {
+	return apiFetch( { path: '/library/v1/achievements', signal } );
 }
 
 /**
  * The reading stats.
  *
+ * @param {Object}      [options]        Options.
+ * @param {AbortSignal} [options.signal] Cancels the request.
  * @return {Promise<Stats>} The stats.
  */
-export function getStats() {
-	return apiFetch( { path: '/library/v1/stats' } );
+export function getStats( { signal } = {} ) {
+	return apiFetch( { path: '/library/v1/stats', signal } );
 }
 
 /**
@@ -1192,6 +1185,6 @@ function appendFields( body, values, base = '' ) {
 			return;
 		}
 
-		body.append( name, String( value ) );
+		body.append( name, value.toString() );
 	} );
 }
