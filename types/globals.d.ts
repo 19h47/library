@@ -1,5 +1,5 @@
 /**
- * What the pages of the plugin give their scripts: the packages of WordPress as wp, and the data of the reading app,
+ * What the pages of the plugin give their scripts: the packages of WordPress as wp, wp.date among them, which writes a date in the format of the site, and the data of the reading app,
  * which get_config() of the app prints; the quick edit of WordPress; and what the browsers have that TypeScript does not
  * type yet: the Navigation API, which the router of the app goes through, moveBefore(), the focusVisible option of
  * focus() and the Barcode Detection API, which reads the ISBN of a book in the photo of its barcode.
@@ -17,6 +17,17 @@ declare global {
 			i18n: typeof i18n;
 			url: typeof url;
 			a11y: typeof a11y;
+			// The two functions of wp-date the admin calls, as WordPress gives them: its package brings Moment, untyped.
+			date: {
+				dateI18n: (
+					format: string,
+					date?: Date | string | number,
+					timezone?: string | boolean
+				) => string;
+				getSettings: () => {
+					formats: { date: string; time: string; datetime: string };
+				};
+			};
 		};
 		libraryApp: {
 			statuses: string;

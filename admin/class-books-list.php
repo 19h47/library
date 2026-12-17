@@ -150,19 +150,20 @@ class Books_List {
 			case 'library_read_date':
 				$read_dates = Readings::get_read_dates( Shelf::get_readings( $post_id, $reader ) );
 				$readings   = count( $read_dates );
-
-				if ( ! $read_dates ) {
-					$output .= '—';
-					break;
-				}
-
-				$read_date = end( $read_dates );
-				$output   .= esc_html( '' !== $read_date ? date_i18n( get_option( 'date_format' ), strtotime( $read_date ) ) : __( 'Unknown date', 'library' ) );
+				$read_date  = (string) end( $read_dates );
+				$text       = match ( true ) {
+					! $read_dates => '—',
+					'' === $read_date => __( 'Unknown date', 'library' ),
+					default => date_i18n( get_option( 'date_format' ), strtotime( $read_date ) ),
+				};
 
 				if ( $readings > 1 ) {
 					/* translators: %s: number of readings of a book. */
-					$output .= ' · ' . esc_html( sprintf( _n( '%s reading', '%s readings', $readings, 'library' ), number_format_i18n( $readings ) ) );
+					$text .= ' · ' . sprintf( _n( '%s reading', '%s readings', $readings, 'library' ), number_format_i18n( $readings ) );
 				}
+
+				// The Read checkbox writes it again once saved.
+				$output .= '<span data-part="read-date">' . esc_html( $text ) . '</span>';
 
 				break;
 			case 'library_rating':
@@ -208,6 +209,7 @@ class Books_List {
 			),
 			'span'  => array(
 				'class'       => true,
+				'data-part'   => true,
 				'title'       => true,
 				'aria-hidden' => true,
 			),
