@@ -295,7 +295,7 @@ class Metaboxes {
 			return;
 		}
 
-		wp_admin_notice( esc_html__( 'A book you have read stays on your shelves. Mark it as not kept instead.', 'library' ), array( 'type' => 'warning' ) );
+		wp_admin_notice( esc_html( Shelf::stays_read()->get_error_message() ), array( 'type' => 'warning' ) );
 	}
 
 	/**

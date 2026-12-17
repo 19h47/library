@@ -23,30 +23,6 @@ namespace Library;
 class Rest_Schemas {
 
 	/**
-	 * The schema of each route of the plugin, by its pattern, as register_rest_route() takes it.
-	 *
-	 * @return array<non-falsy-string,callable():array<string,mixed>>
-	 */
-	public static function get_schemas(): array {
-		return array(
-			'books'                     => array( self::class, 'get_book' ),
-			'books/(?P<id>\d+)'         => array( self::class, 'get_book_form' ),
-			'books/(?P<id>\d+)/shelf'   => array( self::class, 'get_book' ),
-			'books/bnf'                 => array( self::class, 'get_book_form' ),
-			'covers'                    => array( self::class, 'get_cover' ),
-			'stats'                     => array( self::class, 'get_stats' ),
-			'readings'                  => array( self::class, 'get_readings' ),
-			'idea'                      => array( self::class, 'get_idea' ),
-			'achievements'              => array( self::class, 'get_achievements' ),
-			'calendars/(?P<year>\d{4})' => array( self::class, 'get_calendar' ),
-			'recaps/(?P<year>\d{4})'    => array( self::class, 'get_recap' ),
-			'people/(?P<id>\d+)'        => array( self::class, 'get_person' ),
-			'series/(?P<id>\d+)'        => array( self::class, 'get_series' ),
-			'publishers/(?P<id>\d+)'    => array( self::class, 'get_publisher' ),
-		);
-	}
-
-	/**
 	 * A schema of the plugin: its title, and its properties.
 	 *
 	 * @param string              $title      Title, the name of what it describes.
@@ -352,7 +328,8 @@ class Rest_Schemas {
 	}
 
 	/**
-	 * A book as its form edits it: its names as typed, each with its role, its terms and its meta by their names.
+	 * A book as its form edits it: its names as typed, each with its role, its terms and its meta by their names. The
+	 * routes that add and edit a book take their arguments from it, its defaults and its title required for a book added.
 	 *
 	 * @return array<string,mixed>
 	 */
@@ -372,20 +349,45 @@ class Rest_Schemas {
 		return self::build(
 			'library-book-form',
 			array(
-				'id'         => self::property( 'integer', __( 'ID of the book, none for a book of the catalogue.', 'library' ) ),
-				'title'      => self::property( 'string', __( 'Title of the book.', 'library' ) ),
-				'excerpt'    => self::property( 'string', __( 'Summary of the book in a few words, its excerpt.', 'library' ) ),
+				'id'         => self::property( 'integer', __( 'ID of the book, none for a book of the catalogue.', 'library' ), array( 'readonly' => true ) ),
+				'title'      => self::property(
+					'string',
+					__( 'Title of the book.', 'library' ),
+					array(
+						'required'    => true,
+						'pattern'     => '\\S',
+						'arg_options' => array( 'sanitize_callback' => 'sanitize_text_field' ),
+					)
+				),
+				'excerpt'    => self::property( 'string', __( 'Summary of the book in a few words, its excerpt.', 'library' ), array( 'default' => '' ) ),
 				'people'     => self::property(
 					'array',
 					__( 'People of the book, by their name or another one, each with its role, such as colorist; a name not found adds a person.', 'library' ),
-					array( 'items' => self::get_book_person() )
+					array(
+						'items'   => self::get_book_person(),
+						'default' => array(),
+					)
 				),
-				'publisher'  => self::property( 'string', __( 'Name of the publisher; a name not found adds a publisher.', 'library' ) ),
-				'collection' => self::property( 'string', __( 'Collection, under the publisher and sent with it, a sub-collection after its collection, separated with commas, such as “Folio, Science-fiction”; a name not found adds a collection.', 'library' ) ),
-				'series'     => self::property( 'string', __( 'Series, after its cycles, separated with commas, such as “Star Wars, Young Jedi Knights”; a name not found adds a series, or a cycle.', 'library' ) ),
-				'languages'  => self::property( 'array', __( 'Term IDs of the original languages.', 'library' ), array( 'items' => array( 'type' => 'integer' ) ) ),
-				'form'       => self::property( 'integer', __( 'Term ID of the form, such as a novel or a comic.', 'library' ) ),
-				'meta'       => self::property( 'object', __( 'Book meta by their names, without the prefix of their keys, such as isbn, as the book form saves them.', 'library' ), array( 'properties' => $meta ) ),
+				'publisher'  => self::property( 'string', __( 'Name of the publisher; a name not found adds a publisher.', 'library' ), array( 'default' => '' ) ),
+				'collection' => self::property( 'string', __( 'Collection, under the publisher and sent with it, a sub-collection after its collection, separated with commas, such as “Folio, Science-fiction”; a name not found adds a collection.', 'library' ), array( 'default' => '' ) ),
+				'series'     => self::property( 'string', __( 'Series, after its cycles, separated with commas, such as “Star Wars, Young Jedi Knights”; a name not found adds a series, or a cycle.', 'library' ), array( 'default' => '' ) ),
+				'languages'  => self::property(
+					'array',
+					__( 'Term IDs of the original languages.', 'library' ),
+					array(
+						'items'   => array( 'type' => 'integer' ),
+						'default' => array(),
+					)
+				),
+				'form'       => self::property( 'integer', __( 'Term ID of the form, such as a novel or a comic.', 'library' ), array( 'default' => 0 ) ),
+				'meta'       => self::property(
+					'object',
+					__( 'Book meta by their names, without the prefix of their keys, such as isbn, as the book form saves them.', 'library' ),
+					array(
+						'properties' => $meta,
+						'default'    => array(),
+					)
+				),
 			)
 		);
 	}

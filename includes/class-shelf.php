@@ -12,6 +12,8 @@
 
 namespace Library;
 
+use WP_Error;
+
 /**
  * Keeps on a book, in meta of their own, where it is for each reader, since when, when their copy was printed, their
  * readings, their notes and the photo of their copy: its key followed by their user ID, `library_status_12`. The catalogue is shared, its books published; a book
@@ -334,6 +336,15 @@ class Shelf {
 		$copy = self::get_values( $book_id, $reader );
 
 		return $copy['library_reading'] || '' !== $copy['library_printed_date'] || '' !== $copy['library_notes'] || 0 !== $copy['library_cover'];
+	}
+
+	/**
+	 * The error of a book read taken off the shelves of its reader, which set_status() refuses: it stays, not kept.
+	 *
+	 * @return WP_Error
+	 */
+	public static function stays_read(): WP_Error {
+		return new WP_Error( 'library_book_read', __( 'A book you have read stays on your shelves. Mark it as not kept instead.', 'library' ), array( 'status' => 409 ) );
 	}
 
 	/**

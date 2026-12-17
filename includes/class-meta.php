@@ -592,6 +592,26 @@ class Meta {
 	}
 
 	/**
+	 * Refuse a meta of a book sent with a value its sanitizing leaves empty, such as an edition date 2024-13 or -3 pages,
+	 * rather than deleting the one saved: a value is cleared by sending it empty.
+	 *
+	 * @param array<string,mixed> $meta Meta sent, by key, from from_names().
+	 * @return WP_Error|null
+	 */
+	public static function check_values( array $meta ): ?WP_Error {
+		foreach ( array_intersect_key( $meta, array_flip( self::KEYS ) ) as $key => $value ) {
+			$sanitized = sanitize_meta( $key, $value, 'post', 'library_book' );
+
+			if ( ! in_array( $value, array( '', null, false ), true ) && in_array( $sanitized, array( '', 0 ), true ) ) {
+				/* translators: %s: label of a book meta, e.g. Edition date. */
+				return new WP_Error( 'library_invalid_meta', sprintf( __( '%s: the value sent is not valid.', 'library' ), self::get_label( $key ) ), array( 'status' => 400 ) );
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Refuse an ISBN typed with a mistake, which its check digit tells, such as two digits swapped: the one rule of an ISBN
 	 * the forms of a book and the search of the catalogue of the BnF share. An ISBN of a range the agency gives after
 	 * the ranges of the plugin were updated passes.
