@@ -82,7 +82,7 @@ class Query {
 	 *
 	 * @return string
 	 */
-	private static function get_finished_sql(): string {
+	private static function get_not_abandoned_sql(): string {
 		return "IFNULL( JSON_UNQUOTE( JSON_EXTRACT( meta_value, '$.abandoned' ) ), 'false' ) <> 'true'";
 	}
 
@@ -295,7 +295,7 @@ class Query {
 
 		if ( 'read' === $order ) {
 			$end                = self::get_reading_sql( 'end' );
-			$clauses['join']   .= " LEFT JOIN ( SELECT post_id, MAX( $end ) AS read_date FROM {$wpdb->postmeta} WHERE meta_key = " . self::get_readings_key_sql() . " AND $end NOT IN ( '', '..' ) GROUP BY post_id ) AS library_order ON library_order.post_id = {$wpdb->posts}.ID";
+			$clauses['join']   .= " LEFT JOIN ( SELECT post_id, MAX( $end ) AS read_date FROM {$wpdb->postmeta} WHERE meta_key = " . self::get_readings_key_sql() . " AND $end NOT IN ( '', '..' ) AND " . self::get_not_abandoned_sql() . " GROUP BY post_id ) AS library_order ON library_order.post_id = {$wpdb->posts}.ID";
 			$clauses['orderby'] = "library_order.read_date IS NULL, library_order.read_date DESC, {$wpdb->posts}.post_date DESC";
 		}
 
@@ -553,7 +553,7 @@ class Query {
 			case 'read':
 				// A book is read once it has a reading finished, of a known date or not: ended, and not abandoned.
 				$end           = self::get_reading_sql( 'end' );
-				$not_abandoned = self::get_finished_sql();
+				$not_abandoned = self::get_not_abandoned_sql();
 				$read          = "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = " . self::get_readings_key_sql() . " AND $end <> '..' AND $not_abandoned";
 
 				if ( 'yes' === $value ) {
