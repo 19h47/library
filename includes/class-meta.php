@@ -304,14 +304,45 @@ class Meta {
 		$term_ids = is_array( $term_ids ) ? $term_ids : array();
 
 		foreach ( self::ROLE_KEYS as $role => $key ) {
-			$role_ids = array_intersect( array_keys( $roles, $role, true ), $term_ids );
-
-			delete_post_meta( $post_id, $key );
-
-			foreach ( $role_ids as $term_id ) {
-				add_post_meta( $post_id, $key, $term_id );
-			}
+			self::replace_values( $post_id, $key, array_intersect( array_keys( $roles, $role, true ), $term_ids ) );
 		}
+	}
+
+	/**
+	 * Replace the values of a meta of several values, one row each: none given deletes it.
+	 *
+	 * @param int          $post_id Post ID.
+	 * @param string       $key     Meta key, as stored.
+	 * @param array<mixed> $values  Values, unslashed.
+	 * @return void
+	 */
+	public static function replace_values( int $post_id, string $key, array $values ): void {
+		delete_post_meta( $post_id, $key );
+
+		foreach ( $values as $value ) {
+			add_post_meta( $post_id, $key, wp_slash( $value ) );
+		}
+	}
+
+	/**
+	 * Write a meta as the forms give it, sanitized as the meta `$name` registered is: an empty value, '', false or 0,
+	 * deletes it.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $name    Meta key registered, which sanitizes the value.
+	 * @param string $key     Meta key, as stored: the key registered, or the one of a reader.
+	 * @param mixed  $value   Value, unslashed.
+	 * @return void
+	 */
+	public static function write( int $post_id, string $name, string $key, mixed $value ): void {
+		$value = sanitize_meta( $name, $value, 'post', 'library_book' );
+
+		if ( in_array( $value, array( '', false, 0 ), true ) ) {
+			delete_post_meta( $post_id, $key );
+			return;
+		}
+
+		update_post_meta( $post_id, $key, wp_slash( $value ) );
 	}
 
 	/**
@@ -424,11 +455,9 @@ class Meta {
 	}
 
 	/**
-	 * The control of a book meta, as its registration says: a select of its choices for the rating, a checkbox for a
-	 * boolean, a number with its minimum, maximum and step, or a text with its pattern, anchored in the schema
-	 * and anchored already by HTML.
-	 *
-	 * A rating is chosen rather than typed: a number field reads 7,5 as 75 in Chrome.
+	 * The control of a book meta, as its registration says: a checkbox for a boolean, a number with its minimum, maximum
+	 * and step, or a text with its pattern, anchored in the schema and anchored already by HTML. A rating has its own,
+	 * get_ending_control().
 	 *
 	 * @param string              $key        Meta key.
 	 * @param array<string,mixed> $attributes More attributes, such as its ID or value, or ones that replace those of the registration;
@@ -436,14 +465,6 @@ class Meta {
 	 * @return string HTML.
 	 */
 	public static function get_control( string $key, array $attributes = array() ): string {
-		if ( 'library_rating' === $key ) {
-			$select = Markup::get_select( self::get_rating_choices(), $attributes['value'] ?? null );
-
-			unset( $attributes['value'] );
-
-			return Markup::set_attributes( $select, $attributes + array( 'name' => $key ) );
-		}
-
 		$meta   = get_registered_meta_keys( 'post', 'library_book' )[ $key ];
 		$schema = $meta['show_in_rest']['schema'] ?? array();
 		$type   = match ( true ) {
@@ -523,18 +544,9 @@ class Meta {
 	 */
 	public static function save( int $post_id, array $values ): void {
 		foreach ( self::KEYS as $key ) {
-			if ( ! array_key_exists( $key, $values ) ) {
-				continue;
+			if ( array_key_exists( $key, $values ) ) {
+				self::write( $post_id, $key, $key, $values[ $key ] );
 			}
-
-			$value = sanitize_meta( $key, $values[ $key ], 'post', 'library_book' );
-
-			if ( '' === $value || false === $value ) {
-				delete_post_meta( $post_id, $key );
-				continue;
-			}
-
-			update_post_meta( $post_id, $key, wp_slash( $value ) );
 		}
 
 		if ( array_key_exists( 'library_edition_languages', $values ) ) {
@@ -552,11 +564,7 @@ class Meta {
 	private static function save_edition_languages( int $post_id, array $term_ids ): void {
 		$term_ids = array_filter( array_unique( array_map( 'absint', $term_ids ) ), fn( int $term_id ) => is_array( term_exists( $term_id, 'library_language' ) ) );
 
-		delete_post_meta( $post_id, 'library_edition_languages' );
-
-		foreach ( $term_ids as $term_id ) {
-			add_post_meta( $post_id, 'library_edition_languages', $term_id );
-		}
+		self::replace_values( $post_id, 'library_edition_languages', $term_ids );
 	}
 
 	/**
@@ -571,6 +579,26 @@ class Meta {
 		$isbn  = ISBN::format( $value );
 
 		return '' !== $isbn ? $isbn : $value;
+	}
+
+	/**
+	 * Refuse a meta of a book sent with a value its sanitizing leaves empty, such as an edition date 2024-13 or -3 pages,
+	 * rather than deleting the one saved: a value is cleared by sending it empty.
+	 *
+	 * @param array<string,mixed> $meta Meta sent, by key, from from_names().
+	 * @return WP_Error|null
+	 */
+	public static function check_values( array $meta ): ?WP_Error {
+		foreach ( array_intersect_key( $meta, array_flip( self::KEYS ) ) as $key => $value ) {
+			$sanitized = sanitize_meta( $key, $value, 'post', 'library_book' );
+
+			if ( ! in_array( $value, array( '', null, false ), true ) && in_array( $sanitized, array( '', 0 ), true ) ) {
+				/* translators: %s: label of a book meta, e.g. Edition date. */
+				return new WP_Error( 'library_invalid_meta', sprintf( __( '%s: the value sent is not valid.', 'library' ), self::get_label( $key ) ), array( 'status' => 400 ) );
+			}
+		}
+
+		return null;
 	}
 
 	/**

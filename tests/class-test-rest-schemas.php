@@ -98,7 +98,7 @@ class Test_Rest_Schemas extends TestCase {
 
 		$series_id = (int) wp_get_post_terms( $book_id, 'library_series', array( 'fields' => 'ids' ) )[0];
 		$person_id = (int) wp_get_post_terms( $book_id, 'library_person', array( 'fields' => 'ids' ) )[0];
-		$schemas   = Rest_Schemas::get_schemas();
+		$server    = rest_get_server();
 		$responses = array(
 			'books/(?P<id>\d+)'      => $this->get( 'books/' . $book_id ),
 			'stats'                  => $this->get( 'stats' ),
@@ -111,7 +111,7 @@ class Test_Rest_Schemas extends TestCase {
 		);
 
 		foreach ( $responses as $route => $data ) {
-			$this->assertSame( self::names( $schemas[ $route ]() ), self::fields( $data ), $route );
+			$this->assertSame( self::names( $server->get_route_options( "/library/v1/$route" )['schema']() ), self::fields( $data ), $route );
 		}
 
 		// The parts they share: a reading of a month, the meta of a book form, the stats of this year, an achievement.

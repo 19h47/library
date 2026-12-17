@@ -357,6 +357,16 @@ class Achievements {
 	}
 
 	/**
+	 * The readings, or the reads, whose date is known, in their order.
+	 *
+	 * @param array<int,Book> $readings Readings or reads.
+	 * @return list<Book>
+	 */
+	private static function get_dated( array $readings ): array {
+		return array_values( array_filter( $readings, fn( Book $book ) => '' !== $book->read_date ) );
+	}
+
+	/**
 	 * The latest read date of books, or empty when none has one.
 	 *
 	 * @param Book[] $books Books.
@@ -763,7 +773,7 @@ class Achievements {
 	 * @return list<Achievement>
 	 */
 	private function get_records( array $readings ): array {
-		$dated   = array_values( array_filter( $readings, fn( Book $book ) => '' !== $book->read_date ) );
+		$dated   = self::get_dated( $readings );
 		$periods = array(
 			'year'  => array(
 				'kind'   => Achievement_Kind::Record_Year,
@@ -947,18 +957,18 @@ class Achievements {
 	 * @return list<Achievement>
 	 */
 	private function get_discoveries( array $books, array $reads ): array {
-		$dated = array_values( array_filter( $reads, fn( Book $book ) => '' !== $book->read_date ) );
+		$dated_reads = self::get_dated( $reads );
 
-		$hot_off_the_press = array_filter( $dated, fn( Book $book ) => $book->get_first_year() === (int) substr( $book->read_date, 0, 4 ) );
+		$hot_off_the_press = array_filter( $dated_reads, fn( Book $book ) => $book->get_first_year() === (int) substr( $book->read_date, 0, 4 ) );
 		$centenarians      = array_filter(
-			$dated,
+			$dated_reads,
 			fn( Book $book ) => null !== $book->get_first_year() && (int) substr( $book->read_date, 0, 4 ) - $book->get_first_year() >= self::CENTENARIAN_YEARS
 		);
 
 		return array_merge(
 			self::get_latest_achievement( Achievement_Kind::Hot_Off_The_Press, __( 'Hot off the press', 'library' ), __( 'Read the year it came out', 'library' ), array_values( $hot_off_the_press ) ),
 			self::get_latest_achievement( Achievement_Kind::Centenarian, __( 'Centenarian', 'library' ), __( 'Read a century or more after it first came out', 'library' ), array_values( $centenarians ) ),
-			self::get_latest_achievement( Achievement_Kind::Archaeologist, __( 'Archaeologist', 'library' ), __( 'Read while the oldest book of the pile', 'library' ), $this->get_oldest_of_the_pile_reads( $books, $dated ) )
+			self::get_latest_achievement( Achievement_Kind::Archaeologist, __( 'Archaeologist', 'library' ), __( 'Read while the oldest book of the pile', 'library' ), $this->get_oldest_of_the_pile_reads( $books, $dated_reads ) )
 		);
 	}
 
@@ -1088,7 +1098,7 @@ class Achievements {
 	 * @return list<Achievement>
 	 */
 	private function get_jack_of_all_trades( array $readings ): array {
-		$dated = array_values( array_filter( $readings, fn( Book $book ) => '' !== $book->read_date ) );
+		$dated = self::get_dated( $readings );
 		$month = self::get_latest_variety( $dated, fn( Book $book ) => substr( $book->read_date, 0, 7 ), fn( Book $book ) => $book->forms, self::JACK_OF_ALL_TRADES_FORMS );
 
 		if ( ! $month ) {
@@ -1263,7 +1273,7 @@ class Achievements {
 	 */
 	private function get_language_feats( array $reads, array $readings ): array {
 		$own_language = Taxonomies::get_own_language_code();
-		$dated        = array_values( array_filter( $readings, fn( Book $book ) => '' !== $book->read_date ) );
+		$dated        = self::get_dated( $readings );
 		$languages    = fn( Book $book ) => $book->languages;
 		$feats        = self::get_latest_achievement(
 			Achievement_Kind::Original_Language,
@@ -1562,11 +1572,11 @@ class Achievements {
 	 * @return list<Achievement>
 	 */
 	private function get_easter_eggs( array $reads, array $readings ): array {
-		$dated       = array_values( array_filter( $readings, fn( Book $book ) => '' !== $book->read_date ) );
-		$dated_reads = array_values( array_filter( $reads, fn( Book $book ) => '' !== $book->read_date ) );
-		$on          = fn( string $month_day ) => array_values( array_filter( $dated, fn( Book $book ) => substr( $book->read_date, 5 ) === $month_day ) );
-		$to_read     = count( Stats::get_books_on_the_pile() );
-		$eggs        = array();
+		$dated_readings = self::get_dated( $readings );
+		$dated_reads    = self::get_dated( $reads );
+		$on             = fn( string $month_day ) => array_values( array_filter( $dated_readings, fn( Book $book ) => substr( $book->read_date, 5 ) === $month_day ) );
+		$to_read        = count( Stats::get_books_on_the_pile() );
+		$eggs           = array();
 
 		if ( $to_read >= self::TSUNDOKU_BOOKS ) {
 			/* translators: %s: number of books to read. */
@@ -1583,19 +1593,19 @@ class Achievements {
 				Achievement_Kind::Friday_13th,
 				__( 'Friday the 13th', 'library' ),
 				__( 'Read on a Friday the 13th', 'library' ),
-				array_values( array_filter( $dated, fn( Book $book ) => '13' === substr( $book->read_date, 8 ) && '5' === gmdate( 'N', (int) strtotime( $book->read_date ) ) ) )
+				array_values( array_filter( $dated_readings, fn( Book $book ) => '13' === substr( $book->read_date, 8 ) && '5' === gmdate( 'N', (int) strtotime( $book->read_date ) ) ) )
 			),
 			self::get_latest_achievement(
 				Achievement_Kind::Palindrome,
 				__( 'Palindrome date', 'library' ),
 				__( 'Read on a date that reads the same backwards', 'library' ),
-				array_values( array_filter( $dated, fn( Book $book ) => str_replace( '-', '', $book->read_date ) === strrev( str_replace( '-', '', $book->read_date ) ) ) )
+				array_values( array_filter( $dated_readings, fn( Book $book ) => str_replace( '-', '', $book->read_date ) === strrev( str_replace( '-', '', $book->read_date ) ) ) )
 			),
 			self::get_latest_achievement(
 				Achievement_Kind::Love_At_First_Sight,
 				__( 'Love at first sight', 'library' ),
 				__( 'Added and read the same day', 'library' ),
-				array_values( array_filter( $dated, fn( Book $book ) => substr( $book->added, 0, 10 ) === $book->read_date ) )
+				array_values( array_filter( $dated_readings, fn( Book $book ) => substr( $book->added, 0, 10 ) === $book->read_date ) )
 			),
 			self::get_latest_achievement(
 				Achievement_Kind::Brick,
@@ -1618,14 +1628,14 @@ class Achievements {
 				sprintf( __( 'A title of %s characters or more', 'library' ), number_format_i18n( self::MOUTHFUL_CHARACTERS ) ),
 				array_values( array_filter( $reads, fn( Book $book ) => mb_strlen( $book->title ) >= self::MOUTHFUL_CHARACTERS ) )
 			),
-			$this->get_odd_pages( $reads, $dated ),
-			$this->get_splits( $dated ),
-			$this->get_everest( $dated ),
-			$this->get_time_machine( $dated ),
-			$this->get_twins( $dated ),
-			$this->get_marathon( $dated ),
-			$this->get_seven_days_a_week( $dated ),
-			$this->get_hat_trick( $dated ),
+			$this->get_odd_pages( $reads, $dated_readings ),
+			$this->get_splits( $dated_readings ),
+			$this->get_everest( $dated_readings ),
+			$this->get_time_machine( $dated_readings ),
+			$this->get_twins( $dated_readings ),
+			$this->get_marathon( $dated_readings ),
+			$this->get_seven_days_a_week( $dated_readings ),
+			$this->get_hat_trick( $dated_readings ),
 			$this->get_namesakes( $reads ),
 			$this->get_back_to_the_start( $dated_reads )
 		);

@@ -93,6 +93,16 @@ final class Readings {
 	}
 
 	/**
+	 * The read dates of readings, the ends of the ones finished, in their order: an unknown one empty.
+	 *
+	 * @param Reading[] $readings Readings.
+	 * @return string[]
+	 */
+	public static function get_read_dates( array $readings ): array {
+		return array_map( fn( Reading $reading ) => $reading->end, self::get_finished( $readings ) );
+	}
+
+	/**
 	 * The readings ended, finished or abandoned, the one in progress left out.
 	 *
 	 * @param Reading[] $readings Readings.

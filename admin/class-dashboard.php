@@ -307,7 +307,7 @@ class Dashboard {
 		$current_year    = (int) wp_date( 'Y' );
 		$books_by_year   = Stats::count_by_year();
 		$books_this_year = Stats::count_by_month( Stats::get_year_readings( $current_year ) );
-		$books_by_month  = Stats::count_by_month( Stats::get_readings() );
+		$books_by_month  = Stats::count_by_month( Stats::get_dated_readings() );
 
 		$year_items = self::build_year_items(
 			self::get_reading_years( $books_by_year ),
@@ -447,7 +447,7 @@ class Dashboard {
 	 * @return array<int,array{name:string,url:string,text:string}>
 	 */
 	private function get_recent_reads(): array {
-		$readings = array_slice( Stats::get_readings(), 0, self::LIST_LENGTH );
+		$readings = array_slice( Stats::get_dated_readings(), 0, self::LIST_LENGTH );
 
 		_prime_post_caches( array_column( $readings, 'id' ) );
 

@@ -516,17 +516,6 @@ export function takenBook( error ) {
 }
 
 /**
- * A term the API gives, such as an author or a cycle, with its name in plain text; none stays none.
- *
- * @template {{name: string}} T
- * @param {T} term A term, or none.
- * @return {T} The term.
- */
-function toPlainName( term ) {
-	return term && { ...term, name: text( term.name ) };
-}
-
-/**
  * The names of a book with a role, such as its authors or its translators, in their order.
  *
  * @param {Book}   book The book.
@@ -580,7 +569,7 @@ function toBook( item ) {
 			item._links.self[ 0 ].targetHints?.allow?.includes( 'POST' ) ??
 			false,
 		// As named on the book: another name opens the page of the person too.
-		people: item.names.map( toPlainName ),
+		people: item.names,
 		// After its cycles, as typed, "Star Wars, Young Jedi Knights", and its ID, for its page.
 		series: item.series_name,
 		series_id: item.series[ 0 ] ?? 0,
@@ -588,26 +577,10 @@ function toBook( item ) {
 		languages: item.language_codes,
 		edition_languages: item.edition_language_codes,
 		// Its name, for the tag of its card.
-		form: text( item.form_name ),
+		form: item.form_name,
 		// From the widest, each to its page.
-		publishers: item.publisher_names.map( toPlainName ),
+		publishers: item.publisher_names,
 		added_date: item.shelf.added ?? '',
-	};
-}
-
-/**
- * A book of the API as its form edits it: the names of its terms in plain text, the rest as typed.
- *
- * @template {CatalogBook} T
- * @param {T} item A book of the route of the book form, or of the catalogue of the BnF.
- * @return {T} Its values.
- */
-function toForm( item ) {
-	return {
-		...item,
-		people: item.people.map( toPlainName ),
-		publisher: text( item.publisher ),
-		collection: text( item.collection ),
 	};
 }
 
@@ -661,10 +634,10 @@ const PAGES = {
 	person: {
 		route: 'people',
 		from: ( data ) => ( {
-			name: text( data.name ),
-			otherNames: data.other_names.map( text ),
+			name: data.name,
+			otherNames: data.other_names,
 			description: data.description,
-			series: data.series.map( toPlainName ),
+			series: data.series,
 			read: data.read_count,
 			bookPages: data.page_count,
 			rating: data.rating,
@@ -674,11 +647,11 @@ const PAGES = {
 	series: {
 		route: 'series',
 		from: ( data ) => ( {
-			name: text( data.name ),
-			cycle: toPlainName( data.cycle ),
+			name: data.name,
+			cycle: data.cycle,
 			issn: data.issn,
-			parts: data.parts.map( toPlainName ),
-			authors: data.authors.map( toPlainName ),
+			parts: data.parts,
+			authors: data.authors,
 			description: data.description,
 			read: data.read_count,
 			bookPages: data.page_count,
@@ -688,11 +661,11 @@ const PAGES = {
 	publisher: {
 		route: 'publishers',
 		from: ( data ) => ( {
-			name: text( data.name ),
-			publisher: toPlainName( data.publisher ),
-			collection: toPlainName( data.collection ),
-			collections: data.collections.map( toPlainName ),
-			authors: data.authors.map( toPlainName ),
+			name: data.name,
+			publisher: data.publisher,
+			collection: data.collection,
+			collections: data.collections,
+			authors: data.authors,
 			description: data.description,
 			read: data.read_count,
 			bookPages: data.page_count,
@@ -890,7 +863,7 @@ export async function findInBnf( isbn ) {
 			path: addQueryArgs( '/library/v1/books/bnf', { isbn } ),
 		} );
 
-		return { status: 'found', book: toForm( book ) };
+		return { status: 'found', book };
 	} catch ( error ) {
 		// Another error, such as a request that fails offline: the catalogue does not answer.
 		const status = BNF_ERRORS[ error?.code ] ?? 'unreachable';
@@ -990,19 +963,10 @@ export async function getPage( view, id, { signal } = {} ) {
  * @return {Promise<Recap>} The recap.
  */
 export async function getRecap( year, { signal } = {} ) {
-	/** @type {Recap} */
-	const recap = await apiFetch( {
+	return apiFetch( {
 		path: `/library/v1/recaps/${ year }`,
 		signal,
 	} );
-
-	return {
-		...recap,
-		forms: recap.forms.map( toPlainName ),
-		people: recap.people.map( toPlainName ),
-		discoveries: recap.discoveries.map( toPlainName ),
-		series: recap.series.map( toPlainName ),
-	};
 }
 
 /**
@@ -1106,10 +1070,7 @@ export async function getTerms() {
  * @return {Promise<BookForm>} Its values.
  */
 export async function getForm( id ) {
-	/** @type {BookForm} */
-	const book = await apiFetch( { path: `/library/v1/books/${ id }` } );
-
-	return toForm( book );
+	return apiFetch( { path: `/library/v1/books/${ id }` } );
 }
 
 /**

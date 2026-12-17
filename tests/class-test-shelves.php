@@ -392,7 +392,30 @@ class Test_Shelves extends TestCase {
 			)
 		);
 
-		$this->assertSame( 400, $this->request( 'POST', "/library/v1/books/$book_id/shelf", array( 'cover' => $other ) )->get_status() );
+		$this->assertSame( 'library_cannot_cover', $this->request( 'POST', "/library/v1/books/$book_id/shelf", array( 'cover' => $other ) )->get_data()['code'] );
+		// Nor when it adds a book, its copy with it, nor as the cover of the edition, which a reader may not edit.
+		$this->assertSame(
+			403,
+			$this->request(
+				'POST',
+				'/library/v1/books',
+				array(
+					'title' => 'Covered',
+					'shelf' => array( 'cover' => $other ),
+				)
+			)->get_status()
+		);
+		$this->assertSame(
+			403,
+			$this->request(
+				'POST',
+				'/library/v1/books',
+				array(
+					'title'          => 'Covered',
+					'featured_media' => $other,
+				)
+			)->get_status()
+		);
 		$this->assertSame( $own, $this->request( 'POST', "/library/v1/books/$book_id/shelf", array( 'cover' => $own ) )->get_data()['shelf']['cover']['id'] );
 
 		$this->request( 'POST', "/library/v1/books/$book_id/shelf", array( 'cover' => 0 ) );

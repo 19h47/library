@@ -11,6 +11,8 @@
 
 namespace Library;
 
+use WP_Term;
+
 /**
  * Loads all the books, with their meta and terms, kept until a book changes, and says a book, a number of books and a rating the same way everywhere.
  *
@@ -132,10 +134,9 @@ class Books {
 			$contributors   = Taxonomies::get_top_level_terms( Taxonomies::get_contributors( $post->ID ) );
 			$translators    = Taxonomies::get_top_level_terms( Taxonomies::get_contributors( $post->ID, 'translator' ) );
 			$collections    = Taxonomies::get_collections_and_parents( $post->ID );
-			$publishers     = get_the_terms( $post->ID, 'library_publisher' );
-			$publishers     = Taxonomies::get_top_level_terms( is_array( $publishers ) ? $publishers : array() );
-			$languages      = get_the_terms( $post->ID, 'library_language' );
-			$forms          = get_the_terms( $post->ID, 'library_form' );
+			$publishers     = Taxonomies::get_top_level_terms( Taxonomies::get_book_terms( $post->ID, 'library_publisher' ) );
+			$languages      = Taxonomies::get_book_terms( $post->ID, 'library_language' );
+			$forms          = Taxonomies::get_book_terms( $post->ID, 'library_form' );
 
 			$books[ $post->ID ] = new Book(
 				id:                 $post->ID,
@@ -156,23 +157,33 @@ class Books {
 				edition_date:       $edition_date,
 				printed_date:       $printed_date,
 				added:              Shelf::get_added( $post->ID, $reader ),
-				authors:            wp_list_pluck( $authors, 'name' ),
+				authors:            array_map( array( Taxonomies::class, 'get_plain_name' ), $authors ),
 				author_ids:         wp_list_pluck( $authors, 'term_id' ),
 				contributor_ids:    wp_list_pluck( $contributors, 'term_id' ),
-				translators:        wp_list_pluck( $translators, 'name' ),
+				translators:        array_map( array( Taxonomies::class, 'get_plain_name' ), $translators ),
 				collections:        array_map( array( Taxonomies::class, 'get_collection_name' ), $collections ),
 				collection_ids:     wp_list_pluck( $collections, 'term_id' ),
 				publisher_ids:      wp_list_pluck( $publishers, 'term_id' ),
 				collection_number:  (string) get_post_meta( $post->ID, 'library_collection_number', true ),
-				languages:          wp_list_pluck( is_array( $languages ) ? $languages : array(), 'name', 'slug' ),
-				language_ids:       wp_list_pluck( is_array( $languages ) ? $languages : array(), 'term_id' ),
-				edition_languages:  wp_list_pluck( array_intersect_key( $language_terms, array_flip( Meta::get_edition_languages( $post->ID ) ) ), 'name', 'slug' ),
-				forms:              wp_list_pluck( is_array( $forms ) ? $forms : array(), 'name' ),
-				form_ids:           wp_list_pluck( is_array( $forms ) ? $forms : array(), 'term_id' ),
+				languages:          self::get_names_by_slug( $languages ),
+				language_ids:       wp_list_pluck( $languages, 'term_id' ),
+				edition_languages:  self::get_names_by_slug( array_intersect_key( $language_terms, array_flip( Meta::get_edition_languages( $post->ID ) ) ) ),
+				forms:              array_map( array( Taxonomies::class, 'get_plain_name' ), $forms ),
+				form_ids:           wp_list_pluck( $forms, 'term_id' ),
 			);
 		}
 
 		return $books;
+	}
+
+	/**
+	 * The names of terms in plain text by their slugs, such as the languages of a book by their codes: "it" => "Italien".
+	 *
+	 * @param WP_Term[] $terms Terms.
+	 * @return array<string,string>
+	 */
+	private static function get_names_by_slug( array $terms ): array {
+		return array_combine( wp_list_pluck( $terms, 'slug' ), array_map( array( Taxonomies::class, 'get_plain_name' ), $terms ) );
 	}
 
 	/**
@@ -207,16 +218,6 @@ class Books {
 	 */
 	public static function get_volume_number( string $volume ): ?int {
 		return preg_match( '/\d+/', $volume, $match ) ? (int) $match[0] : null;
-	}
-
-	/**
-	 * Date of a book: when the work first came out, or else its edition, the same for every reader, whatever their copy.
-	 *
-	 * @param Book $book Book, from get_books().
-	 * @return string
-	 */
-	public static function get_date( Book $book ): string {
-		return '' !== $book->published_date ? $book->published_date : $book->edition_date;
 	}
 
 	/**
@@ -281,7 +282,7 @@ class Books {
 		$series_dates = array();
 
 		foreach ( $books as $book ) {
-			$date = self::get_date( $book );
+			$date = $book->get_date();
 
 			if ( '' !== $book->series && '' !== $date ) {
 				$series_dates[ $book->series ] = min( $date, $series_dates[ $book->series ] ?? $date );
@@ -289,9 +290,9 @@ class Books {
 		}
 
 		$place = function ( Book $book ) use ( $series_dates ): array {
-			$date = '' !== $book->series ? $series_dates[ $book->series ] ?? '' : self::get_date( $book );
+			$date = '' !== $book->series ? $series_dates[ $book->series ] ?? '' : $book->get_date();
 
-			return array( '' === $date, $date, $book->series, $book->volume ?? PHP_INT_MAX, self::get_date( $book ) );
+			return array( '' === $date, $date, $book->series, $book->volume ?? PHP_INT_MAX, $book->get_date() );
 		};
 
 		usort(
@@ -447,11 +448,10 @@ class Books {
 	 * @return string
 	 */
 	public static function get_credits( int $book_id ): string {
-		$terms             = get_the_terms( $book_id, 'library_publisher' );
 		$collection_number = (string) get_post_meta( $book_id, 'library_collection_number', true );
 		$publishers        = array();
 
-		foreach ( Taxonomies::get_top_level_terms( is_array( $terms ) ? $terms : array() ) as $publisher ) {
+		foreach ( Taxonomies::get_top_level_terms( Taxonomies::get_book_terms( $book_id, 'library_publisher' ) ) as $publisher ) {
 			$names = array( $publisher->name );
 
 			foreach ( Taxonomies::get_collections( $book_id ) as $collection ) {

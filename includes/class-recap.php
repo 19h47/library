@@ -56,7 +56,7 @@ class Recap {
 			'previous_reading_count' => count( Stats::get_year_readings( $year - 1 ) ),
 			// A reading of the year is one again unless it is the first of its book: a book read in a year before, or on a day
 			// unknown, is read again.
-			'reread_count'           => count( $readings ) - count( array_filter( $read, fn( Book $book ) => str_starts_with( $book->read_dates[0], "$year-" ) ) ),
+			'reread_count'           => count( $readings ) - count( array_filter( $read, fn( Book $book ) => str_starts_with( $book->get_first_read_date(), "$year-" ) ) ),
 			'books'                  => array_map( fn( Book $book ) => $book->id, $read ),
 			'pages'                  => Stats::count_pages( $readings ),
 			'months'                 => array_values( Stats::count_by_month( $readings ) ),
@@ -198,10 +198,10 @@ class Recap {
 	 */
 	private static function get_records( array $read ): array {
 		$paged = array_filter( $read, fn( Book $book ) => null !== $book->pages );
-		$dated = array_filter( $read, fn( Book $book ) => '' !== Books::get_date( $book ) );
+		$dated = array_filter( $read, fn( Book $book ) => '' !== $book->get_date() );
 
 		usort( $paged, fn( Book $a, Book $b ) => $a->pages <=> $b->pages );
-		usort( $dated, fn( Book $a, Book $b ) => Books::get_date( $a ) <=> Books::get_date( $b ) );
+		usort( $dated, fn( Book $a, Book $b ) => $a->get_date() <=> $b->get_date() );
 
 		return array(
 			'longest'  => $paged ? end( $paged )->id : 0,

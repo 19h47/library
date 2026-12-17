@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T15:45:56+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:16:55+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -61,39 +61,39 @@ msgstr "https://www.19h47.fr"
 msgid "Achievements"
 msgstr "Succès"
 
-#: admin/class-books-list.php:87
+#: admin/class-books-list.php:88
 msgid "Thumbnail"
 msgstr "Miniature"
 
 # Un trait d’union conditionnel dans « autrices » : la colonne des noms d’un livre, sur un téléphone, le coupe en deux lignes.
-#: admin/class-books-list.php:90 app/components/book-fields.php:23
+#: admin/class-books-list.php:91 app/components/book-fields.php:23
 #: app/partials/library-app.php:423 app/partials/library-app.php:441
 #: app/partials/library-app.php:832
 msgid "Authors"
 msgstr "Autrices et auteurs"
 
-#: admin/class-books-list.php:91 admin/partials/library-shelf.php:28
+#: admin/class-books-list.php:92 admin/partials/library-shelf.php:29
 msgid "Shelf"
 msgstr "Étagère"
 
-#: admin/class-books-list.php:98 admin/partials/library-reading.php:27
+#: admin/class-books-list.php:99 admin/partials/library-reading.php:27
 #: app/components/reading-period.php:18
 msgid "Read date"
 msgstr "Date de lecture"
 
 #. translators: %s: book title.
-#: admin/class-books-list.php:126
+#: admin/class-books-list.php:127
 #, php-format
 msgid "Read: %s"
 msgstr "Lu : %s"
 
-#: admin/class-books-list.php:159 app/components/reading-row.php:31
+#: admin/class-books-list.php:160 app/components/reading-row.php:31
 msgid "Unknown date"
 msgstr "Date inconnue"
 
 #. translators: %s: number of readings of a book.
 #. translators: %s: number of readings.
-#: admin/class-books-list.php:163 app/js/lib/format.js:61
+#: admin/class-books-list.php:164 app/js/lib/format.js:61
 #, php-format
 msgid "%s reading"
 msgid_plural "%s readings"
@@ -101,35 +101,35 @@ msgstr[0] "%s lecture"
 msgstr[1] "%s lectures"
 
 #. translators: %s: rating out of 10, e.g. 7.5/10.
-#: admin/class-books-list.php:178
+#: admin/class-books-list.php:179
 #, php-format
 msgid "Rated %s"
 msgstr "Noté %s"
 
-#: admin/class-books-list.php:323
+#: admin/class-books-list.php:324
 msgid "Table ordered by edition date."
 msgstr "Tableau trié par date d’édition."
 
-#: admin/class-books-list.php:324
+#: admin/class-books-list.php:325
 msgid "Table ordered by printed date."
 msgstr "Tableau trié par date d’impression."
 
-#: admin/class-books-list.php:325
+#: admin/class-books-list.php:326
 msgid "Table ordered by rating."
 msgstr "Tableau trié par note."
 
-#: admin/class-books-list.php:416 admin/class-metaboxes.php:217
+#: admin/class-books-list.php:417 admin/class-metaboxes.php:217
 #: app/partials/library-app.php:192
 msgid "My shelves"
 msgstr "Mes étagères"
 
 #. translators: %s: reading percentage.
-#: admin/class-books-list.php:447 app/js/bricks/library-progress.js:18
+#: admin/class-books-list.php:448 app/js/bricks/library-progress.js:18
 #, php-format
 msgid "%s%% read"
 msgstr "%s %% lu"
 
-#: admin/class-books-list.php:451
+#: admin/class-books-list.php:452
 msgid "Loading percent read..."
 msgstr "Chargement du pourcentage lu…"
 
@@ -166,8 +166,8 @@ msgstr "Collections les plus présentes"
 msgid "Most present original languages"
 msgstr "Langues d’origine les plus présentes"
 
-#: admin/class-dashboard.php:232 includes/class-posts.php:144
-#: includes/class-posts.php:146 includes/class-posts.php:180
+#: admin/class-dashboard.php:232 includes/class-posts.php:145
+#: includes/class-posts.php:147 includes/class-posts.php:181
 msgid "Books"
 msgstr "Livres"
 
@@ -223,7 +223,7 @@ msgstr "Années d’impression"
 msgid "Rating distribution"
 msgstr "Répartition des notes"
 
-#: admin/class-dashboard.php:396 includes/class-shelf.php:112
+#: admin/class-dashboard.php:396 includes/class-shelf.php:114
 msgid "Rating"
 msgstr "Note"
 
@@ -236,7 +236,7 @@ msgid "%s/10"
 msgstr "%s/10"
 
 #. translators: %s: average rating, e.g. 7.5.
-#: admin/class-dashboard.php:414 includes/class-meta.php:397
+#: admin/class-dashboard.php:414 includes/class-meta.php:428
 msgid "No rating"
 msgstr "Pas de note"
 
@@ -264,7 +264,7 @@ msgstr[1] "%s lus"
 
 #. translators: 1: number of books, 2: number of books read.
 #. translators: 1: series, or the title of a volume without series, 2: volume, e.g. "vol. 3".
-#: admin/class-dashboard.php:476 includes/class-books.php:383
+#: admin/class-dashboard.php:476 includes/class-books.php:384
 #, php-format
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
@@ -278,13 +278,6 @@ msgstr "Informations"
 #, php-format
 msgid "The ISBN was not saved. %s"
 msgstr "L’ISBN n’a pas été enregistré. %s"
-
-#: admin/class-metaboxes.php:298 includes/class-rest-api.php:797
-msgid ""
-"A book you have read stays on your shelves. Mark it as not kept instead."
-msgstr ""
-"Un livre que vous avez lu reste sur vos étagères. Indiquez plutôt qu’il est "
-"de passage."
 
 #: admin/class-reading-idea-widget.php:46 app/components/reading-idea.php:30
 #: app/components/reading-idea.php:34
@@ -461,8 +454,8 @@ msgstr "Tous les succès (%s)"
 #. translators: 1: title, 2: subtitle.
 #. translators: 1: series, 2: title.
 #. translators: 1: name of a month, 2: number of books read in it.
-#: admin/partials/library-dashboard-chart.php:42 includes/class-books.php:369
-#: includes/class-books.php:374 includes/class-books.php:392
+#: admin/partials/library-dashboard-chart.php:42 includes/class-books.php:370
+#: includes/class-books.php:375 includes/class-books.php:393
 #: app/js/components/months-chart.js:69
 #, php-format
 msgid "%1$s: %2$s"
@@ -489,7 +482,7 @@ msgstr[0] "%s langue d’origine"
 msgstr[1] "%s langues d’origine"
 
 #: admin/partials/library-dashboard-idea.php:24
-#: includes/class-rest-api.php:1337
+#: includes/class-rest-api.php:1394
 msgid "No book to read."
 msgstr "Aucun livre à lire."
 
@@ -610,12 +603,12 @@ msgstr "Début de la lecture"
 msgid "Remove this reading"
 msgstr "Retirer cette lecture"
 
-#: admin/partials/library-shelf.php:32 app/partials/library-app.php:641
+#: admin/partials/library-shelf.php:33 app/partials/library-app.php:641
 #: app/js/lib/book-lines.js:106
 msgid "On none of my shelves"
 msgstr "Sur aucune de mes étagères"
 
-#: admin/partials/library-shelf.php:38
+#: admin/partials/library-shelf.php:39
 msgid ""
 "Not kept: read but not in my library. To buy: not in my library yet. The "
 "book stays in the catalogue for the other readers."
@@ -624,15 +617,15 @@ msgstr ""
 "bibliothèque. Le livre reste au catalogue pour les autres lectrices et "
 "lecteurs."
 
-#: admin/partials/library-shelf.php:62 app/partials/library-app.php:654
+#: admin/partials/library-shelf.php:63 app/partials/library-app.php:654
 msgid "Started"
 msgstr "Commencé le"
 
-#: admin/partials/library-shelf.php:84 app/partials/library-app.php:676
+#: admin/partials/library-shelf.php:85 app/partials/library-app.php:676
 msgid "Add a reading"
 msgstr "Ajouter une lecture"
 
-#: admin/partials/library-shelf.php:95
+#: admin/partials/library-shelf.php:96
 msgid ""
 "Optional. One line per reading, from its start to its end, each left empty "
 "when it is unknown, and the rating it ended with, or that it was abandoned. "
@@ -830,7 +823,7 @@ msgstr "Chargement…"
 msgid "Reading state"
 msgstr "État de lecture"
 
-#: app/partials/library-app.php:183 includes/class-shelf.php:101
+#: app/partials/library-app.php:183 includes/class-shelf.php:103
 #: app/js/bricks/library-volumes.js:107 app/js/lib/book-lines.js:127
 msgid "Read"
 msgstr "Lu"
@@ -876,7 +869,7 @@ msgstr "Remonter"
 msgid "After"
 msgstr "Après"
 
-#: app/partials/library-app.php:325 includes/class-shelf.php:94
+#: app/partials/library-app.php:325 includes/class-shelf.php:96
 msgid "Readings"
 msgstr "Lectures"
 
@@ -1050,7 +1043,7 @@ msgid "Easter eggs"
 msgstr "Succès cachés"
 
 #. translators: %s: number of series read in full.
-#: includes/class-achievements.php:436
+#: includes/class-achievements.php:446
 #, php-format
 msgid "%s series finished"
 msgid_plural "%s series finished"
@@ -1058,7 +1051,7 @@ msgstr[0] "%s série terminée"
 msgstr[1] "%s séries terminées"
 
 #. translators: %s: number of authors read in full.
-#: includes/class-achievements.php:438
+#: includes/class-achievements.php:448
 #, php-format
 msgid "%s complete author"
 msgid_plural "%s complete authors"
@@ -1066,27 +1059,27 @@ msgstr[0] "%s œuvre complète"
 msgstr[1] "%s œuvres complètes"
 
 #. translators: %s: number of collections read in full.
-#: includes/class-achievements.php:440
+#: includes/class-achievements.php:450
 #, php-format
 msgid "%s collection finished"
 msgid_plural "%s collections finished"
 msgstr[0] "%s collection terminée"
 msgstr[1] "%s collections terminées"
 
-#: includes/class-achievements.php:562
+#: includes/class-achievements.php:572
 msgid "Complete author"
 msgstr "Œuvre complète"
 
-#: includes/class-achievements.php:563
+#: includes/class-achievements.php:573
 msgid "Series finished"
 msgstr "Série terminée"
 
-#: includes/class-achievements.php:564
+#: includes/class-achievements.php:574
 msgid "Collection finished"
 msgstr "Collection terminée"
 
 #. translators: 1: number of books left, 2: title of a book left.
-#: includes/class-achievements.php:596
+#: includes/class-achievements.php:606
 #, php-format
 msgid "%1$s book left: %2$s"
 msgid_plural "%1$s books left, such as %2$s"
@@ -1094,13 +1087,13 @@ msgstr[0] "%1$s livre restant : %2$s"
 msgstr[1] "%1$s livres restants, dont %2$s"
 
 #. translators: 1: number of books read, 2: number of books.
-#: includes/class-achievements.php:665
+#: includes/class-achievements.php:675
 #, php-format
 msgid "%1$s read of %2$s"
 msgstr "%1$s lus sur %2$s"
 
 #. translators: %s: number of collections read by half or more.
-#: includes/class-achievements.php:674
+#: includes/class-achievements.php:684
 #, php-format
 msgid "%s collection read by half or more"
 msgid_plural "%s collections read by half or more"
@@ -1108,39 +1101,39 @@ msgstr[0] "%s collection lue à moitié ou plus"
 msgstr[1] "%s collections lues à moitié ou plus"
 
 #. translators: %s: number of books read.
-#: includes/class-achievements.php:687 includes/class-achievements.php:1050
+#: includes/class-achievements.php:697 includes/class-achievements.php:1060
 #, php-format
 msgid "%s books read"
 msgstr "%s livres lus"
 
 #. translators: %s: number of pages read.
-#: includes/class-achievements.php:724
+#: includes/class-achievements.php:734
 #, php-format
 msgid "%s pages read"
 msgstr "%s pages lues"
 
-#: includes/class-achievements.php:771
+#: includes/class-achievements.php:781
 msgid "Record year"
 msgstr "Année record"
 
-#: includes/class-achievements.php:777
+#: includes/class-achievements.php:787
 msgid "Record month"
 msgstr "Mois record"
 
 #. translators: %s: number of months.
-#: includes/class-achievements.php:848
+#: includes/class-achievements.php:858
 #, php-format
 msgid "%s months in a row"
 msgstr "%s mois d’affilée"
 
 #. translators: 1: first month, 2: last month, e.g. "January 2024 to June 2025".
-#: includes/class-achievements.php:852
+#: includes/class-achievements.php:862
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "De %1$s à %2$s"
 
 #. translators: %s: most times a book was read again.
-#: includes/class-achievements.php:893
+#: includes/class-achievements.php:903
 #, php-format
 msgid "Read again %s time"
 msgid_plural "Read again %s times"
@@ -1148,74 +1141,74 @@ msgstr[0] "Relu %s fois"
 msgstr[1] "Relu %s fois"
 
 #. translators: %s: year of the first reading of the book.
-#: includes/class-achievements.php:896
+#: includes/class-achievements.php:906
 #, php-format
 msgid "First read in %s"
 msgstr "Lu pour la première fois en %s"
 
 #. translators: 1: what the books did, e.g. "Read on 29 February", 2: number of books, e.g. "3 books".
-#: includes/class-achievements.php:928
+#: includes/class-achievements.php:938
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-#: includes/class-achievements.php:959
+#: includes/class-achievements.php:969
 msgid "Hot off the press"
 msgstr "À chaud"
 
-#: includes/class-achievements.php:959
+#: includes/class-achievements.php:969
 msgid "Read the year it came out"
 msgstr "Lu l’année de sa parution"
 
-#: includes/class-achievements.php:960
+#: includes/class-achievements.php:970
 msgid "Centenarian"
 msgstr "Centenaire"
 
-#: includes/class-achievements.php:960
+#: includes/class-achievements.php:970
 msgid "Read a century or more after it first came out"
 msgstr "Lu un siècle ou plus après sa première parution"
 
-#: includes/class-achievements.php:961
+#: includes/class-achievements.php:971
 msgid "Archaeologist"
 msgstr "Archéologue"
 
-#: includes/class-achievements.php:961
+#: includes/class-achievements.php:971
 msgid "Read while the oldest book of the pile"
 msgstr "Lu alors qu’il était le plus ancien de la pile"
 
-#: includes/class-achievements.php:1018
+#: includes/class-achievements.php:1028
 msgid "Tour of the 20th century"
 msgstr "Tour du XXe siècle"
 
 #. translators: %s: number of decades of the 20th century with a book read.
-#: includes/class-achievements.php:1020
+#: includes/class-achievements.php:1030
 #, php-format
 msgid "%s decades of 10"
 msgstr "%s décennies sur 10"
 
 #. translators: 1: number of books read, 2: books read of a form, in the plural, such as “novels read”.
-#: includes/class-achievements.php:1048
+#: includes/class-achievements.php:1058
 #, php-format
 msgctxt "books read of a form"
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
-#: includes/class-achievements.php:1101
+#: includes/class-achievements.php:1111
 msgid "Jack of all trades"
 msgstr "Touche-à-tout"
 
 #. translators: %s: number of forms, such as novel or comic.
-#: includes/class-achievements.php:1104
+#: includes/class-achievements.php:1114
 #, php-format
 msgid "%s forms in a month"
 msgstr "%s formes en un mois"
 
-#: includes/class-achievements.php:1131
+#: includes/class-achievements.php:1141
 msgid "Tour of the library"
 msgstr "Tour de la bibliothèque"
 
 #. translators: %s: number of forms, such as novel or comic.
-#: includes/class-achievements.php:1140
+#: includes/class-achievements.php:1150
 #, php-format
 msgid "%s form read"
 msgid_plural "%s forms read"
@@ -1223,17 +1216,17 @@ msgstr[0] "%s forme lue"
 msgstr[1] "%s formes lues"
 
 #. translators: %s: forms left to read, such as "Poetry, Drama".
-#: includes/class-achievements.php:1152
+#: includes/class-achievements.php:1162
 #, php-format
 msgid "Still to read: %s"
 msgstr "Encore à lire : %s"
 
-#: includes/class-achievements.php:1188
+#: includes/class-achievements.php:1198
 msgid "Faithful to a translator"
 msgstr "Fidèle à une traductrice ou un traducteur"
 
 #. translators: %s: number of translators with many books read.
-#: includes/class-achievements.php:1198
+#: includes/class-achievements.php:1208
 #, php-format
 msgid "Faithful to %s translator"
 msgid_plural "Faithful to %s translators"
@@ -1241,264 +1234,264 @@ msgstr[0] "Fidèle à %s traductrice ou traducteur"
 msgstr[1] "Fidèle à %s traductrices et traducteurs"
 
 #. translators: %s: number of original languages read.
-#: includes/class-achievements.php:1227 includes/class-achievements.php:1247
+#: includes/class-achievements.php:1237 includes/class-achievements.php:1257
 #, php-format
 msgid "%s original languages"
 msgstr "%s langues d’origine"
 
 #. translators: %s: number of original languages read.
-#: includes/class-achievements.php:1249
+#: includes/class-achievements.php:1259
 #, php-format
 msgid "%s language read"
 msgid_plural "%s languages read"
 msgstr[0] "%s langue lue"
 msgstr[1] "%s langues lues"
 
-#: includes/class-achievements.php:1270
+#: includes/class-achievements.php:1280
 msgid "In the original"
 msgstr "En VO"
 
-#: includes/class-achievements.php:1271
+#: includes/class-achievements.php:1281
 msgid "Read in its original language"
 msgstr "Lu dans sa langue d’origine"
 
-#: includes/class-achievements.php:1280
+#: includes/class-achievements.php:1290
 msgid "Polyglot of the month"
 msgstr "Polyglotte du mois"
 
 #. translators: %s: number of original languages.
-#: includes/class-achievements.php:1283
+#: includes/class-achievements.php:1293
 #, php-format
 msgid "%s original languages in a month"
 msgstr "%s langues d’origine dans le même mois"
 
-#: includes/class-achievements.php:1294
+#: includes/class-achievements.php:1304
 msgid "Rosetta Stone"
 msgstr "Pierre de Rosette"
 
 #. translators: %s: number of original languages.
-#: includes/class-achievements.php:1297
+#: includes/class-achievements.php:1307
 #, php-format
 msgid "%s original languages in a week"
 msgstr "%s langues d’origine dans la même semaine"
 
-#: includes/class-achievements.php:1333
+#: includes/class-achievements.php:1343
 msgid "Go-between"
 msgstr "Passeuse ou passeur"
 
 #. translators: %s: original languages, e.g. "Japanese, English".
-#: includes/class-achievements.php:1336
+#: includes/class-achievements.php:1346
 #, php-format
 msgid "Translated from %s"
 msgstr "Traduit de : %s"
 
-#: includes/class-achievements.php:1399
+#: includes/class-achievements.php:1409
 msgid "Error 404"
 msgstr "Erreur 404"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1401
+#: includes/class-achievements.php:1411
 #, php-format
 msgid "Page not found: a book of %s pages"
 msgstr "Page introuvable : un livre de %s pages"
 
-#: includes/class-achievements.php:1406
+#: includes/class-achievements.php:1416
 msgid "Fahrenheit 451"
 msgstr "Fahrenheit 451"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1408
+#: includes/class-achievements.php:1418
 #, php-format
 msgid "A book of %s pages, the temperature at which paper burns"
 msgstr "Un livre de %s pages, la température à laquelle le papier brûle"
 
-#: includes/class-achievements.php:1411
+#: includes/class-achievements.php:1421
 msgid "The Ultimate Question"
 msgstr "La Grande Question"
 
-#: includes/class-achievements.php:1411
+#: includes/class-achievements.php:1421
 msgid "A book of 42 pages, or the 42nd read of a year"
 msgstr "Un livre de 42 pages, ou la 42ᵉ lecture d’une année"
 
-#: includes/class-achievements.php:1437
+#: includes/class-achievements.php:1447
 msgid "The splits"
 msgstr "Grand écart"
 
 #. translators: 1: number of pages of a short book, 2: number of pages of a long one.
-#: includes/class-achievements.php:1441
+#: includes/class-achievements.php:1451
 #, php-format
 msgid "Under %1$s and over %2$s pages in the same month"
 msgstr "Moins de %1$s et plus de %2$s pages dans le même mois"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1482
+#: includes/class-achievements.php:1492
 #, php-format
 msgid "%s pages read within a year"
 msgstr "%s pages lues en un an"
 
-#: includes/class-achievements.php:1484
+#: includes/class-achievements.php:1494
 msgid "Everest"
 msgstr "Everest"
 
-#: includes/class-achievements.php:1504
+#: includes/class-achievements.php:1514
 msgid "Time machine"
 msgstr "Machine à remonter le temps"
 
 #. translators: %s: number of centuries.
-#: includes/class-achievements.php:1507
+#: includes/class-achievements.php:1517
 #, php-format
 msgid "Works from %s centuries in the same month"
 msgstr "Des œuvres de %s siècles dans le même mois"
 
-#: includes/class-achievements.php:1543
+#: includes/class-achievements.php:1553
 msgid "Twins"
 msgstr "Jumeaux"
 
 #. translators: 1: title of the other book, 2: year both first came out.
-#: includes/class-achievements.php:1547
+#: includes/class-achievements.php:1557
 #, php-format
 msgid "Read the same day as %1$s, both came out in %2$s"
 msgstr "Lu le même jour que %1$s, parus tous deux en %2$s"
 
 #. translators: %s: number of books to read.
-#: includes/class-achievements.php:1573
+#: includes/class-achievements.php:1583
 msgid "Tsundoku"
 msgstr "Tsundoku"
 
 #. translators: %s: number of books to read.
-#: includes/class-achievements.php:1573
+#: includes/class-achievements.php:1583
 #, php-format
 msgid "%s books waiting to be read"
 msgstr "%s livres qui attendent d’être lus"
 
-#: includes/class-achievements.php:1578
+#: includes/class-achievements.php:1588
 msgid "Leap day"
 msgstr "29 février"
 
-#: includes/class-achievements.php:1578
+#: includes/class-achievements.php:1588
 msgid "Read on 29 February"
 msgstr "Lu un 29 février"
 
-#: includes/class-achievements.php:1579
+#: includes/class-achievements.php:1589
 msgid "Pi day"
 msgstr "Jour de π"
 
-#: includes/class-achievements.php:1579
+#: includes/class-achievements.php:1589
 msgid "Read on 14 March"
 msgstr "Lu un 14 mars"
 
-#: includes/class-achievements.php:1580
+#: includes/class-achievements.php:1590
 msgid "New Year's resolution"
 msgstr "Bonne résolution"
 
-#: includes/class-achievements.php:1580
+#: includes/class-achievements.php:1590
 msgid "Read on 1 January"
 msgstr "Lu un 1er janvier"
 
-#: includes/class-achievements.php:1581
+#: includes/class-achievements.php:1591
 msgid "Last of the year"
 msgstr "Dernier de l’année"
 
-#: includes/class-achievements.php:1581
+#: includes/class-achievements.php:1591
 msgid "Read on 31 December"
 msgstr "Lu un 31 décembre"
 
-#: includes/class-achievements.php:1584
+#: includes/class-achievements.php:1594
 msgid "Friday the 13th"
 msgstr "Vendredi 13"
 
-#: includes/class-achievements.php:1585
+#: includes/class-achievements.php:1595
 msgid "Read on a Friday the 13th"
 msgstr "Lu un vendredi 13"
 
-#: includes/class-achievements.php:1590
+#: includes/class-achievements.php:1600
 msgid "Palindrome date"
 msgstr "Date palindrome"
 
-#: includes/class-achievements.php:1591
+#: includes/class-achievements.php:1601
 msgid "Read on a date that reads the same backwards"
 msgstr "Lu un jour dont la date se lit dans les deux sens"
 
-#: includes/class-achievements.php:1596
+#: includes/class-achievements.php:1606
 msgid "Love at first sight"
 msgstr "Coup de foudre"
 
-#: includes/class-achievements.php:1597
+#: includes/class-achievements.php:1607
 msgid "Added and read the same day"
 msgstr "Ajouté et lu le même jour"
 
-#: includes/class-achievements.php:1602
+#: includes/class-achievements.php:1612
 msgid "Brick"
 msgstr "Pavé"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1604
+#: includes/class-achievements.php:1614
 #, php-format
 msgid "A book of %s pages or more"
 msgstr "Un livre de %s pages ou plus"
 
-#: includes/class-achievements.php:1609
+#: includes/class-achievements.php:1619
 msgid "The one that got away"
 msgstr "Celui qui est parti"
 
 #. translators: %s: rating, out of 10.
-#: includes/class-achievements.php:1611
+#: includes/class-achievements.php:1621
 #, php-format
 msgid "Not kept, rated %s or more"
 msgstr "De passage, noté %s ou plus"
 
-#: includes/class-achievements.php:1616
+#: includes/class-achievements.php:1626
 msgid "Mouthful"
 msgstr "Titre à rallonge"
 
 #. translators: %s: number of characters.
-#: includes/class-achievements.php:1618
+#: includes/class-achievements.php:1628
 #, php-format
 msgid "A title of %s characters or more"
 msgstr "Un titre de %s caractères ou plus"
 
 #. translators: %s: number of books read the same day.
-#: includes/class-achievements.php:1658
+#: includes/class-achievements.php:1668
 msgid "Marathon"
 msgstr "Marathon"
 
 #. translators: %s: number of books read the same day.
-#: includes/class-achievements.php:1658
+#: includes/class-achievements.php:1668
 #, php-format
 msgid "%s books read the same day"
 msgstr "%s livres lus le même jour"
 
-#: includes/class-achievements.php:1687
+#: includes/class-achievements.php:1697
 msgid "Seven days a week"
 msgstr "Sept jours sur sept"
 
 #. translators: %s: number of days.
-#: includes/class-achievements.php:1690
+#: includes/class-achievements.php:1700
 #, php-format
 msgid "A book finished every day for %s days"
 msgstr "Un livre terminé chaque jour pendant %s jours"
 
-#: includes/class-achievements.php:1729
+#: includes/class-achievements.php:1739
 msgid "Hat-trick"
 msgstr "Coup du chapeau"
 
-#: includes/class-achievements.php:1729
+#: includes/class-achievements.php:1739
 msgid "Three books rated 10 in a row"
 msgstr "Trois 10/10 d’affilée"
 
-#: includes/class-achievements.php:1766
+#: includes/class-achievements.php:1776
 msgid "Namesakes"
 msgstr "Homonymes"
 
-#: includes/class-achievements.php:1766
+#: includes/class-achievements.php:1776
 msgid "The same title, different authors"
 msgstr "Même titre, signatures différentes"
 
-#: includes/class-achievements.php:1796
+#: includes/class-achievements.php:1806
 msgid "Back to the start"
 msgstr "Retour aux sources"
 
-#: includes/class-achievements.php:1796
+#: includes/class-achievements.php:1806
 msgid "Volume 1 read after a later volume"
 msgstr "Tome 1 lu après un tome suivant"
 
@@ -1507,21 +1500,21 @@ msgid "The catalogue of the BnF does not answer: try again later."
 msgstr "Le catalogue de la BnF ne répond pas : réessayez plus tard."
 
 #. translators: %s: volume number.
-#: includes/class-books.php:379
+#: includes/class-books.php:380
 #, php-format
 msgid "vol. %s"
 msgstr "t. %s"
 
 #. translators: %s: volume number.
 #. translators: %s: number of the book in its collection.
-#: includes/class-books.php:379 includes/class-books.php:470
+#: includes/class-books.php:380 includes/class-books.php:470
 #: app/js/lib/render.js:234
 #, php-format
 msgid "no. %s"
 msgstr "n° %s"
 
 #. translators: %s: names of the publishing directors of a collective work.
-#: includes/class-books.php:436
+#: includes/class-books.php:437
 #, php-format
 msgid "%s (dir.)"
 msgstr "%s (dir.)"
@@ -1685,13 +1678,19 @@ msgctxt "role"
 msgid "Author"
 msgstr "Autrice ou auteur"
 
-#: includes/class-meta.php:415 app/js/lib/book-lines.js:139
+#: includes/class-meta.php:446 app/js/lib/book-lines.js:139
 #: app/js/lib/book-lines.js:193
 msgid "Abandoned"
 msgstr "Abandonné"
 
+#. translators: %s: label of a book meta, e.g. Edition date.
+#: includes/class-meta.php:597
+#, php-format
+msgid "%s: the value sent is not valid."
+msgstr "%s : la valeur envoyée n’est pas valide."
+
 #. translators: %s: ISBN typed, e.g. 978-2-07-036042-6.
-#: includes/class-meta.php:590
+#: includes/class-meta.php:618
 #, php-format
 msgid ""
 "The last digit of the ISBN %s, its check digit, does not match the others: "
@@ -1701,7 +1700,7 @@ msgstr ""
 "autres : vérifiez-les."
 
 #. translators: 1: ISBN typed, e.g. 978-2-07-036042-6, 2: title of the book that has it.
-#: includes/class-meta.php:623
+#: includes/class-meta.php:651
 #, php-format
 msgid ""
 "The ISBN %1$s already belongs to “%2$s” in the catalogue. Add that book to "
@@ -1710,87 +1709,87 @@ msgstr ""
 "L’ISBN %1$s appartient déjà à « %2$s » dans le catalogue. Ajoutez plutôt ce "
 "livre à vos étagères."
 
-#: includes/class-posts.php:145 includes/class-posts.php:147
+#: includes/class-posts.php:146 includes/class-posts.php:148
 msgid "Book"
 msgstr "Livre"
 
-#: includes/class-posts.php:148
+#: includes/class-posts.php:149
 msgid "Book Archives"
 msgstr "Archives des livres"
 
-#: includes/class-posts.php:149
+#: includes/class-posts.php:150
 msgid "All books"
 msgstr "Tous les livres"
 
-#: includes/class-posts.php:150
+#: includes/class-posts.php:151
 msgid "Add New Book"
 msgstr "Ajouter un livre"
 
-#: includes/class-posts.php:151
+#: includes/class-posts.php:152
 msgid "Add New"
 msgstr "Ajouter"
 
-#: includes/class-posts.php:152
+#: includes/class-posts.php:153
 msgid "New Book"
 msgstr "Nouveau livre"
 
-#: includes/class-posts.php:153
+#: includes/class-posts.php:154
 msgid "Edit book"
 msgstr "Modifier le livre"
 
-#: includes/class-posts.php:154
+#: includes/class-posts.php:155
 msgid "View Book"
 msgstr "Voir le livre"
 
-#: includes/class-posts.php:155
+#: includes/class-posts.php:156
 msgid "View Books"
 msgstr "Voir les livres"
 
-#: includes/class-posts.php:156
+#: includes/class-posts.php:157
 msgid "Search Book"
 msgstr "Rechercher des livres"
 
-#: includes/class-posts.php:157
+#: includes/class-posts.php:158
 msgid "Not found"
 msgstr "Aucun livre trouvé."
 
-#: includes/class-posts.php:158
+#: includes/class-posts.php:159
 msgid "Not found in Trash"
 msgstr "Aucun livre trouvé dans la corbeille."
 
-#: includes/class-posts.php:159
+#: includes/class-posts.php:160
 msgid "Featured Image"
 msgstr "Image mise en avant"
 
-#: includes/class-posts.php:160
+#: includes/class-posts.php:161
 msgid "Set featured image"
 msgstr "Définir l’image mise en avant"
 
-#: includes/class-posts.php:161
+#: includes/class-posts.php:162
 msgid "Remove featured image"
 msgstr "Retirer l’image mise en avant"
 
-#: includes/class-posts.php:162
+#: includes/class-posts.php:163
 msgid "Use as featured image"
 msgstr "Utiliser comme image mise en avant"
 
-#: includes/class-posts.php:163
+#: includes/class-posts.php:164
 msgid "Insert into book"
 msgstr "Insérer dans le livre"
 
-#: includes/class-posts.php:164
+#: includes/class-posts.php:165
 msgid "Uploaded to this book"
 msgstr "Téléversé sur ce livre"
 
-#: includes/class-posts.php:165
+#: includes/class-posts.php:166
 msgid "Books list"
 msgstr "Liste des livres"
 
-#: includes/class-posts.php:166
+#: includes/class-posts.php:167
 msgid "Books list navigation"
 msgstr "Navigation de la liste des livres"
 
-#: includes/class-posts.php:167
+#: includes/class-posts.php:168
 msgid "Filter books list"
 msgstr "Filtrer la liste des livres"
 
@@ -2096,107 +2095,53 @@ msgstr ""
 "livre, de la plus large, chacune une fois, avec son ID de terme : un livre "
 "de Folio Science-fiction donne Gallimard, Folio, puis Science-fiction."
 
-#: includes/class-rest-api.php:252 includes/class-rest-api.php:277
-#: includes/class-rest-schemas.php:452 includes/class-rest-schemas.php:470
+#: includes/class-rest-api.php:263 includes/class-rest-schemas.php:454
+#: includes/class-rest-schemas.php:472
 msgid "ID of the book."
 msgstr "ID du livre."
 
-#: includes/class-rest-api.php:316
+#: includes/class-rest-api.php:333
 msgid "ISBN of the book, with or without hyphens."
 msgstr "ISBN du livre, avec ou sans tirets."
 
-#: includes/class-rest-api.php:346
+#: includes/class-rest-api.php:369
 msgid "Page of the months."
 msgstr "Page des mois."
 
-#: includes/class-rest-api.php:352
+#: includes/class-rest-api.php:375
 msgid "Number of months per page."
 msgstr "Nombre de mois par page."
 
-#: includes/class-rest-api.php:371 includes/class-rest-schemas.php:472
+#: includes/class-rest-api.php:397 includes/class-rest-schemas.php:474
 msgid "Position in the week's list of ideas, 0 for the idea of the week."
 msgstr ""
 "Position dans la liste des idées de la semaine, 0 pour l’idée de la semaine."
 
-#: includes/class-rest-api.php:399 includes/class-rest-schemas.php:502
+#: includes/class-rest-api.php:431 includes/class-rest-schemas.php:504
 msgid "Year of the calendar."
 msgstr "Année du calendrier."
 
-#: includes/class-rest-api.php:416 includes/class-rest-schemas.php:536
+#: includes/class-rest-api.php:451 includes/class-rest-schemas.php:538
 msgid "Year of the recap."
 msgstr "Année du bilan."
 
-#: includes/class-rest-api.php:433
+#: includes/class-rest-api.php:471
 msgid "Term ID of the series, or of the cycle."
 msgstr "ID du terme de la série, ou du cycle."
 
-#: includes/class-rest-api.php:450
+#: includes/class-rest-api.php:491
 msgid "Term ID of the collection, or of the publisher."
 msgstr "ID du terme de la collection, ou de l’éditeur."
 
-#: includes/class-rest-api.php:467
+#: includes/class-rest-api.php:511
 msgid "Term ID of the person, or of one of their other names."
 msgstr "ID du terme de la personne, ou de l’un de ses autres noms."
-
-#: includes/class-rest-api.php:492 includes/class-rest-schemas.php:376
-msgid "Title of the book."
-msgstr "Titre du livre."
-
-#: includes/class-rest-api.php:501 includes/class-rest-schemas.php:377
-msgid "Summary of the book in a few words, its excerpt."
-msgstr "Résumé du livre en quelques mots, son extrait."
-
-#: includes/class-rest-api.php:506 includes/class-rest-schemas.php:380
-msgid ""
-"People of the book, by their name or another one, each with its role, such "
-"as colorist; a name not found adds a person."
-msgstr ""
-"Personnes du livre, sous leur nom ou un autre, chacune avec son rôle, comme "
-"les couleurs ; un nom introuvable ajoute une personne."
-
-#: includes/class-rest-api.php:512 includes/class-rest-schemas.php:383
-msgid "Name of the publisher; a name not found adds a publisher."
-msgstr "Nom de l’éditeur ; un nom introuvable ajoute un éditeur."
-
-#: includes/class-rest-api.php:517 includes/class-rest-schemas.php:384
-msgid ""
-"Collection, under the publisher and sent with it, a sub-collection after its "
-"collection, separated with commas, such as “Folio, Science-fiction”; a name "
-"not found adds a collection."
-msgstr ""
-"Collection, sous l’éditeur et envoyée avec lui, une sous-collection après sa "
-"collection, séparées par des virgules, comme « Folio, Science-fiction » ; un "
-"nom introuvable ajoute une collection."
-
-#: includes/class-rest-api.php:522 includes/class-rest-schemas.php:385
-msgid ""
-"Series, after its cycles, separated with commas, such as “Star Wars, Young "
-"Jedi Knights”; a name not found adds a series, or a cycle."
-msgstr ""
-"Série, après ses cycles, séparés par des virgules, comme « Star Wars, Les "
-"Jeunes Chevaliers Jedi » ; un nom introuvable ajoute une série, ou un cycle."
-
-#: includes/class-rest-api.php:527 includes/class-rest-schemas.php:386
-msgid "Term IDs of the original languages."
-msgstr "ID des termes des langues d’origine."
-
-#: includes/class-rest-api.php:533 includes/class-rest-schemas.php:387
-msgid "Term ID of the form, such as a novel or a comic."
-msgstr "ID du terme de la forme, comme un roman ou une bande dessinée."
 
 #: includes/class-rest-api.php:538
 msgid "ID of the image uploaded as the cover, 0 for none."
 msgstr "ID de l’image téléversée comme couverture, 0 pour aucune."
 
-#: includes/class-rest-api.php:543 includes/class-rest-schemas.php:388
-msgid ""
-"Book meta by their names, without the prefix of their keys, such as isbn, as "
-"the book form saves them."
-msgstr ""
-"Meta du livre par leur nom, sans le préfixe de leur clé, comme isbn, telles "
-"que le formulaire du livre les enregistre."
-
-#: includes/class-rest-api.php:554
+#: includes/class-rest-api.php:551
 msgid ""
 "The shelf of the current user to put the book on, and their copy of it, as "
 "the shelf endpoint accepts them."
@@ -2204,15 +2149,15 @@ msgstr ""
 "L’étagère de l’utilisatrice ou de l’utilisateur actuel où ranger le livre, "
 "et son exemplaire, tels que les accepte la route de l’étagère."
 
-#: includes/class-rest-api.php:582
+#: includes/class-rest-api.php:577
 msgid "No book has this ID."
 msgstr "Aucun livre n’a cet ID."
 
-#: includes/class-rest-api.php:690 app/js/components/catalogue-status.js:76
+#: includes/class-rest-api.php:687 app/js/components/catalogue-status.js:76
 msgid "The catalogue of the BnF has no book of this ISBN."
 msgstr "Le catalogue de la BnF n’a aucun livre de cet ISBN."
 
-#: includes/class-rest-api.php:751
+#: includes/class-rest-api.php:750
 msgid ""
 "Term IDs of forms: only the readings of the books of one of them; all of "
 "them, none given."
@@ -2220,7 +2165,7 @@ msgstr ""
 "ID des termes de formes : seulement les lectures des livres de l’une "
 "d’elles ; toutes, sans aucune."
 
-#: includes/class-rest-api.php:757
+#: includes/class-rest-api.php:756
 msgid ""
 "Rating out of 10: only the readings rated it or more; all of them, rated or "
 "not, none given."
@@ -2228,7 +2173,7 @@ msgstr ""
 "Note sur 10 : seulement les lectures notées autant ou plus ; toutes, notées "
 "ou non, sans aucune."
 
-#: includes/class-rest-api.php:774
+#: includes/class-rest-api.php:773
 msgid ""
 "The shelf to put the book on for the current user: in-library, not-kept or "
 "to-buy."
@@ -2236,38 +2181,43 @@ msgstr ""
 "L’étagère où ranger le livre pour l’utilisatrice ou l’utilisateur actuel : "
 "in-library, not-kept ou to-buy."
 
-#: includes/class-rest-api.php:943
+#: includes/class-rest-api.php:809
+msgid "This image cannot be the cover of this book."
+msgstr "Cette image ne peut pas être la couverture de ce livre."
+
+#: includes/class-rest-api.php:977
 msgid "No photo was sent, in the file field."
 msgstr "Aucune photo n’a été envoyée dans le champ file."
 
-#: includes/class-rest-schemas.php:102 includes/class-rest-schemas.php:158
-#: includes/class-rest-schemas.php:175 includes/class-rest-schemas.php:525
-#: includes/class-rest-schemas.php:576
+#: includes/class-rest-schemas.php:78 includes/class-rest-schemas.php:134
+#: includes/class-rest-schemas.php:151 includes/class-rest-schemas.php:527
+#: includes/class-rest-schemas.php:578
 msgid "Term ID."
 msgstr "ID du terme."
 
-#: includes/class-rest-schemas.php:103 includes/class-rest-schemas.php:159
-#: includes/class-rest-schemas.php:176 includes/class-rest-schemas.php:526
+#: includes/class-rest-schemas.php:79 includes/class-rest-schemas.php:135
+#: includes/class-rest-schemas.php:152 includes/class-rest-schemas.php:315
+#: includes/class-rest-schemas.php:528
 msgid "Name, in plain text."
 msgstr "Nom, en texte brut."
 
-#: includes/class-rest-schemas.php:121
+#: includes/class-rest-schemas.php:97
 msgid "Kind of the achievement, such as streak or series."
 msgstr "Type de succès, comme streak ou series."
 
-#: includes/class-rest-schemas.php:122
+#: includes/class-rest-schemas.php:98
 msgid "Title, as shown."
 msgstr "Titre, tel qu’affiché."
 
-#: includes/class-rest-schemas.php:123
+#: includes/class-rest-schemas.php:99
 msgid "What it is about, such as an author, or empty."
 msgstr "Ce dont il parle, comme une autrice ou un auteur, ou vide."
 
-#: includes/class-rest-schemas.php:124
+#: includes/class-rest-schemas.php:100
 msgid "Detail, as shown under its title."
 msgstr "Détail, tel qu’affiché sous son titre."
 
-#: includes/class-rest-schemas.php:127
+#: includes/class-rest-schemas.php:103
 msgid ""
 "What it leads to: a book, a search, or an author, a series or a collection, "
 "by its type; none for nothing."
@@ -2276,102 +2226,102 @@ msgstr ""
 "d’une autrice ou d’un auteur, d’une série ou d’une collection ; aucun pour "
 "rien."
 
-#: includes/class-rest-schemas.php:130
+#: includes/class-rest-schemas.php:106
 msgid "Type: book, search, author, series or collection."
 msgstr "Type : book, search, author, series ou collection."
 
-#: includes/class-rest-schemas.php:131
+#: includes/class-rest-schemas.php:107
 msgid "ID of the book, or term ID."
 msgstr "ID du livre, ou ID du terme."
 
-#: includes/class-rest-schemas.php:132
+#: includes/class-rest-schemas.php:108
 msgid "Search of the books, for a search."
 msgstr "Recherche des livres, pour une recherche."
 
-#: includes/class-rest-schemas.php:136
+#: includes/class-rest-schemas.php:112
 msgid "Date it was earned, Y-m-d, empty for a close one."
 msgstr "Date à laquelle il a été obtenu, Y-m-d, vide pour un succès proche."
 
-#: includes/class-rest-schemas.php:137
+#: includes/class-rest-schemas.php:113
 msgid "Whether it is hidden until earned."
 msgstr "S’il est caché jusqu’à être obtenu."
 
-#: includes/class-rest-schemas.php:138
+#: includes/class-rest-schemas.php:114
 msgid "Books done, for a close one."
 msgstr "Livres faits, pour un succès proche."
 
-#: includes/class-rest-schemas.php:139
+#: includes/class-rest-schemas.php:115
 msgid "Books to do, for a close one."
 msgstr "Livres à faire, pour un succès proche."
 
-#: includes/class-rest-schemas.php:153
+#: includes/class-rest-schemas.php:129
 msgid "Authors, under the name they are known by, who wrote the most first."
 msgstr ""
 "Autrices et auteurs, sous le nom sous lequel on les connaît, celles et ceux "
 "qui en ont écrit le plus d’abord."
 
-#: includes/class-rest-schemas.php:160 includes/class-rest-schemas.php:177
-#: includes/class-rest-schemas.php:578
+#: includes/class-rest-schemas.php:136 includes/class-rest-schemas.php:153
+#: includes/class-rest-schemas.php:580
 msgid "Description, HTML."
 msgstr "Description, en HTML."
 
-#: includes/class-rest-schemas.php:161
+#: includes/class-rest-schemas.php:137
 msgid "How many of these books they wrote."
 msgstr "Combien de ces livres elles ou ils ont écrits."
 
-#: includes/class-rest-schemas.php:178
+#: includes/class-rest-schemas.php:154
 msgid ""
 "IDs of its books on the shelves of the reader, in order, its wishes aside."
 msgstr ""
 "ID de ses livres sur les étagères de la lectrice ou du lecteur, dans "
 "l’ordre, ses envies à part."
 
-#: includes/class-rest-schemas.php:179
+#: includes/class-rest-schemas.php:155
 msgid "IDs of its wishes, books to buy without a reading, in the same order."
 msgstr "ID de ses envies, livres à acheter sans lecture, dans le même ordre."
 
-#: includes/class-rest-schemas.php:180
+#: includes/class-rest-schemas.php:156
 msgid "How many of its books are read."
 msgstr "Combien de ses livres sont lus."
 
-#: includes/class-rest-schemas.php:181
+#: includes/class-rest-schemas.php:157
 msgid "Pages of its books, those with a number of pages, its wishes aside."
 msgstr "Pages de ses livres, ceux qui ont un nombre de pages, hors envies."
 
-#: includes/class-rest-schemas.php:182
+#: includes/class-rest-schemas.php:158
 msgid "Completion its books count for, earned or close, if any."
 msgstr ""
 "Œuvre complète que comptent ses livres, obtenue ou proche, s’il y en a une."
 
-#: includes/class-rest-schemas.php:198
+#: includes/class-rest-schemas.php:174
 msgid "Term ID, given, never needed: a name not found adds a person."
 msgstr ""
 "ID du terme, donné, jamais nécessaire : un nom introuvable ajoute une "
 "personne."
 
-#: includes/class-rest-schemas.php:199
+#: includes/class-rest-schemas.php:175
 msgid "Name, as named on the book, or another name of the person."
 msgstr "Nom, tel que le livre le donne, ou un autre nom de la personne."
 
-#: includes/class-rest-schemas.php:202
+#: includes/class-rest-schemas.php:178
 msgid "Role, such as author, translator or colorist."
 msgstr "Rôle, comme author, translator ou colorist."
 
-#: includes/class-rest-schemas.php:227
+#: includes/class-rest-schemas.php:203
 msgid ""
 "Start, its day or with its time, such as 2026-11-08T09:15; null when unknown."
 msgstr ""
 "Début, son jour ou avec son heure, comme 2026-11-08T09:15 ; null quand il "
 "est inconnu."
 
-#: includes/class-rest-schemas.php:228
+#: includes/class-rest-schemas.php:204
 msgid ""
 "End, its day or with its time; null when unknown, “..” while it is read."
 msgstr ""
 "Fin, son jour ou avec son heure ; null quand elle est inconnue, « .. » tant "
 "que la lecture est en cours."
 
-#: includes/class-rest-schemas.php:231
+#: includes/class-rest-schemas.php:207
 msgid ""
 "Rating it ended with, out of 10, by half points; null without, and while it "
 "is read."
@@ -2379,7 +2329,7 @@ msgstr ""
 "Note donnée en la terminant, sur 10, par demi-points ; null sans note, et "
 "tant que la lecture est en cours."
 
-#: includes/class-rest-schemas.php:238
+#: includes/class-rest-schemas.php:214
 msgid ""
 "Whether it ended without being finished: the book is not read by it, nor "
 "rated, and leaves the pile."
@@ -2387,7 +2337,7 @@ msgstr ""
 "Si elle s’est terminée sans que le livre soit fini : elle ne le rend pas lu, "
 "ne le note pas, et le sort de la pile."
 
-#: includes/class-rest-schemas.php:281
+#: includes/class-rest-schemas.php:257
 msgid ""
 "The readings of the current user, from the first to the latest, each with "
 "its start, end and rating. When sent, they replace the existing ones, a "
@@ -2397,7 +2347,7 @@ msgstr ""
 "la dernière, chacune avec son début, sa fin et sa note. Envoyées, elles "
 "remplacent les lectures existantes, celle en cours en dernier."
 
-#: includes/class-rest-schemas.php:282
+#: includes/class-rest-schemas.php:258
 msgid ""
 "Whether or not the current user has read the book. Sending false removes "
 "their completed readings; sending true without one adds a reading that ends "
@@ -2407,7 +2357,7 @@ msgstr ""
 "false retire ses lectures terminées ; envoyer true sans lecture en ajoute "
 "une qui se termine maintenant."
 
-#: includes/class-rest-schemas.php:284
+#: includes/class-rest-schemas.php:260
 msgid ""
 "The rating of the current user, from their latest rated reading, or null. "
 "When sent, it rates their latest completed reading; null removes it."
@@ -2416,24 +2366,24 @@ msgstr ""
 "lecture notée, ou null. Envoyée, elle note sa dernière lecture terminée ; "
 "null la retire."
 
-#: includes/class-rest-schemas.php:286
+#: includes/class-rest-schemas.php:262
 msgid "The notes of the current user on the book, as HTML."
 msgstr ""
 "Les notes de l’utilisatrice ou de l’utilisateur actuel sur le livre, en HTML."
 
-#: includes/class-rest-schemas.php:289
+#: includes/class-rest-schemas.php:265
 msgid "The notes of the current user on the book."
 msgstr "Les notes de l’utilisatrice ou de l’utilisateur actuel sur le livre."
 
-#: includes/class-rest-schemas.php:292
+#: includes/class-rest-schemas.php:268
 msgid "Notes, as they exist in the database."
 msgstr "Les notes, telles qu’elles existent dans la base de données."
 
-#: includes/class-rest-schemas.php:293
+#: includes/class-rest-schemas.php:269
 msgid "Notes, transformed for display."
 msgstr "Les notes, transformées pour l’affichage."
 
-#: includes/class-rest-schemas.php:298
+#: includes/class-rest-schemas.php:274
 msgid ""
 "The ID of an image the current user uploaded of their copy, or 0 for none. "
 "It replaces the cover of the edition for them."
@@ -2442,7 +2392,7 @@ msgstr ""
 "actuel a téléversée, ou 0 pour aucune. Elle remplace pour elle ou lui la "
 "couverture de l’édition."
 
-#: includes/class-rest-schemas.php:300
+#: includes/class-rest-schemas.php:276
 msgid ""
 "The photo of the copy of the current user, with its ID, or null to show the "
 "cover of the edition."
@@ -2450,7 +2400,7 @@ msgstr ""
 "La photo de l’exemplaire de l’utilisatrice ou de l’utilisateur actuel, avec "
 "son ID, ou null pour montrer la couverture de l’édition."
 
-#: includes/class-rest-schemas.php:320
+#: includes/class-rest-schemas.php:296
 msgid ""
 "The shelf of the book for the current user: in-library, not-kept or to-buy, "
 "or null when it is on none of their shelves."
@@ -2458,63 +2408,113 @@ msgstr ""
 "L’étagère du livre pour l’utilisatrice ou l’utilisateur actuel : in-library, "
 "not-kept ou to-buy, ou null quand il n’est sur aucune de ses étagères."
 
-#: includes/class-rest-schemas.php:321
+#: includes/class-rest-schemas.php:297
 msgid ""
 "The date the current user added the book, in the site's timezone, or null."
 msgstr ""
 "La date à laquelle l’utilisatrice ou l’utilisateur actuel a ajouté le livre, "
 "dans le fuseau horaire du site, ou null."
 
-#: includes/class-rest-schemas.php:338
+#: includes/class-rest-schemas.php:314
 msgid "Term ID, of a publisher or of a collection: its page in the app."
 msgstr ""
 "ID de terme, d’un éditeur ou d’une collection : sa page dans l’application."
 
-#: includes/class-rest-schemas.php:339
-msgid "Name, HTML, as saved."
-msgstr "Nom, en HTML, tel qu’enregistré."
-
-#: includes/class-rest-schemas.php:375
+#: includes/class-rest-schemas.php:352
 msgid "ID of the book, none for a book of the catalogue."
 msgstr "ID du livre, aucun pour un livre du catalogue."
 
-#: includes/class-rest-schemas.php:411
+#: includes/class-rest-schemas.php:355
+msgid "Title of the book."
+msgstr "Titre du livre."
+
+#: includes/class-rest-schemas.php:362
+msgid "Summary of the book in a few words, its excerpt."
+msgstr "Résumé du livre en quelques mots, son extrait."
+
+#: includes/class-rest-schemas.php:365
+msgid ""
+"People of the book, by their name or another one, each with its role, such "
+"as colorist; a name not found adds a person."
+msgstr ""
+"Personnes du livre, sous leur nom ou un autre, chacune avec son rôle, comme "
+"les couleurs ; un nom introuvable ajoute une personne."
+
+#: includes/class-rest-schemas.php:371
+msgid "Name of the publisher; a name not found adds a publisher."
+msgstr "Nom de l’éditeur ; un nom introuvable ajoute un éditeur."
+
+#: includes/class-rest-schemas.php:372
+msgid ""
+"Collection, under the publisher and sent with it, a sub-collection after its "
+"collection, separated with commas, such as “Folio, Science-fiction”; a name "
+"not found adds a collection."
+msgstr ""
+"Collection, sous l’éditeur et envoyée avec lui, une sous-collection après sa "
+"collection, séparées par des virgules, comme « Folio, Science-fiction » ; un "
+"nom introuvable ajoute une collection."
+
+#: includes/class-rest-schemas.php:373
+msgid ""
+"Series, after its cycles, separated with commas, such as “Star Wars, Young "
+"Jedi Knights”; a name not found adds a series, or a cycle."
+msgstr ""
+"Série, après ses cycles, séparés par des virgules, comme « Star Wars, Les "
+"Jeunes Chevaliers Jedi » ; un nom introuvable ajoute une série, ou un cycle."
+
+#: includes/class-rest-schemas.php:376
+msgid "Term IDs of the original languages."
+msgstr "ID des termes des langues d’origine."
+
+#: includes/class-rest-schemas.php:382
+msgid "Term ID of the form, such as a novel or a comic."
+msgstr "ID du terme de la forme, comme un roman ou une bande dessinée."
+
+#: includes/class-rest-schemas.php:385
+msgid ""
+"Book meta by their names, without the prefix of their keys, such as isbn, as "
+"the book form saves them."
+msgstr ""
+"Meta du livre par leur nom, sans le préfixe de leur clé, comme isbn, telles "
+"que le formulaire du livre les enregistre."
+
+#: includes/class-rest-schemas.php:413
 msgid "Books read, of those in the library."
 msgstr "Livres lus, parmi ceux de la bibliothèque."
 
-#: includes/class-rest-schemas.php:412
+#: includes/class-rest-schemas.php:414
 msgid "Books in the library."
 msgstr "Livres dans la bibliothèque."
 
-#: includes/class-rest-schemas.php:413
+#: includes/class-rest-schemas.php:415
 msgid "Percentage of the books read."
 msgstr "Pourcentage des livres lus."
 
-#: includes/class-rest-schemas.php:416
+#: includes/class-rest-schemas.php:418
 msgid "This year to date, against the same date last year, and the pace."
 msgstr "Cette année à ce jour, face à la même date l’an dernier, et le rythme."
 
-#: includes/class-rest-schemas.php:419
+#: includes/class-rest-schemas.php:421
 msgid "This year."
 msgstr "Cette année."
 
-#: includes/class-rest-schemas.php:420
+#: includes/class-rest-schemas.php:422
 msgid "Books read this year."
 msgstr "Livres lus cette année."
 
-#: includes/class-rest-schemas.php:421
+#: includes/class-rest-schemas.php:423
 msgid "Books read by this date last year."
 msgstr "Livres lus à cette date l’an dernier."
 
-#: includes/class-rest-schemas.php:422
+#: includes/class-rest-schemas.php:424
 msgid "Books read by the end of the year at this pace, none without a pace."
 msgstr "Livres lus d’ici la fin de l’année à ce rythme, aucun sans rythme."
 
-#: includes/class-rest-schemas.php:423
+#: includes/class-rest-schemas.php:425
 msgid "Books to read."
 msgstr "Livres à lire."
 
-#: includes/class-rest-schemas.php:424
+#: includes/class-rest-schemas.php:426
 msgid ""
 "Year they would all be read in at the pace of pages of this year, none "
 "without a pace."
@@ -2522,19 +2522,19 @@ msgstr ""
 "Année où ils seraient tous lus au rythme de pages de cette année, aucune "
 "sans rythme."
 
-#: includes/class-rest-schemas.php:428
+#: includes/class-rest-schemas.php:430
 msgid "Books on the shelves of each form, by its term ID."
 msgstr "Livres des étagères de chaque forme, par l’ID de son terme."
 
-#: includes/class-rest-schemas.php:429
+#: includes/class-rest-schemas.php:431
 msgid "Readings of each form, by its term ID."
 msgstr "Lectures de chaque forme, par l’ID de son terme."
 
-#: includes/class-rest-schemas.php:443
+#: includes/class-rest-schemas.php:445
 msgid "Month, Y-m."
 msgstr "Mois, Y-m."
 
-#: includes/class-rest-schemas.php:446
+#: includes/class-rest-schemas.php:448
 msgid ""
 "Readings of the month, latest first: a book read again comes once per "
 "reading."
@@ -2542,39 +2542,39 @@ msgstr ""
 "Lectures du mois, la dernière d’abord : un livre relu revient une fois par "
 "lecture."
 
-#: includes/class-rest-schemas.php:451
+#: includes/class-rest-schemas.php:453
 msgid "Read date, Y-m-d."
 msgstr "Date de lecture, Y-m-d."
 
-#: includes/class-rest-schemas.php:471
+#: includes/class-rest-schemas.php:473
 msgid "Why it is an idea."
 msgstr "Pourquoi c’est une idée."
 
-#: includes/class-rest-schemas.php:473
+#: includes/class-rest-schemas.php:475
 msgid "Ideas of the week."
 msgstr "Idées de la semaine."
 
-#: includes/class-rest-schemas.php:487
+#: includes/class-rest-schemas.php:489
 msgid "Achievements earned, latest first."
 msgstr "Succès obtenus, le dernier d’abord."
 
-#: includes/class-rest-schemas.php:487 includes/class-rest-schemas.php:553
+#: includes/class-rest-schemas.php:489 includes/class-rest-schemas.php:555
 msgid "An achievement earned."
 msgstr "Un succès obtenu."
 
-#: includes/class-rest-schemas.php:488
+#: includes/class-rest-schemas.php:490
 msgid "Achievements close to be earned, closest first."
 msgstr "Succès proches d’être obtenus, le plus proche d’abord."
 
-#: includes/class-rest-schemas.php:488
+#: includes/class-rest-schemas.php:490
 msgid "An achievement close to be earned."
 msgstr "Un succès proche d’être obtenu."
 
-#: includes/class-rest-schemas.php:503 includes/class-rest-schemas.php:537
+#: includes/class-rest-schemas.php:505 includes/class-rest-schemas.php:539
 msgid "Years with a reading, the earliest first."
 msgstr "Années avec une lecture, la plus ancienne d’abord."
 
-#: includes/class-rest-schemas.php:504
+#: includes/class-rest-schemas.php:506
 msgid ""
 "Level of each day gone by, from January 1st: 0 for none finished, up to 4 "
 "for the days that finished the most pages."
@@ -2583,17 +2583,17 @@ msgstr ""
 "livre terminé, jusqu’à 4 pour les jours où les livres terminés comptent le "
 "plus de pages."
 
-#: includes/class-rest-schemas.php:505
+#: includes/class-rest-schemas.php:507
 msgid "Pages of the books finished on each day gone by, from January 1st."
 msgstr "Pages des livres terminés chaque jour écoulé, depuis le 1er janvier."
 
-#: includes/class-rest-schemas.php:506
+#: includes/class-rest-schemas.php:508
 msgid ""
 "IDs of the books finished on each day, by the day, from 0 for January 1st."
 msgstr ""
 "ID des livres terminés chaque jour, par jour, depuis 0 pour le 1er janvier."
 
-#: includes/class-rest-schemas.php:507
+#: includes/class-rest-schemas.php:509
 msgid ""
 "Readings of each form ended on each day, of every form, by the day, from 0 "
 "for January 1st, then by term ID."
@@ -2601,55 +2601,55 @@ msgstr ""
 "Lectures de chaque forme terminées chaque jour, de toutes les formes, par "
 "jour, depuis 0 pour le 1er janvier, puis par ID de terme."
 
-#: includes/class-rest-schemas.php:527
+#: includes/class-rest-schemas.php:529
 msgid "Readings in the year."
 msgstr "Lectures de l’année."
 
-#: includes/class-rest-schemas.php:538
+#: includes/class-rest-schemas.php:540
 msgid "Days gone by: all of them for a year gone."
 msgstr "Jours écoulés : tous pour une année passée."
 
-#: includes/class-rest-schemas.php:539
+#: includes/class-rest-schemas.php:541
 msgid "Readings of the year."
 msgstr "Lectures de l’année."
 
-#: includes/class-rest-schemas.php:540
+#: includes/class-rest-schemas.php:542
 msgid "Readings of the year before."
 msgstr "Lectures de l’année précédente."
 
-#: includes/class-rest-schemas.php:541
+#: includes/class-rest-schemas.php:543
 msgid "The readings of the year of a book read before, in the year or earlier."
 msgstr "Les lectures de l’année d’un livre déjà lu, dans l’année ou avant."
 
-#: includes/class-rest-schemas.php:542
+#: includes/class-rest-schemas.php:544
 msgid "IDs of the books read, in the order they were read."
 msgstr "ID des livres lus, dans l’ordre de lecture."
 
-#: includes/class-rest-schemas.php:543
+#: includes/class-rest-schemas.php:545
 msgid "Pages read, and the readings of a book with its number of pages."
 msgstr "Pages lues, et les lectures d’un livre avec son nombre de pages."
 
-#: includes/class-rest-schemas.php:544
+#: includes/class-rest-schemas.php:546
 msgid "Readings of each month, from January."
 msgstr "Lectures de chaque mois, depuis janvier."
 
-#: includes/class-rest-schemas.php:545
+#: includes/class-rest-schemas.php:547
 msgid "Forms read, the most read first."
 msgstr "Formes lues, la plus lue d’abord."
 
-#: includes/class-rest-schemas.php:546
+#: includes/class-rest-schemas.php:548
 msgid "People read the most, by the name they are known by."
 msgstr "Personnes les plus lues, sous le nom sous lequel on les connaît."
 
-#: includes/class-rest-schemas.php:547
+#: includes/class-rest-schemas.php:549
 msgid "People read for the first time, in the order they were read."
 msgstr "Personnes lues pour la première fois, dans l’ordre de lecture."
 
-#: includes/class-rest-schemas.php:547
+#: includes/class-rest-schemas.php:549
 msgid "A person."
 msgstr "Une personne."
 
-#: includes/class-rest-schemas.php:548
+#: includes/class-rest-schemas.php:550
 msgid ""
 "Original languages, as ISO 639 codes, the most read first, each with its "
 "readings."
@@ -2657,7 +2657,7 @@ msgstr ""
 "Langues d’origine, en codes ISO 639, la plus lue d’abord, chacune avec ses "
 "lectures."
 
-#: includes/class-rest-schemas.php:549
+#: includes/class-rest-schemas.php:551
 msgid ""
 "Series read, the most read first, each started in the year or finished, or "
 "not."
@@ -2665,80 +2665,80 @@ msgstr ""
 "Séries lues, la plus lue d’abord, chacune commencée dans l’année ou "
 "terminée, ou non."
 
-#: includes/class-rest-schemas.php:550
+#: includes/class-rest-schemas.php:552
 msgid "Average rating of the books read, none without one."
 msgstr "Note moyenne des livres lus, aucune sans note."
 
-#: includes/class-rest-schemas.php:551
+#: includes/class-rest-schemas.php:553
 msgid "IDs of the books read with a rating, the highest first."
 msgstr "ID des livres lus avec une note, la plus haute d’abord."
 
-#: includes/class-rest-schemas.php:552
+#: includes/class-rest-schemas.php:554
 msgid "IDs of the longest, the shortest and the oldest books read, 0 for none."
 msgstr ""
 "ID du livre lu le plus long, le plus court et le plus ancien, 0 pour aucun."
 
-#: includes/class-rest-schemas.php:553
+#: includes/class-rest-schemas.php:555
 msgid "Achievements earned in the year."
 msgstr "Succès obtenus dans l’année."
 
-#: includes/class-rest-schemas.php:554
+#: includes/class-rest-schemas.php:556
 msgid "Books added in the year, but those to buy."
 msgstr "Livres ajoutés dans l’année, sauf les envies."
 
-#: includes/class-rest-schemas.php:568
+#: includes/class-rest-schemas.php:570
 msgid "Other names, such as a pseudonym or their birth name."
 msgstr "Autres noms, comme un pseudonyme ou le nom de naissance."
 
-#: includes/class-rest-schemas.php:571
+#: includes/class-rest-schemas.php:573
 msgid "Series of their books, those with the most first."
 msgstr "Séries de ses livres, celles qui en comptent le plus d’abord."
 
-#: includes/class-rest-schemas.php:577
+#: includes/class-rest-schemas.php:579
 msgid "Name, after its cycles."
 msgstr "Nom, après ses cycles."
 
-#: includes/class-rest-schemas.php:579
+#: includes/class-rest-schemas.php:581
 msgid "How many of their books it holds."
 msgstr "Combien de ses livres elle compte."
 
-#: includes/class-rest-schemas.php:580
+#: includes/class-rest-schemas.php:582
 msgid "How many of these are read."
 msgstr "Combien d’entre eux sont lus."
 
-#: includes/class-rest-schemas.php:585
+#: includes/class-rest-schemas.php:587
 msgid "Average rating of their books, none without one."
 msgstr "Note moyenne de ses livres, aucune sans note."
 
-#: includes/class-rest-schemas.php:599
+#: includes/class-rest-schemas.php:601
 msgid "Cycle of the series, if any."
 msgstr "Cycle de la série, s’il y en a un."
 
-#: includes/class-rest-schemas.php:600
+#: includes/class-rest-schemas.php:602
 msgid "ISSN of the magazine, or empty."
 msgstr "ISSN du magazine, ou vide."
 
-#: includes/class-rest-schemas.php:601
+#: includes/class-rest-schemas.php:603
 msgid "Series of a cycle."
 msgstr "Séries d’un cycle."
 
-#: includes/class-rest-schemas.php:601
+#: includes/class-rest-schemas.php:603
 msgid "A series."
 msgstr "Une série."
 
-#: includes/class-rest-schemas.php:616
+#: includes/class-rest-schemas.php:618
 msgid "Publisher of a collection."
 msgstr "Éditeur d’une collection."
 
-#: includes/class-rest-schemas.php:617
+#: includes/class-rest-schemas.php:619
 msgid "Collection a sub-collection is part of."
 msgstr "Collection dont une sous-collection fait partie."
 
-#: includes/class-rest-schemas.php:618
+#: includes/class-rest-schemas.php:620
 msgid "Its collections."
 msgstr "Ses collections."
 
-#: includes/class-rest-schemas.php:618
+#: includes/class-rest-schemas.php:620
 msgid "A collection."
 msgstr "Une collection."
 
@@ -2752,17 +2752,17 @@ msgctxt "User role"
 msgid "Librarian"
 msgstr "Bibliothécaire"
 
-#: includes/class-shelf.php:88
+#: includes/class-shelf.php:90
 msgid "Printed"
 msgstr "Achevé d’imprimer"
 
-#: includes/class-shelf.php:89
+#: includes/class-shelf.php:91
 msgid "When the copy in hand was printed, as its colophon says."
 msgstr ""
 "Date d’impression de l’exemplaire en main, comme le dit son achevé "
 "d’imprimer."
 
-#: includes/class-shelf.php:95
+#: includes/class-shelf.php:97
 msgid ""
 "From its start to its end, each one left empty when it is unknown, and the "
 "rating it ended with, or that it was abandoned."
@@ -2770,12 +2770,12 @@ msgstr ""
 "De son début à sa fin, chacun laissé vide quand il est inconnu, et la note "
 "donnée en la terminant, ou qu’elle a été abandonnée."
 
-#: includes/class-shelf.php:106 app/js/bricks/library-volumes.js:104
+#: includes/class-shelf.php:108 app/js/bricks/library-volumes.js:104
 #: app/js/lib/book-lines.js:143
 msgid "In progress"
 msgstr "En cours"
 
-#: includes/class-shelf.php:107
+#: includes/class-shelf.php:109
 msgid ""
 "Being read, for the first time or again, since the day it started: a reading "
 "added ends it."
@@ -2783,7 +2783,7 @@ msgstr ""
 "En cours de lecture, pour la première fois ou à nouveau, depuis le jour où "
 "elle a commencé : une lecture ajoutée la termine."
 
-#: includes/class-shelf.php:113
+#: includes/class-shelf.php:115
 msgid ""
 "Rating from 1 to 10, the one of its latest reading rated; given, it rates "
 "its latest reading ended."
@@ -2791,13 +2791,20 @@ msgstr ""
 "Note de 1 à 10, celle de sa dernière lecture notée ; donnée, elle note sa "
 "dernière lecture terminée."
 
-#: includes/class-shelf.php:118
+#: includes/class-shelf.php:120
 msgid "Notes"
 msgstr "Notes de lecture"
 
-#: includes/class-shelf.php:123
+#: includes/class-shelf.php:125
 msgid "Photo of my copy"
 msgstr "Photo de mon exemplaire"
+
+#: includes/class-shelf.php:347
+msgid ""
+"A book you have read stays on your shelves. Mark it as not kept instead."
+msgstr ""
+"Un livre que vous avez lu reste sur vos étagères. Indiquez plutôt qu’il est "
+"de passage."
 
 #: includes/class-status.php:36
 msgctxt "book status"
@@ -3545,6 +3552,9 @@ msgstr "Lecture enregistrée."
 #: app/js/lib/store.js:923
 msgid "Undo"
 msgstr "Annuler"
+
+#~ msgid "Name, HTML, as saved."
+#~ msgstr "Nom, en HTML, tel qu’enregistré."
 
 #~ msgid "The books could not be loaded."
 #~ msgstr "Les livres n’ont pas pu être chargés."

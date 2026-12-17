@@ -30,8 +30,21 @@ class Stats {
 	 *
 	 * @return list<Book>
 	 */
-	public static function get_readings(): array {
+	public static function get_dated_readings(): array {
 		return array_values( array_reverse( array_filter( Books::get_readings(), fn( Book $reading ) => '' !== $reading->read_date ) ) );
+	}
+
+	/**
+	 * The readings of the books of one of `$form_ids`, of every form when none, and rated `$rating` or more, of any rating
+	 * when null, in their order: those the diary and its calendar show.
+	 *
+	 * @param Book[]     $readings Readings, from Books::get_readings().
+	 * @param int[]      $form_ids Term IDs of forms, none for every form.
+	 * @param float|null $rating   Lowest rating, null for any.
+	 * @return list<Book>
+	 */
+	public static function filter_readings( array $readings, array $form_ids, ?float $rating ): array {
+		return array_values( array_filter( $readings, fn( Book $reading ) => ( ! $form_ids || array_intersect( $reading->form_ids, $form_ids ) ) && Readings::is_rated_at_least( $reading->rating, $rating ) ) );
 	}
 
 	/**
@@ -84,7 +97,7 @@ class Stats {
 	 * @return array<int,int> Readings by year.
 	 */
 	public static function count_by_year(): array {
-		$counts = array_count_values( array_map( fn( Book $reading ) => (int) substr( $reading->read_date, 0, 4 ), self::get_readings() ) );
+		$counts = array_count_values( array_map( fn( Book $reading ) => (int) substr( $reading->read_date, 0, 4 ), self::get_dated_readings() ) );
 
 		ksort( $counts );
 
@@ -110,7 +123,7 @@ class Stats {
 	public static function get_form_counts(): array {
 		return array(
 			'form_book_counts'    => self::count_by_form( Books::get_shelved() ),
-			'form_reading_counts' => self::count_by_form( self::get_readings() ),
+			'form_reading_counts' => self::count_by_form( self::get_dated_readings() ),
 		);
 	}
 
@@ -211,7 +224,7 @@ class Stats {
 	public static function get_reading_year_to_date(): array {
 		$today    = new DateTimeImmutable( 'now', wp_timezone() );
 		$same_day = $today->modify( '-1 year' );
-		$readings = self::get_readings();
+		$readings = self::get_dated_readings();
 		$read_on  = fn( Book $reading ) => substr( $reading->read_date, 0, 10 );
 		$read_by  = fn( DateTimeImmutable $day ) => array_filter( $readings, fn( Book $reading ) => $read_on( $reading ) >= $day->format( 'Y-01-01' ) && $read_on( $reading ) <= $day->format( 'Y-m-d' ) );
 

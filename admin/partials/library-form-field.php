@@ -25,11 +25,9 @@ $description = Meta::DATE_PATTERN === Meta::get_pattern( $key )
 	? Meta::get_description( $key ) . ' ' . __( 'A year, a year and month, or a date, such as 1929, 1929-11 or 1929-11-08.', 'library' )
 	: Meta::get_description( $key );
 $is_boolean  = 'boolean' === get_registered_meta_keys( 'post', 'library_book' )[ $key ]['type'];
-// The select of a rating keeps the width of its choices.
-$widths = array(
+$widths      = array(
 	'library_subtitle' => 'large-text',
 	'library_pages'    => 'small-text',
-	'library_rating'   => null,
 );
 ?>
 
@@ -46,7 +44,7 @@ $widths = array(
 			$key,
 			array(
 				'id'               => $field_id,
-				'class'            => $is_boolean ? null : ( array_key_exists( $key, $widths ) ? $widths[ $key ] : 'regular-text' ),
+				'class'            => $is_boolean ? null : ( $widths[ $key ] ?? 'regular-text' ),
 				'value'            => $is_boolean ? '1' : (string) $values[ $key ],
 				'checked'          => $is_boolean ? (bool) $values[ $key ] : null,
 				'aria-describedby' => '' !== $description ? "$field_id-description" : null,

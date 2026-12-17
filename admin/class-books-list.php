@@ -11,6 +11,7 @@
 
 namespace Library\Admin;
 
+use Library\Book;
 use Library\Books;
 use Library\Meta;
 use Library\Posts;
@@ -129,7 +130,7 @@ class Books_List {
 					'<input type="checkbox" data-part="read" data-post-id="%1$d" aria-label="%2$s"%3$s>',
 					$post_id,
 					esc_attr( $label ),
-					checked( (bool) Shelf::get_read_dates( $post_id, $reader ), true, false )
+					checked( (bool) Readings::get_read_dates( Shelf::get_readings( $post_id, $reader ) ), true, false )
 				);
 
 				break;
@@ -147,7 +148,7 @@ class Books_List {
 
 				break;
 			case 'library_read_date':
-				$read_dates = Shelf::get_read_dates( $post_id, $reader );
+				$read_dates = Readings::get_read_dates( Shelf::get_readings( $post_id, $reader ) );
 				$readings   = count( $read_dates );
 
 				if ( ! $read_dates ) {
@@ -242,7 +243,7 @@ class Books_List {
 		}
 
 		foreach ( Meta::QUICK_EDIT_KEYS as $key ) {
-			printf( '<div class="%1$s">%2$s</div>', esc_attr( $key ), esc_textarea( (string) get_post_meta( $post->ID, $key, true ) ) );
+			printf( '<div data-key="%1$s">%2$s</div>', esc_attr( $key ), esc_textarea( (string) get_post_meta( $post->ID, $key, true ) ) );
 		}
 	}
 
@@ -456,25 +457,12 @@ class Books_List {
 	}
 
 	/**
-	 * Books on the shelves of the current reader, by status, in one query.
+	 * Books on the shelves of the current reader, by status, from the books the screen loads already.
 	 *
 	 * @return array<string,int>
 	 */
 	private static function count_shelved(): array {
-		global $wpdb;
-
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin books list only.
-			$wpdb->prepare(
-				"SELECT pm.meta_value AS status, COUNT( * ) AS books
-				FROM {$wpdb->postmeta} AS pm
-				INNER JOIN {$wpdb->posts} AS p ON p.ID = pm.post_id AND p.post_type = 'library_book' AND p.post_status = 'publish'
-				WHERE pm.meta_key = %s
-				GROUP BY pm.meta_value",
-				Shelf::key( Shelf::STATUS, get_current_user_id() )
-			)
-		);
-
-		return array_map( 'intval', wp_list_pluck( $rows, 'books', 'status' ) );
+		return array_count_values( array_map( fn( Book $book ) => (string) $book->status?->value, Books::get_shelved() ) );
 	}
 
 	/**

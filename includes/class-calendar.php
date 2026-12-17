@@ -38,32 +38,29 @@ class Calendar {
 
 	/**
 	 * The days of `$year` gone by, from January 1st: the pages of the books finished on each and the books finished on
-	 * each, by their IDs; with a rating, only the readings rated it or more.
+	 * each, by their IDs, from readings of the year.
 	 *
-	 * @param Book[]     $books  Books.
-	 * @param int        $year   Year.
-	 * @param float|null $rating Lowest rating of the readings, null for any.
+	 * @param Book[] $readings Readings of `$year`, from Stats::get_year_readings().
+	 * @param int    $year     Year.
 	 * @return Calendar_Days
 	 */
-	public static function get_days( array $books, int $year, ?float $rating = null ): array {
+	private static function get_days( array $readings, int $year ): array {
 		$count = Stats::count_days( $year );
 		$last  = new DateTimeImmutable( "$year-01-01", wp_timezone() )->modify( '+' . max( 0, $count - 1 ) . ' days' )->format( 'Y-m-d' );
 		$pages = array_fill( 0, $count, 0 );
 		$ends  = array();
 
-		foreach ( $books as $book ) {
-			foreach ( Readings::get_finished( $book->readings ) as $reading ) {
-				$end = substr( $reading->end, 0, 10 );
+		foreach ( $readings as $reading ) {
+			$end = substr( $reading->read_date, 0, 10 );
 
-				if ( ! $count || ! str_starts_with( $end, "$year-" ) || $end > $last || ! Readings::is_rated_at_least( $reading->rating, $rating ) ) {
-					continue;
-				}
-
-				$day = self::get_day( $end );
-
-				$ends[ $day ][] = $book->id;
-				$pages[ $day ] += $book->pages ?? 0;
+			if ( ! $count || $end > $last ) {
+				continue;
 			}
+
+			$day = self::get_day( $end );
+
+			$ends[ $day ][] = $reading->id;
+			$pages[ $day ] += $reading->pages ?? 0;
 		}
 
 		ksort( $ends );
@@ -126,11 +123,11 @@ class Calendar {
 	 * @return Diary_Calendar
 	 */
 	public static function get_diary_calendar( int $year, array $form_ids = array(), ?float $rating = null ): array {
-		$books     = array_filter( Books::get_shelved(), fn( Book $book ) => ! $form_ids || array_intersect( $book->form_ids, $form_ids ) );
-		$days      = self::get_days( $books, $year, $rating );
+		$readings  = Stats::get_year_readings( $year );
+		$days      = self::get_days( Stats::filter_readings( $readings, $form_ids, $rating ), $year );
 		$form_ends = array();
 
-		foreach ( Stats::get_year_readings( $year ) as $ended ) {
+		foreach ( $readings as $ended ) {
 			$form_ends[ self::get_day( substr( $ended->read_date, 0, 10 ) ) ][] = $ended;
 		}
 

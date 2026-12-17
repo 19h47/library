@@ -429,7 +429,7 @@ class Taxonomies {
 	private static function get_path_names( WP_Term $term ): array {
 		$ancestors = array_filter( array_map( fn( int $term_id ) => get_term( $term_id, $term->taxonomy ), array_reverse( get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) ) ), fn( $ancestor ) => $ancestor instanceof WP_Term );
 
-		return array_map( fn( WP_Term $item ) => wp_specialchars_decode( $item->name, ENT_QUOTES ), array( ...$ancestors, $term ) );
+		return array_map( array( self::class, 'get_plain_name' ), array( ...$ancestors, $term ) );
 	}
 
 	/**
@@ -811,6 +811,17 @@ class Taxonomies {
 	}
 
 	/**
+	 * The name of a term in plain text, as every field of the plugin gives a name: core saves it with its characters
+	 * escaped for HTML, such as &amp;.
+	 *
+	 * @param WP_Term $term Term.
+	 * @return string
+	 */
+	public static function get_plain_name( WP_Term $term ): string {
+		return wp_specialchars_decode( $term->name, ENT_QUOTES );
+	}
+
+	/**
 	 * Terms of a book in a taxonomy, from the cache the query of the books filled; none for a book without.
 	 *
 	 * @param int    $book_id  Book ID.
@@ -838,7 +849,7 @@ class Taxonomies {
 			)
 		);
 
-		return array_map( fn( WP_Term $term ) => wp_specialchars_decode( $term->name, ENT_QUOTES ), array_column( is_array( $terms ) ? $terms : array(), null, 'term_id' ) );
+		return array_map( array( self::class, 'get_plain_name' ), array_column( is_array( $terms ) ? $terms : array(), null, 'term_id' ) );
 	}
 
 	/**

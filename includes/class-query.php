@@ -626,11 +626,14 @@ class Query {
 	private static function find_term_ids( array $taxonomies, string $text ): array {
 		$term_ids = array();
 
+		// A name as core saves it, & as &amp;: the plugin gives names in plain text, and a reader types them so.
+		$saved = _wp_specialchars( $text );
+
 		foreach ( $taxonomies as $taxonomy ) {
 			$found = get_terms(
 				array(
 					'taxonomy'   => $taxonomy,
-					'name__like' => $text,
+					'name__like' => $saved,
 					'hide_empty' => false,
 					'fields'     => 'ids',
 				)

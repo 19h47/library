@@ -1,5 +1,5 @@
 /**
- * Quick edit: prefill the book fields from the row inline data, one element per field, its class the meta key.
+ * Quick edit: prefill the book fields from the row inline data, one element per field, its data-key the meta key.
  *
  * Extends inlineEditPost.edit (WordPress core), which fills its own fields
  * from the hidden #inline_{id} block the same way.
@@ -21,11 +21,11 @@
 		}
 
 		inlineData
-			.querySelectorAll( '[class^="library_"]' )
-			.forEach( ( value ) => {
+			.querySelectorAll( '[data-key]' )
+			.forEach( ( /** @type {HTMLElement} */ value ) => {
 				/** @type {HTMLInputElement|HTMLSelectElement} */
 				const control = editRow.querySelector(
-					`[name="${ value.className }"]`
+					`[name="${ value.dataset.key }"]`
 				);
 
 				if ( control ) {

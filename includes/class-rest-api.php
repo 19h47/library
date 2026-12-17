@@ -107,7 +107,7 @@ class Rest_API {
 				),
 			),
 			'form_name'              => array(
-				'get_callback' => fn( array $book ) => (string) ( current( Taxonomies::get_book_terms( $book['id'], 'library_form' ) )->name ?? '' ),
+				'get_callback' => fn( array $book ) => self::get_form_name( $book['id'] ),
 				'schema'       => array(
 					'description' => __( 'Name of the form of the book, such as a novel, or empty.', 'library' ),
 					'type'        => 'string',
@@ -180,11 +180,23 @@ class Rest_API {
 			array_map(
 				fn( WP_Term $term ) => array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => Taxonomies::get_plain_name( $term ),
 				),
 				$terms
 			)
 		);
+	}
+
+	/**
+	 * The name of the form of a book, such as a novel, or empty.
+	 *
+	 * @param int $book_id Book ID.
+	 * @return string
+	 */
+	private static function get_form_name( int $book_id ): string {
+		$form = current( Taxonomies::get_book_terms( $book_id, 'library_form' ) );
+
+		return $form instanceof WP_Term ? Taxonomies::get_plain_name( $form ) : '';
 	}
 
 	/**
@@ -228,32 +240,37 @@ class Rest_API {
 	 * @return void
 	 */
 	public function register_rest_routes() {
+		// Each route takes the schema of what it gives, which the index shows asked for help, as an option of its own.
 		register_rest_route(
 			'library/v1',
 			'books',
 			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'create_book' ),
-				'permission_callback' => fn() => current_user_can( get_post_type_object( 'library_book' )->cap->publish_posts ),
-				'args'                => $this->get_book_args( true ),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'create_book' ),
+					'permission_callback' => fn() => current_user_can( get_post_type_object( 'library_book' )->cap->publish_posts ),
+					'args'                => $this->get_book_args( true ),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_book' ),
 			),
 		);
 
 		// A book that does not exist is not found, before any right is checked, as core does: 404 rather than 403.
 		$can_edit_book   = fn( WP_REST_Request $request ) => self::check_book( $request['id'] ) ?? current_user_can( 'edit_post', $request['id'] );
 		$can_shelve_book = fn( WP_REST_Request $request ) => self::check_book( $request['id'] ) ?? current_user_can( 'shelve_book', $request['id'] );
+		$book_id_args    = array(
+			'id' => array(
+				'description' => __( 'ID of the book.', 'library' ),
+				'type'        => 'integer',
+				'minimum'     => 1,
+			),
+		);
 
 		register_rest_route(
 			'library/v1',
 			'books/(?P<id>\d+)',
 			array(
-				'args' => array(
-					'id' => array(
-						'description' => __( 'ID of the book.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
-					),
-				),
+				'args'   => $book_id_args,
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_book' ),
@@ -265,6 +282,7 @@ class Rest_API {
 					'permission_callback' => $can_edit_book,
 					'args'                => $this->get_book_args( false ),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_book_form' ),
 			),
 		);
 
@@ -272,13 +290,7 @@ class Rest_API {
 			'library/v1',
 			'books/(?P<id>\d+)/shelf',
 			array(
-				'args' => array(
-					'id' => array(
-						'description' => __( 'ID of the book.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
-					),
-				),
+				'args'   => $book_id_args,
 				array(
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'shelve_book' ),
@@ -287,9 +299,10 @@ class Rest_API {
 				),
 				array(
 					'methods'             => WP_REST_Server::DELETABLE,
-					'callback'            => array( $this, 'shelve_book' ),
+					'callback'            => array( $this, 'unshelve_book' ),
 					'permission_callback' => $can_shelve_book,
 				),
+				'schema' => array( Rest_Schemas::class, 'get_book' ),
 			),
 		);
 
@@ -297,10 +310,13 @@ class Rest_API {
 			'library/v1',
 			'covers',
 			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'create_cover' ),
-				'permission_callback' => fn() => current_user_can( 'upload_files' ),
-				'args'                => array_intersect_key( $this->get_book_args( true ), array_flip( array( 'title', 'people', 'series', 'meta' ) ) ),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'create_cover' ),
+					'permission_callback' => fn() => current_user_can( 'upload_files' ),
+					'args'                => array_intersect_key( $this->get_book_args( true ), array_flip( array( 'title', 'people', 'series', 'meta' ) ) ),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_cover' ),
 			),
 		);
 
@@ -308,18 +324,21 @@ class Rest_API {
 			'library/v1',
 			'books/bnf',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_bnf_book' ),
-				'permission_callback' => fn() => current_user_can( get_post_type_object( 'library_book' )->cap->publish_posts ),
-				'args'                => array(
-					'isbn' => array(
-						'description' => __( 'ISBN of the book, with or without hyphens.', 'library' ),
-						'type'        => 'string',
-						// The shape of an ISBN, as the field of the form takes it; its check digit is checked by the route.
-						'pattern'     => Meta::get_pattern( 'library_isbn' ),
-						'required'    => true,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_bnf_book' ),
+					'permission_callback' => fn() => current_user_can( get_post_type_object( 'library_book' )->cap->publish_posts ),
+					'args'                => array(
+						'isbn' => array(
+							'description' => __( 'ISBN of the book, with or without hyphens.', 'library' ),
+							'type'        => 'string',
+							// The shape of an ISBN, as the field of the form takes it; its check digit is checked by the route.
+							'pattern'     => Meta::get_pattern( 'library_isbn' ),
+							'required'    => true,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_book_form' ),
 			),
 		);
 
@@ -327,10 +346,13 @@ class Rest_API {
 			'library/v1',
 			'stats',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				// The counts of the forms as objects, by term ID, even when there are none.
-				'callback'            => fn() => rest_ensure_response( Stats::get_reading_stats() + array( 'year_to_date' => Stats::get_reading_year_to_date() ) + array_map( fn( array $counts ) => (object) $counts, Stats::get_form_counts() ) ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					// The counts of the forms as objects, by term ID, even when there are none.
+					'callback'            => fn() => rest_ensure_response( Stats::get_reading_stats() + array( 'year_to_date' => Stats::get_reading_year_to_date() ) + array_map( fn( array $counts ) => (object) $counts, Stats::get_form_counts() ) ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_stats' ),
 			),
 		);
 
@@ -338,24 +360,27 @@ class Rest_API {
 			'library/v1',
 			'readings',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_readings' ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'page'     => array(
-						'description' => __( 'Page of the months.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
-						'default'     => 1,
-					),
-					'per_page' => array(
-						'description' => __( 'Number of months per page.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
-						'maximum'     => 12,
-						'default'     => 3,
-					),
-				) + self::get_reading_filter_args(),
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_readings' ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'page'     => array(
+							'description' => __( 'Page of the months.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+							'default'     => 1,
+						),
+						'per_page' => array(
+							'description' => __( 'Number of months per page.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+							'maximum'     => 12,
+							'default'     => 3,
+						),
+					) + self::get_reading_filter_args(),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_readings' ),
 			),
 		);
 
@@ -363,17 +388,20 @@ class Rest_API {
 			'library/v1',
 			'idea',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_reading_idea' ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'position' => array(
-						'description' => __( 'Position in the week\'s list of ideas, 0 for the idea of the week.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 0,
-						'default'     => 0,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_reading_idea' ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'position' => array(
+							'description' => __( 'Position in the week\'s list of ideas, 0 for the idea of the week.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 0,
+							'default'     => 0,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_idea' ),
 			),
 		);
 
@@ -381,9 +409,12 @@ class Rest_API {
 			'library/v1',
 			'achievements',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => fn() => rest_ensure_response( new Achievements()->get_achievements() ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => fn() => rest_ensure_response( new Achievements()->get_achievements() ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_achievements' ),
 			),
 		);
 
@@ -391,16 +422,19 @@ class Rest_API {
 			'library/v1',
 			'calendars/(?P<year>\d{4})',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Calendar::get_diary_calendar( (int) $request['year'], $request['forms'], $request['rating'] ) ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'year' => array(
-						'description' => __( 'Year of the calendar.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
-					),
-				) + self::get_reading_filter_args(),
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Calendar::get_diary_calendar( (int) $request['year'], $request['forms'], $request['rating'] ) ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'year' => array(
+							'description' => __( 'Year of the calendar.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+						),
+					) + self::get_reading_filter_args(),
+				),
+				'schema' => array( Rest_Schemas::class, 'get_calendar' ),
 			),
 		);
 
@@ -408,16 +442,19 @@ class Rest_API {
 			'library/v1',
 			'recaps/(?P<year>\d{4})',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Recap::get_recap( (int) $request['year'] ) ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'year' => array(
-						'description' => __( 'Year of the recap.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => fn( WP_REST_Request $request ) => rest_ensure_response( Recap::get_recap( (int) $request['year'] ) ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'year' => array(
+							'description' => __( 'Year of the recap.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_recap' ),
 			),
 		);
 
@@ -425,16 +462,19 @@ class Rest_API {
 			'library/v1',
 			'series/(?P<id>\d+)',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_series' ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'id' => array(
-						'description' => __( 'Term ID of the series, or of the cycle.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_series' ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'id' => array(
+							'description' => __( 'Term ID of the series, or of the cycle.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_series' ),
 			),
 		);
 
@@ -442,16 +482,19 @@ class Rest_API {
 			'library/v1',
 			'publishers/(?P<id>\d+)',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_publisher' ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'id' => array(
-						'description' => __( 'Term ID of the collection, or of the publisher.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_publisher' ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'id' => array(
+							'description' => __( 'Term ID of the collection, or of the publisher.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_publisher' ),
 			),
 		);
 
@@ -459,23 +502,21 @@ class Rest_API {
 			'library/v1',
 			'people/(?P<id>\d+)',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_person' ),
-				'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
-				'args'                => array(
-					'id' => array(
-						'description' => __( 'Term ID of the person, or of one of their other names.', 'library' ),
-						'type'        => 'integer',
-						'minimum'     => 1,
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_person' ),
+					'permission_callback' => fn() => current_user_can( Roles::SHELVE ),
+					'args'                => array(
+						'id' => array(
+							'description' => __( 'Term ID of the person, or of one of their other names.', 'library' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+						),
 					),
 				),
+				'schema' => array( Rest_Schemas::class, 'get_person' ),
 			),
 		);
-
-		// What each route gives, which the index shows asked for help: a route takes its schema as an option of its own.
-		foreach ( Rest_Schemas::get_schemas() as $route => $schema ) {
-			register_rest_route( 'library/v1', $route, array( 'schema' => $schema ) );
-		}
 	}
 
 	/**
@@ -487,80 +528,34 @@ class Rest_API {
 	 * @return array<string,array<string,mixed>>
 	 */
 	private function get_book_args( bool $adding ): array {
-		$args = array(
-			'title'          => array(
-				'description'       => __( 'Title of the book.', 'library' ),
-				'type'              => 'string',
-				'required'          => true,
-				'pattern'           => '\\S',
-				// A sanitize callback leaves out the check against the schema, unless it is asked for.
-				'validate_callback' => 'rest_validate_request_arg',
-				'sanitize_callback' => 'sanitize_text_field',
-			),
-			'excerpt'        => array(
-				'description' => __( 'Summary of the book in a few words, its excerpt.', 'library' ),
-				'type'        => 'string',
-				'default'     => '',
-			),
-			'people'         => array(
-				'description' => __( 'People of the book, by their name or another one, each with its role, such as colorist; a name not found adds a person.', 'library' ),
-				'type'        => 'array',
-				'items'       => Rest_Schemas::get_book_person(),
-				'default'     => array(),
-			),
-			'publisher'      => array(
-				'description' => __( 'Name of the publisher; a name not found adds a publisher.', 'library' ),
-				'type'        => 'string',
-				'default'     => '',
-			),
-			'collection'     => array(
-				'description' => __( 'Collection, under the publisher and sent with it, a sub-collection after its collection, separated with commas, such as “Folio, Science-fiction”; a name not found adds a collection.', 'library' ),
-				'type'        => 'string',
-				'default'     => '',
-			),
-			'series'         => array(
-				'description' => __( 'Series, after its cycles, separated with commas, such as “Star Wars, Young Jedi Knights”; a name not found adds a series, or a cycle.', 'library' ),
-				'type'        => 'string',
-				'default'     => '',
-			),
-			'languages'      => array(
-				'description' => __( 'Term IDs of the original languages.', 'library' ),
-				'type'        => 'array',
-				'items'       => array( 'type' => 'integer' ),
-				'default'     => array(),
-			),
-			'form'           => array(
-				'description' => __( 'Term ID of the form, such as a novel or a comic.', 'library' ),
-				'type'        => 'integer',
-				'default'     => 0,
-			),
+		$schema = Rest_Schemas::get_book_form();
+
+		// Its meta are checked by Meta::check_values(): the form sends a value empty to clear it, whatever its type.
+		unset( $schema['properties']['meta']['properties'] );
+
+		$args = rest_get_endpoint_args_for_schema( $schema, $adding ? WP_REST_Server::CREATABLE : WP_REST_Server::EDITABLE ) + array(
 			'featured_media' => array(
 				'description' => __( 'ID of the image uploaded as the cover, 0 for none.', 'library' ),
 				'type'        => 'integer',
-				'default'     => 0,
-			),
-			'meta'           => array(
-				'description' => __( 'Book meta by their names, without the prefix of their keys, such as isbn, as the book form saves them.', 'library' ),
-				'type'        => 'object',
-				'default'     => array(),
-			),
+			) + ( $adding ? array( 'default' => 0 ) : array() ),
 		);
 
-		if ( $adding ) {
-			// A book added is on a shelf of the reader who adds it, the library unless they say otherwise, with their copy; its
-			// shelf then changes through its own route, as the reader of a book may not edit it.
-			return $args + array(
-				'shelf' => array(
-					'description' => __( 'The shelf of the current user to put the book on, and their copy of it, as the shelf endpoint accepts them.', 'library' ),
-					'type'        => 'object',
-					'properties'  => self::get_shelf_args(),
-					'default'     => array( 'status' => Status::In_Library->value ),
-				),
-			);
+		if ( ! $adding ) {
+			return $args;
 		}
 
-		return array_map( fn( array $arg ) => array_diff_key( $arg, array_flip( array( 'required', 'default' ) ) ), $args );
+		// A book added is on a shelf of the reader who adds it, the library unless they say otherwise, with their copy; its
+		// shelf then changes through its own route, as the reader of a book may not edit it.
+		return $args + array(
+			'shelf' => array(
+				'description' => __( 'The shelf of the current user to put the book on, and their copy of it, as the shelf endpoint accepts them.', 'library' ),
+				'type'        => 'object',
+				'properties'  => self::get_shelf_args(),
+				'default'     => array( 'status' => Status::In_Library->value ),
+			),
+		);
 	}
+
 
 	/**
 	 * Whether `$id` is the ID of a book: none if it is, else an error, 404, as an ID of the right type no book has is not found
@@ -591,7 +586,11 @@ class Rest_API {
 	 */
 	public function create_book( WP_REST_Request $request ) {
 		$meta  = Meta::from_names( (array) $request['meta'] );
-		$error = Meta::check_isbn( 0, (string) ( $meta['library_isbn'] ?? '' ) );
+		$shelf = (array) $request['shelf'];
+		$error = Meta::check_values( $meta )
+			?? Meta::check_isbn( 0, (string) ( $meta['library_isbn'] ?? '' ) )
+			?? self::check_edition_cover( $request['featured_media'] )
+			?? self::check_copy_cover( (int) ( $shelf['cover'] ?? 0 ) );
 
 		if ( $error ) {
 			return $error;
@@ -615,8 +614,6 @@ class Rest_API {
 		}
 
 		$this->save_book( $book_id, $request, $meta, $terms, $roles );
-		$shelf = (array) $request['shelf'];
-
 		Shelf::set_status( $book_id, get_current_user_id(), Status::tryFrom( (string) ( $shelf['status'] ?? '' ) ) ?? Status::In_Library );
 		Shelf::save( $book_id, get_current_user_id(), Shelf::from_names( $shelf ) );
 		wp_after_insert_post( $book_id, false, null );
@@ -658,7 +655,7 @@ class Rest_API {
 				'title'      => $book->post_title,
 				'excerpt'    => $book->post_excerpt,
 				'people'     => self::get_names( $book->ID ),
-				'publisher'  => $publisher instanceof WP_Term ? $publisher->name : '',
+				'publisher'  => $publisher instanceof WP_Term ? Taxonomies::get_plain_name( $publisher ) : '',
 				'collection' => $collection ? Taxonomies::get_collection_name( $collection ) : '',
 				'series'     => Taxonomies::get_series_name( $book->ID ),
 				'languages'  => $languages,
@@ -707,7 +704,9 @@ class Rest_API {
 	public function update_book( WP_REST_Request $request ) {
 		$book_id = $request['id'];
 		$meta    = Meta::from_names( (array) $request['meta'] );
-		$error   = Meta::check_isbn( $book_id, (string) ( $meta['library_isbn'] ?? '' ) );
+		$error   = Meta::check_values( $meta )
+			?? Meta::check_isbn( $book_id, (string) ( $meta['library_isbn'] ?? '' ) )
+			?? self::check_edition_cover( (int) $request['featured_media'] );
 
 		if ( $error ) {
 			return $error;
@@ -769,35 +768,60 @@ class Rest_API {
 	 * @return array<string,array<string,mixed>>
 	 */
 	private static function get_shelf_args(): array {
-		$args = array(
+		return array(
 			'status' => array(
 				'description' => __( 'The shelf to put the book on for the current user: in-library, not-kept or to-buy.', 'library' ),
 				'type'        => 'string',
 				'enum'        => Status::get_values(),
 			),
 		) + Rest_Schemas::get_copy( true );
-
-		$args['cover']['validate_callback'] = fn( $image_id ) => Shelf::can_cover( (int) $image_id, get_current_user_id() );
-
-		return $args;
 	}
 
 	/**
-	 * Put a book on a shelf of the current reader with their copy, only what is sent changing, or take it off their
-	 * shelves with DELETE, unless they read it, and give it back, as `wp/v2/books` gives it: see Shelf.
+	 * Refuse an image as the cover of an edition unless it is an image the reader uploaded, or may edit: a reader may not
+	 * edit the posts, its cover included, which a cover they uploaded is, see Roles. 0, no cover, passes.
+	 *
+	 * @param int $cover_id Attachment ID, 0 for none.
+	 * @return WP_Error|null
+	 */
+	private static function check_edition_cover( int $cover_id ): ?WP_Error {
+		$is_theirs = get_current_user_id() === (int) get_post_field( 'post_author', $cover_id ) || current_user_can( 'edit_post', $cover_id );
+
+		return 0 === $cover_id || ( wp_attachment_is_image( $cover_id ) && $is_theirs ) ? null : self::cannot_cover();
+	}
+
+	/**
+	 * Refuse an image as the photo of the copy of the reader unless Shelf::can_cover() lets them give it.
+	 *
+	 * @param int $image_id Attachment ID, 0 for none.
+	 * @return WP_Error|null
+	 */
+	private static function check_copy_cover( int $image_id ): ?WP_Error {
+		return Shelf::can_cover( $image_id, get_current_user_id() ) ? null : self::cannot_cover();
+	}
+
+	/**
+	 * The error of an image that may not be a cover.
+	 *
+	 * @return WP_Error
+	 */
+	private static function cannot_cover(): WP_Error {
+		return new WP_Error( 'library_cannot_cover', __( 'This image cannot be the cover of this book.', 'library' ), array( 'status' => 403 ) );
+	}
+
+	/**
+	 * Put a book on a shelf of the current reader with their copy, only what is sent changing, and give it back, as
+	 * `wp/v2/books` gives it: see Shelf.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function shelve_book( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$reader = get_current_user_id();
+		$error  = $request->has_param( 'cover' ) ? self::check_copy_cover( (int) $request['cover'] ) : null;
 
-		if ( WP_REST_Server::DELETABLE === $request->get_method() ) {
-			if ( ! Shelf::set_status( $request['id'], $reader, null ) ) {
-				return new WP_Error( 'library_book_read', __( 'A book you have read stays on your shelves. Mark it as not kept instead.', 'library' ), array( 'status' => 409 ) );
-			}
-
-			return $this->get_book_response( $request['id'] );
+		if ( $error ) {
+			return $error;
 		}
 
 		if ( $request->has_param( 'status' ) ) {
@@ -805,6 +829,20 @@ class Rest_API {
 		}
 
 		Shelf::save( $request['id'], $reader, Shelf::from_names( $request->get_params() ) );
+
+		return $this->get_book_response( $request['id'] );
+	}
+
+	/**
+	 * Take a book off the shelves of the current reader, unless they read it, and give it back, as `wp/v2/books` gives it.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function unshelve_book( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		if ( ! Shelf::set_status( $request['id'], get_current_user_id(), null ) ) {
+			return Shelf::stays_read();
+		}
 
 		return $this->get_book_response( $request['id'] );
 	}
@@ -903,18 +941,14 @@ class Rest_API {
 			return;
 		}
 
-		// A reader may not edit the posts, its cover included, which a cover they uploaded is: see Roles.
-		$can_cover = get_current_user_id() === (int) get_post_field( 'post_author', $cover_id ) || current_user_can( 'edit_post', $cover_id );
-
-		if ( wp_attachment_is_image( $cover_id ) && $can_cover ) {
-			wp_update_post(
-				array(
-					'ID'          => $cover_id,
-					'post_parent' => $book_id,
-				)
-			);
-			set_post_thumbnail( $book_id, $cover_id );
-		}
+		// Checked before the book is written: see check_edition_cover().
+		wp_update_post(
+			array(
+				'ID'          => $cover_id,
+				'post_parent' => $book_id,
+			)
+		);
+		set_post_thumbnail( $book_id, $cover_id );
 	}
 
 	/**
@@ -971,7 +1005,7 @@ class Rest_API {
 		$per_page = $request['per_page'];
 		$forms    = $request['forms'];
 		$rating   = $request['rating'];
-		$readings = array_filter( Stats::get_readings(), fn( Book $reading ) => ( ! $forms || array_intersect( $reading->form_ids, $forms ) ) && Readings::is_rated_at_least( $reading->rating, $rating ) );
+		$readings = Stats::filter_readings( Stats::get_dated_readings(), $forms, $rating );
 		$months   = array();
 
 		foreach ( $readings as $reading ) {
@@ -1028,18 +1062,16 @@ class Rest_API {
 		$person = $term instanceof WP_Term ? current( Taxonomies::get_top_level_terms( array( $term ) ) ) : null;
 
 		if ( ! $person instanceof WP_Term ) {
-			return new WP_Error( 'library_no_person', get_taxonomy( 'library_person' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_person' );
 		}
 
-		$books       = array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $person->term_id, array( ...$book->author_ids, ...$book->contributor_ids ), true ) );
-		$wishes      = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books       = array_diff_key( $books, $wishes );
+		[ $books, $wishes ] = self::split_wishes( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $person->term_id, array( ...$book->author_ids, ...$book->contributor_ids ), true ) ) );
+
 		$other_names = get_terms(
 			array(
 				'taxonomy'   => 'library_person',
 				'parent'     => $person->term_id,
 				'hide_empty' => false,
-				'fields'     => 'names',
 			)
 		);
 		$book_count  = array_count_values( array_filter( array_column( $books, 'series_id' ) ) );
@@ -1063,8 +1095,8 @@ class Rest_API {
 		);
 
 		$by_date = function ( Book $a, Book $b ): int {
-			$a_date = Books::get_date( $a );
-			$b_date = Books::get_date( $b );
+			$a_date = $a->get_date();
+			$b_date = $b->get_date();
 			$order  = array( '' === $a_date, $a_date ) <=> array( '' === $b_date, $b_date );
 
 			return 0 !== $order ? $order : strnatcasecmp( $a->full_title, $b->full_title );
@@ -1074,11 +1106,9 @@ class Rest_API {
 		usort( $wishes, $by_date );
 
 		return rest_ensure_response(
-			array(
-				'id'          => $person->term_id,
-				'name'        => $person->name,
-				'other_names' => is_array( $other_names ) ? $other_names : array(),
-				'description' => term_description( $person->term_id ),
+			self::build_page( $person, $books, $wishes, 'author' ) + array(
+				'name'        => Taxonomies::get_plain_name( $person ),
+				'other_names' => array_map( array( Taxonomies::class, 'get_plain_name' ), is_array( $other_names ) ? $other_names : array() ),
 				'series'      => array_map(
 					fn( WP_Term $term ) => array(
 						'id'          => $term->term_id,
@@ -1089,12 +1119,7 @@ class Rest_API {
 					),
 					$series
 				),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
 				'rating'      => Books::get_average_rating( $books ),
-				'completion'  => new Achievements()->get_completion( 'author', $person->term_id ),
 			)
 		);
 	}
@@ -1112,14 +1137,13 @@ class Rest_API {
 		$series = get_term( $request['id'], 'library_series' );
 
 		if ( ! $series instanceof WP_Term ) {
-			return new WP_Error( 'library_no_series', get_taxonomy( 'library_series' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_series' );
 		}
 
-		$books  = Books::sort_in_reading_order( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $series->term_id, $book->series_ids, true ) ) );
-		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books  = array_diff_key( $books, $wishes );
-		$cycle  = $series->parent ? get_term( $series->parent, 'library_series' ) : null;
-		$parts  = get_terms(
+		[ $books, $wishes ] = self::split_wishes( Books::sort_in_reading_order( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $series->term_id, $book->series_ids, true ) ) ) );
+
+		$cycle = $series->parent ? get_term( $series->parent, 'library_series' ) : null;
+		$parts = get_terms(
 			array(
 				'taxonomy'   => 'library_series',
 				'parent'     => $series->term_id,
@@ -1128,19 +1152,12 @@ class Rest_API {
 		);
 
 		return rest_ensure_response(
-			array(
-				'id'          => $series->term_id,
-				'name'        => Taxonomies::get_series_path( $series ),
-				'cycle'       => self::build_term_link( $cycle, array( Taxonomies::class, 'get_series_path' ) ),
-				'issn'        => Taxonomies::get_issn( $series->term_id ),
-				'description' => term_description( $series->term_id ),
-				'parts'       => array_map( fn( WP_Term $part ) => self::build_term_link( $part ), is_array( $parts ) ? $parts : array() ),
-				'authors'     => self::get_authors_of( $books ),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
-				'completion'  => new Achievements()->get_completion( 'series', $series->term_id ),
+			self::build_page( $series, $books, $wishes, 'series' ) + array(
+				'name'    => Taxonomies::get_series_path( $series ),
+				'cycle'   => self::build_term_link( $cycle, array( Taxonomies::class, 'get_series_path' ) ),
+				'issn'    => Taxonomies::get_issn( $series->term_id ),
+				'parts'   => array_map( fn( WP_Term $part ) => self::build_term_link( $part ), is_array( $parts ) ? $parts : array() ),
+				'authors' => self::get_authors_of( $books ),
 			)
 		);
 	}
@@ -1161,7 +1178,7 @@ class Rest_API {
 		$publisher = get_term( $request['id'], 'library_publisher' );
 
 		if ( ! $publisher instanceof WP_Term ) {
-			return new WP_Error( 'library_no_publisher', get_taxonomy( 'library_publisher' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_publisher' );
 		}
 
 		$places = array_flip( self::get_collection_order( $publisher ) );
@@ -1193,24 +1210,64 @@ class Rest_API {
 			}
 		);
 
-		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books  = array_diff_key( $books, $wishes );
+		[ $books, $wishes ] = self::split_wishes( $books );
 
 		return rest_ensure_response(
-			array(
-				'id'          => $publisher->term_id,
+			self::build_page( $publisher, $books, $wishes, 'collection' ) + array(
 				'name'        => Taxonomies::get_collection_name( $publisher ),
 				'publisher'   => self::build_term_link( $top, $path ),
 				'collection'  => self::build_term_link( $parent, $path ),
-				'description' => term_description( $publisher->term_id ),
 				'collections' => array_map( fn( WP_Term $collection ) => self::build_term_link( $collection ), is_array( $collections ) ? $collections : array() ),
 				'authors'     => self::get_authors_of( $books ),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
-				'completion'  => new Achievements()->get_completion( 'collection', $publisher->term_id ),
 			)
+		);
+	}
+
+	/**
+	 * The error of a term of a page that does not exist: not found, as its taxonomy says it.
+	 *
+	 * @param 'library_person'|'library_series'|'library_publisher' $taxonomy Taxonomy name.
+	 * @return WP_Error
+	 */
+	private static function no_term( string $taxonomy ): WP_Error {
+		$code = 'library_no_' . substr( $taxonomy, strlen( 'library_' ) );
+
+		return new WP_Error( $code, get_taxonomy( $taxonomy )->labels->not_found, array( 'status' => 404 ) );
+	}
+
+	/**
+	 * The books of a page and its wishes apart, books to buy without a reading, each in their order: the rest of the page
+	 * counts none of the wishes.
+	 *
+	 * @param array<int,Book> $books Books, in their order.
+	 * @return array{0:array<int,Book>,1:array<int,Book>}
+	 */
+	private static function split_wishes( array $books ): array {
+		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
+
+		return array( array_diff_key( $books, $wishes ), $wishes );
+	}
+
+	/**
+	 * What the pages of a person, a series and a publisher share, see Rest_Schemas::page(): the ID of their term, its
+	 * description, their books and wishes, as IDs of the core API, how many of the books are read, their pages, and the
+	 * completion they count for.
+	 *
+	 * @param WP_Term         $term       Term of the page.
+	 * @param array<int,Book> $books      Books, from split_wishes().
+	 * @param array<int,Book> $wishes     Wishes, from split_wishes().
+	 * @param string          $completion Kind of completion, such as series: see Achievements::get_completion().
+	 * @return array<string,mixed>
+	 */
+	private static function build_page( WP_Term $term, array $books, array $wishes, string $completion ): array {
+		return array(
+			'id'          => $term->term_id,
+			'description' => term_description( $term->term_id ),
+			'books'       => array_column( $books, 'id' ),
+			'wishes'      => array_column( $wishes, 'id' ),
+			'read_count'  => Books::count_read( $books ),
+			'page_count'  => array_sum( array_column( $books, 'pages' ) ),
+			'completion'  => new Achievements()->get_completion( $completion, $term->term_id ),
 		);
 	}
 
@@ -1229,7 +1286,7 @@ class Rest_API {
 
 		return array(
 			'id'   => $term->term_id,
-			'name' => $name ? $name( $term ) : wp_specialchars_decode( $term->name, ENT_QUOTES ),
+			'name' => $name ? $name( $term ) : Taxonomies::get_plain_name( $term ),
 		);
 	}
 
@@ -1279,7 +1336,7 @@ class Rest_API {
 		return array_map(
 			fn( WP_Term $term ) => array(
 				'id'   => $term->term_id,
-				'name' => $term->name,
+				'name' => Taxonomies::get_plain_name( $term ),
 				'role' => $roles[ $term->term_id ] ?? 'author',
 			),
 			Taxonomies::get_book_terms( $book_id, 'library_person' )
@@ -1316,7 +1373,7 @@ class Rest_API {
 		return array_map(
 			fn( WP_Term $author ) => array(
 				'id'          => $author->term_id,
-				'name'        => wp_specialchars_decode( $author->name, ENT_QUOTES ),
+				'name'        => Taxonomies::get_plain_name( $author ),
 				'description' => term_description( $author->term_id ),
 				'book_count'  => $book_count[ $author->term_id ],
 			),
