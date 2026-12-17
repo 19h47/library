@@ -16,6 +16,7 @@
 
 use Library\Meta;
 use Library\Reading;
+use Library\Readings;
 use Library\Status;
 
 ?>
@@ -46,7 +47,7 @@ use Library\Status;
 	}
 
 	// The reading in progress, since its start: today when it starts.
-	$in_progress = array_find( $values['library_reading'], fn( Reading $reading ) => ! $reading->is_ended() );
+	$in_progress = Readings::get_in_progress( $values['library_reading'] );
 	$started     = null !== $in_progress ? substr( $in_progress->start, 0, 10 ) : current_time( 'Y-m-d' );
 	?>
 

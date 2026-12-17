@@ -112,7 +112,7 @@ class Test_Readings extends TestCase {
 	public function test_a_book_read_again_keeps_its_readings(): void {
 		$book_id = $this->add_book( array( 'shelf' => array( 'readings' => array( '2024-03-02/2024-03-20', '2026-11-01/..' ) ) ) );
 
-		$this->assertSame( array( '2024-03-20' ), Shelf::get_read_dates( $book_id, get_current_user_id() ) );
+		$this->assertSame( array( '2024-03-20' ), Readings::get_read_dates( Shelf::get_readings( $book_id, get_current_user_id() ) ) );
 		$this->assertTrue( $this->copy( $book_id )['library_read'] );
 		$this->assertTrue( $this->copy( $book_id )['library_in_progress'] );
 
@@ -155,7 +155,7 @@ class Test_Readings extends TestCase {
 		$book_id = $this->add_book( array( 'shelf' => array( 'readings' => array( '/2024-03-01', '2026-11-01/..', '/', '2023-01-01/2023-02-01' ) ) ) );
 
 		$this->assertSame( array( '/', '2023-01-01/2023-02-01', '/2024-03-01', '2026-11-01/..' ), self::intervals( Shelf::get_readings( $book_id, get_current_user_id() ) ) );
-		$this->assertSame( array( '', '2023-02-01', '2024-03-01' ), Shelf::get_read_dates( $book_id, get_current_user_id() ) );
+		$this->assertSame( array( '', '2023-02-01', '2024-03-01' ), Readings::get_read_dates( Shelf::get_readings( $book_id, get_current_user_id() ) ) );
 	}
 
 	/**

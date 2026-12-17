@@ -79,10 +79,10 @@ class Test_Books_Dates extends TestCase {
 		$none    = $this->add_book();
 		$books   = Books::get_books();
 
-		$this->assertSame( '1949', Books::get_date( $books[ $work ] ) );
-		$this->assertSame( '1972', Books::get_date( $books[ $edition ] ) );
-		$this->assertSame( '', Books::get_date( $books[ $printed ] ) );
-		$this->assertSame( '', Books::get_date( $books[ $none ] ) );
+		$this->assertSame( '1949', $books[ $work ]->get_date() );
+		$this->assertSame( '1972', $books[ $edition ]->get_date() );
+		$this->assertSame( '', $books[ $printed ]->get_date() );
+		$this->assertSame( '', $books[ $none ]->get_date() );
 	}
 
 	/**

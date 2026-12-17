@@ -1,6 +1,6 @@
 <?php
 /**
- * Book post type and the "Not kept" and "To buy" statuses, and how a book is titled, slugged and dated.
+ * Book post type, and how a book is titled, slugged and restored.
  *
  * @link       https://github.com/19h47/library
  * @since      1.0.0
@@ -12,7 +12,8 @@
 namespace Library;
 
 /**
- * Registers the book post type and the "Not kept" and "To buy" statuses, shared by the admin, the reading app and the site.
+ * Registers the book post type, shared by the admin, the reading app and the site; the shelves of a reader are their own
+ * meta: see Shelf.
  *
  * @since      1.0.0
  * @package    Library

@@ -612,7 +612,7 @@ class Reading_Idea {
 	 */
 	private function get_change_ideas( array $books, array $to_read ): array {
 		// Of a known date: one of an unknown date is no latest read.
-		$latest_reads = array_slice( Stats::get_readings(), 0, self::LATEST_READS );
+		$latest_reads = array_slice( Stats::get_dated_readings(), 0, self::LATEST_READS );
 		$ideas        = $this->get_decade_ideas( $books, $to_read );
 
 		if ( count( $latest_reads ) < self::LATEST_READS ) {

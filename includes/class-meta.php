@@ -304,14 +304,45 @@ class Meta {
 		$term_ids = is_array( $term_ids ) ? $term_ids : array();
 
 		foreach ( self::ROLE_KEYS as $role => $key ) {
-			$role_ids = array_intersect( array_keys( $roles, $role, true ), $term_ids );
-
-			delete_post_meta( $post_id, $key );
-
-			foreach ( $role_ids as $term_id ) {
-				add_post_meta( $post_id, $key, $term_id );
-			}
+			self::replace_values( $post_id, $key, array_intersect( array_keys( $roles, $role, true ), $term_ids ) );
 		}
+	}
+
+	/**
+	 * Replace the values of a meta of several values, one row each: none given deletes it.
+	 *
+	 * @param int          $post_id Post ID.
+	 * @param string       $key     Meta key, as stored.
+	 * @param array<mixed> $values  Values, unslashed.
+	 * @return void
+	 */
+	public static function replace_values( int $post_id, string $key, array $values ): void {
+		delete_post_meta( $post_id, $key );
+
+		foreach ( $values as $value ) {
+			add_post_meta( $post_id, $key, wp_slash( $value ) );
+		}
+	}
+
+	/**
+	 * Write a meta as the forms give it, sanitized as the meta `$name` registered is: an empty value, '', false or 0,
+	 * deletes it.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $name    Meta key registered, which sanitizes the value.
+	 * @param string $key     Meta key, as stored: the key registered, or the one of a reader.
+	 * @param mixed  $value   Value, unslashed.
+	 * @return void
+	 */
+	public static function write( int $post_id, string $name, string $key, mixed $value ): void {
+		$value = sanitize_meta( $name, $value, 'post', 'library_book' );
+
+		if ( in_array( $value, array( '', false, 0 ), true ) ) {
+			delete_post_meta( $post_id, $key );
+			return;
+		}
+
+		update_post_meta( $post_id, $key, wp_slash( $value ) );
 	}
 
 	/**
@@ -523,18 +554,9 @@ class Meta {
 	 */
 	public static function save( int $post_id, array $values ): void {
 		foreach ( self::KEYS as $key ) {
-			if ( ! array_key_exists( $key, $values ) ) {
-				continue;
+			if ( array_key_exists( $key, $values ) ) {
+				self::write( $post_id, $key, $key, $values[ $key ] );
 			}
-
-			$value = sanitize_meta( $key, $values[ $key ], 'post', 'library_book' );
-
-			if ( '' === $value || false === $value ) {
-				delete_post_meta( $post_id, $key );
-				continue;
-			}
-
-			update_post_meta( $post_id, $key, wp_slash( $value ) );
 		}
 
 		if ( array_key_exists( 'library_edition_languages', $values ) ) {
@@ -552,11 +574,7 @@ class Meta {
 	private static function save_edition_languages( int $post_id, array $term_ids ): void {
 		$term_ids = array_filter( array_unique( array_map( 'absint', $term_ids ) ), fn( int $term_id ) => is_array( term_exists( $term_id, 'library_language' ) ) );
 
-		delete_post_meta( $post_id, 'library_edition_languages' );
-
-		foreach ( $term_ids as $term_id ) {
-			add_post_meta( $post_id, 'library_edition_languages', $term_id );
-		}
+		self::replace_values( $post_id, 'library_edition_languages', $term_ids );
 	}
 
 	/**

@@ -84,7 +84,7 @@ class Test_Stats extends TestCase {
 			),
 			Stats::count_by_form( Books::get_shelved() )
 		);
-		$this->assertSame( array( $comic => 2 ), Stats::count_by_form( Stats::get_readings() ) );
+		$this->assertSame( array( $comic => 2 ), Stats::count_by_form( Stats::get_dated_readings() ) );
 	}
 
 	/**

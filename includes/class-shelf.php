@@ -204,18 +204,6 @@ class Shelf {
 	}
 
 	/**
-	 * Read dates of a book by a reader, the ends of their readings finished, from the first to the latest: the unknown ones,
-	 * empty, come first.
-	 *
-	 * @param int $post_id Post ID.
-	 * @param int $reader  User ID of the reader.
-	 * @return string[]
-	 */
-	public static function get_read_dates( int $post_id, int $reader ): array {
-		return array_map( fn( Reading $reading ) => $reading->end, Readings::get_finished( self::get_readings( $post_id, $reader ) ) );
-	}
-
-	/**
 	 * Save the readings of a book by a reader, which replace the former ones, as given: library_reading the readings,
 	 * library_read and library_in_progress whether the book is read and being read, written as readings, see
 	 * apply_reading_state(); library_rating the rating of its latest reading ended. None given keeps them.
@@ -241,11 +229,7 @@ class Shelf {
 			return;
 		}
 
-		delete_post_meta( $post_id, $key );
-
-		foreach ( $rows as $row ) {
-			add_post_meta( $post_id, $key, wp_slash( $row ) );
-		}
+		Meta::replace_values( $post_id, $key, $rows );
 	}
 
 	/**
@@ -263,7 +247,7 @@ class Shelf {
 			'library_printed_date' => self::get_printed_date( $book_id, $reader ),
 			'library_reading'      => $readings,
 			'library_read'         => (bool) Readings::get_finished( $readings ),
-			'library_in_progress'  => count( Readings::get_ended( $readings ) ) < count( $readings ),
+			'library_in_progress'  => null !== Readings::get_in_progress( $readings ),
 			'library_rating'       => Readings::get_rating( $readings ),
 			'library_notes'        => (string) get_post_meta( $book_id, self::key( 'library_notes', $reader ), true ),
 			'library_cover'        => (int) get_post_meta( $book_id, self::key( 'library_cover', $reader ), true ),
@@ -326,16 +310,8 @@ class Shelf {
 
 		// The readings apart: see save_readings().
 		foreach ( array_diff( self::NAMES, self::WORKED_OUT, array( 'library_reading' ) ) as $key ) {
-			if ( ! array_key_exists( $key, $values ) ) {
-				continue;
-			}
-
-			$value = sanitize_meta( $key, $values[ $key ], 'post', 'library_book' );
-
-			if ( '' === $value || 0 === $value ) {
-				delete_post_meta( $book_id, self::key( $key, $reader ) );
-			} else {
-				update_post_meta( $book_id, self::key( $key, $reader ), wp_slash( $value ) );
+			if ( array_key_exists( $key, $values ) ) {
+				Meta::write( $book_id, $key, self::key( $key, $reader ), $values[ $key ] );
 			}
 		}
 

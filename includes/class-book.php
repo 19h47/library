@@ -104,7 +104,7 @@ final readonly class Book {
 		public array $form_ids,
 		public string $read_date = '',
 	) {
-		$this->read_dates = array_map( fn( Reading $reading ) => $reading->end, Readings::get_finished( $readings ) );
+		$this->read_dates = Readings::get_read_dates( $readings );
 		$this->read       = (bool) $this->read_dates;
 	}
 
@@ -134,12 +134,21 @@ final readonly class Book {
 	}
 
 	/**
-	 * The year it first came out, or else the year of its edition, from Books::get_date(): null without either.
+	 * Its date: when the work first came out, or else its edition, the same for every reader, whatever their copy.
+	 *
+	 * @return string
+	 */
+	public function get_date(): string {
+		return '' !== $this->published_date ? $this->published_date : $this->edition_date;
+	}
+
+	/**
+	 * The year it first came out, or else the year of its edition, from get_date(): null without either.
 	 *
 	 * @return int|null
 	 */
 	public function get_first_year(): ?int {
-		$date = Books::get_date( $this );
+		$date = $this->get_date();
 
 		return '' !== $date ? (int) substr( $date, 0, 4 ) : null;
 	}

@@ -971,7 +971,7 @@ class Rest_API {
 		$per_page = $request['per_page'];
 		$forms    = $request['forms'];
 		$rating   = $request['rating'];
-		$readings = array_filter( Stats::get_readings(), fn( Book $reading ) => ( ! $forms || array_intersect( $reading->form_ids, $forms ) ) && Readings::is_rated_at_least( $reading->rating, $rating ) );
+		$readings = Stats::filter_readings( Stats::get_dated_readings(), $forms, $rating );
 		$months   = array();
 
 		foreach ( $readings as $reading ) {
@@ -1063,8 +1063,8 @@ class Rest_API {
 		);
 
 		$by_date = function ( Book $a, Book $b ): int {
-			$a_date = Books::get_date( $a );
-			$b_date = Books::get_date( $b );
+			$a_date = $a->get_date();
+			$b_date = $b->get_date();
 			$order  = array( '' === $a_date, $a_date ) <=> array( '' === $b_date, $b_date );
 
 			return 0 !== $order ? $order : strnatcasecmp( $a->full_title, $b->full_title );

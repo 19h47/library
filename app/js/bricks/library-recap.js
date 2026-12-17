@@ -563,7 +563,7 @@ class LibraryRecapElement extends Brick {
 	 * @param {Object<number, Book>} books The books, by their IDs.
 	 */
 	#fillRecords( { records }, books ) {
-		// As Books::get_date(): the work, else its edition, else its copy.
+		// As Book::get_date(): the work, else its edition, else its copy.
 		const year = ( book ) =>
 			(
 				book.published_date ||
