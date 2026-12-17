@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests of the migration to 10.0.0, as README.txt gives it.
+ * Tests of the migrations of the data, as README.txt gives them.
  *
  * @package Library
  */
@@ -10,26 +10,29 @@ namespace Library\Tests;
 use Library\Readings;
 use Library\Shelf;
 use Library\Status;
+use WP_REST_Request;
 
 /**
- * The SQL of the entry 10.0.0 of README.txt, run as written on books of before, gives their library to a reader: the
- * books published, their statuses, dates added, readings, printed dates and notes theirs.
+ * The SQL of an entry of README.txt, run as written on books of before: 10.0.0 gives their library to a reader, the
+ * books published, their statuses, dates added, readings, printed dates and notes theirs; 10.14.0 writes the readings
+ * of before as the plugin reads them.
  */
 class Test_Migration extends TestCase {
 
 	/**
-	 * The statements of the migration, as the entry 10.0.0 of README.txt writes them, in their order, with the table
+	 * The statements of a migration, as the entry `$version` of README.txt writes them, in their order, with the table
 	 * prefix of the tests and the user ID of the reader.
 	 *
-	 * @param int $reader User ID of the reader.
+	 * @param int    $reader  User ID of the reader.
+	 * @param string $version Version of the entry, such as 10.0.0.
 	 * @return string[]
 	 */
-	private static function get_statements( int $reader ): array {
+	private static function get_statements( int $reader, string $version = '10.0.0' ): array {
 		global $wpdb;
 
 		$readme = (string) file_get_contents( LIBRARY_DIR_PATH . 'README.txt' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file of the plugin.
 
-		preg_match( '/^= 10\.0\.0 =$(.*?)^= /ms', $readme, $entry );
+		preg_match( '/^= ' . preg_quote( $version, '/' ) . ' =$(.*?)^= /ms', $readme, $entry );
 		preg_match_all( '/`((?:SET|INSERT|UPDATE|DELETE) [^`]+)`/', $entry[1] ?? '', $statements );
 
 		return array_map(
@@ -115,5 +118,54 @@ class Test_Migration extends TestCase {
 
 		$this->assertSame( 'draft', get_post_status( $draft ) );
 		$this->assertNull( Shelf::get_status( $draft, $reader ) );
+	}
+
+	/**
+	 * The readings of before 10.8.0 take their abandoned, a reading of a known end saved twice is one, and readings of
+	 * unknown dates stay each one of their own: the plugin reads them as it reads its own.
+	 *
+	 * @return void
+	 */
+	public function test_readings_of_before_are_written_as_the_plugin_reads_them(): void {
+		global $wpdb;
+
+		$book_id = $this->add_book();
+		$key     = Shelf::key( 'library_reading', get_current_user_id() );
+		$old     = array(
+			'{"start":"2024-03-02","end":"2024-03-20","rating":8}',
+			'{"start":"2024-03-02","end":"2024-03-20","rating":8}',
+			'{"start":null,"end":null,"rating":null}',
+			'{"start":null,"end":null,"rating":null}',
+			'{"start":"2025-01-02","end":"..","rating":null,"abandoned":false}',
+		);
+
+		delete_post_meta( $book_id, $key );
+
+		foreach ( $old as $row ) {
+			add_post_meta( $book_id, $key, wp_slash( $row ) );
+		}
+
+		foreach ( self::get_statements( get_current_user_id(), '10.14.0' ) as $statement ) {
+			$this->assertNotFalse( $wpdb->query( $statement ), $wpdb->last_error ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The migration as README.txt writes it.
+		}
+
+		wp_cache_delete( $book_id, 'post_meta' );
+
+		$rows = array_map( fn( string $row ) => json_decode( $row, true ), get_post_meta( $book_id, $key, false ) );
+
+		$this->assertCount( 4, $rows );
+		$this->assertSame( array( false, false, false, false ), array_column( $rows, 'abandoned' ) );
+		$this->assertSame( array( '2024-03-20', null, null, '..' ), array_column( $rows, 'end' ) );
+
+		// Read, as the search of the books reads the abandoned of each row.
+		$request = new WP_REST_Request( 'GET', '/wp/v2/books' );
+		$request->set_query_params(
+			array(
+				'search'  => 'read:2024-03',
+				'_fields' => 'id',
+			)
+		);
+
+		$this->assertSame( array( $book_id ), array_column( rest_do_request( $request )->get_data(), 'id' ) );
 	}
 }

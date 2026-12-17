@@ -123,19 +123,14 @@ final class Readings {
 	}
 
 	/**
-	 * Readings from the first to the latest: the ones ended by their end, then by their start, each one of an unknown end a
-	 * reading of its own, first, and one of a known end once, as one saved twice by an old import; then the one in progress,
-	 * the latest started alone.
+	 * Readings from the first to the latest: the ones ended by their end, then by their start, those of an unknown end
+	 * first; then the one in progress, the latest started alone.
 	 *
 	 * @param Reading[] $readings Readings.
 	 * @return Reading[]
 	 */
 	public static function sort( array $readings ): array {
 		$ended       = self::get_ended( $readings );
-		$unknown     = array_filter( $ended, fn( Reading $reading ) => '' === $reading->end );
-		$known       = array_diff_key( $ended, $unknown );
-		$known       = array_intersect_key( $known, array_unique( array_map( fn( Reading $reading ) => $reading->to_json(), $known ) ) );
-		$ended       = array( ...array_values( $unknown ), ...array_values( $known ) );
 		$in_progress = array_values( array_filter( $readings, fn( Reading $reading ) => ! $reading->is_ended() ) );
 
 		usort( $ended, fn( Reading $a, Reading $b ) => array( $a->end, $a->start ) <=> array( $b->end, $b->start ) );

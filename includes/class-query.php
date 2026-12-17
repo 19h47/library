@@ -77,13 +77,13 @@ class Query {
 	}
 
 	/**
-	 * The SQL that a reading, a row of the meta library_reading, is not abandoned: a row of before 10.8.0 has no
-	 * abandoned, a row since false or true, which MySQL 5.7 unquotes as the text of the JSON.
+	 * The SQL that a reading, a row of the meta library_reading, is not abandoned: its abandoned false, which MySQL 5.7
+	 * unquotes as the text of the JSON. Every row has it: see Migrations.
 	 *
 	 * @return string
 	 */
 	private static function get_not_abandoned_sql(): string {
-		return "IFNULL( JSON_UNQUOTE( JSON_EXTRACT( meta_value, '$.abandoned' ) ), 'false' ) <> 'true'";
+		return "JSON_UNQUOTE( JSON_EXTRACT( meta_value, '$.abandoned' ) ) <> 'true'";
 	}
 
 	/**
