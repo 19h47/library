@@ -18,7 +18,7 @@ import { fill } from 'library-app/dom';
  * the library; else where the search of its ISBN in the catalogue of the BnF stands.
  *
  * Its API: `duplicate`, that book, none for none; `catalog`, where the search stands: "" for none, "searching", "found",
- * "unknown" or "unreachable". Its events: `keep`, the button that buys the book or puts it in the library pressed;
+ * "unknown", "invalid" or "unreachable". Its events: `keep`, the button that buys the book or puts it in the library pressed;
  * `open`, the link to the book followed.
  */
 export class CatalogueStatusElement extends Component {
@@ -64,7 +64,7 @@ export class CatalogueStatusElement extends Component {
 		return this.#catalog;
 	}
 
-	/** @param {string} catalog Where the search stands: "", "searching", "found", "unknown" or "unreachable". */
+	/** @param {string} catalog Where the search stands: "", "searching", "found", "unknown", "invalid" or "unreachable". */
 	set catalog( catalog ) {
 		const messages = {
 			'': '',
@@ -75,6 +75,10 @@ export class CatalogueStatusElement extends Component {
 			),
 			unknown: __(
 				'The catalogue of the BnF has no book of this ISBN.',
+				'library'
+			),
+			invalid: __(
+				'This ISBN does not exist: check its digits.',
 				'library'
 			),
 			unreachable: __(

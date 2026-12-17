@@ -178,4 +178,21 @@ test.describe( 'BnF', () => {
 		).toBeVisible();
 		await expect( form.locator( '[name="title"]' ) ).toHaveValue( '' );
 	} );
+
+	test( 'an ISBN whose check digit is wrong does not exist', async ( {
+		page,
+	} ) => {
+		// The route of the plugin itself, which refuses the ISBN before the catalogue is asked.
+		await openApp( page );
+		await page.getByRole( 'button', { name: 'Add New Book' } ).click();
+
+		const form = page.locator( 'library-edit' );
+
+		await form.locator( '[name="isbn"]' ).fill( '7671400895' );
+		await form.locator( '[name="isbn"]' ).press( 'Tab' );
+
+		await expect(
+			form.getByText( 'This ISBN does not exist: check its digits.' )
+		).toBeVisible();
+	} );
 } );

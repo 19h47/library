@@ -63,9 +63,9 @@
  * The search of the ISBN typed for a book to add in the catalogue of the BnF.
  *
  * @typedef {Object} Catalog
- * @property {string}                                         isbn   The ISBN searched, its digits only, empty for none.
- * @property {''|'searching'|'found'|'unknown'|'unreachable'} status Where the search is: the catalogue has the book or not, or did not answer.
- * @property {CatalogBook|null}                               book   The book found, else none.
+ * @property {string}                                                   isbn   The ISBN searched, its digits only, empty for none.
+ * @property {''|'searching'|'found'|'unknown'|'invalid'|'unreachable'} status Where the search is: the catalogue has the book or not, the ISBN does not exist, or the catalogue did not answer.
+ * @property {CatalogBook|null}                                         book   The book found, else none.
  */
 
 /** @typedef {Pages & PersonData & {id: number}} PersonPage The page of the person open. */
