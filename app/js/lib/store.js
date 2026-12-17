@@ -689,26 +689,9 @@ class LibraryStore extends Store {
 			return;
 		}
 
+		const answer = await api.findInBnf( digits );
 		/** @type {Catalog} */
-		let catalog;
-
-		try {
-			const book = await api.findInBnf( digits );
-
-			catalog = {
-				isbn: digits,
-				status: book ? 'found' : 'unknown',
-				book,
-			};
-		} catch ( error ) {
-			// The API refuses an ISBN whose check digit is wrong, or that no range of the agency gives, before the catalogue.
-			const status =
-				'rest_invalid_param' === error?.code
-					? 'invalid'
-					: 'unreachable';
-
-			catalog = { isbn: digits, status, book: null };
-		}
+		const catalog = { isbn: digits, ...answer };
 
 		this.#update( 'editing', ( current ) =>
 			current.open && ! current.id && digits === current.catalog.isbn

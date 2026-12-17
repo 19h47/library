@@ -7,6 +7,7 @@
 
 namespace Library\Tests;
 
+use Library\ISBN;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -59,7 +60,7 @@ class Test_BnF extends TestCase {
 
 		return array(
 			'headers'  => array(),
-			'body'     => is_file( $fixture ) ? (string) file_get_contents( $fixture ) : '<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/"/>', // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file of the tests.
+			'body'     => is_file( $fixture ) ? (string) file_get_contents( $fixture ) : '<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/"><srw:numberOfRecords>0</srw:numberOfRecords></srw:searchRetrieveResponse>', // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file of the tests.
 			'response' => array(
 				'code'    => 200,
 				'message' => 'OK',
@@ -252,13 +253,63 @@ class Test_BnF extends TestCase {
 	}
 
 	/**
-	 * What is not an ISBN is refused before the catalogue is asked.
+	 * A catalogue that answers with a page or a diagnostic rather than its records does not answer: the ISBN is not taken
+	 * for one it does not know, and the catalogue is asked again the next time.
+	 *
+	 * @return void
+	 */
+	public function test_a_catalogue_that_answers_without_records(): void {
+		$answers = array(
+			'<html><body>Maintenance</body></html>',
+			'<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/"><srw:numberOfRecords>0</srw:numberOfRecords><srw:diagnostics/></srw:searchRetrieveResponse>',
+		);
+
+		foreach ( $answers as $body ) {
+			$answer = fn() => array(
+				'headers'  => array(),
+				'body'     => $body,
+				'response' => array(
+					'code'    => 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+			);
+
+			add_filter( 'pre_http_request', $answer, 9 );
+
+			$this->assertSame( 502, $this->get_bnf_book( '978-2-84538-965-6' )->get_status() );
+
+			remove_filter( 'pre_http_request', $answer, 9 );
+		}
+
+		$this->assertSame( 200, $this->get_bnf_book( '978-2-84538-965-6' )->get_status() );
+	}
+
+	/**
+	 * An ISBN whose check digit is wrong is refused before the catalogue is asked, as the forms of a book refuse it;
+	 * what is not an ISBN too.
 	 *
 	 * @return void
 	 */
 	public function test_what_is_not_an_isbn_is_refused(): void {
-		$this->assertSame( 400, $this->get_bnf_book( '978-2-84538-965-7' )->get_status() );
+		$response = $this->get_bnf_book( '978-2-84538-965-7' );
+
+		$this->assertSame( 400, $response->get_status() );
+		$this->assertSame( 'library_isbn_check_digit', $response->get_data()['code'] );
+		$this->assertSame( 400, $this->get_bnf_book( 'not an ISBN' )->get_status() );
 		$this->assertSame( 0, $this->requests );
+	}
+
+	/**
+	 * An ISBN of a range the ranges of the plugin do not give yet, its check digit right, is asked all the same: the
+	 * agency gives ranges to new publishers every month.
+	 *
+	 * @return void
+	 */
+	public function test_an_isbn_of_a_range_not_known_yet_is_asked(): void {
+		$this->assertSame( '', ISBN::format( '9789999999991' ) );
+		$this->assertSame( 404, $this->get_bnf_book( '9789999999991' )->get_status() );
+		$this->assertSame( 1, $this->requests );
 	}
 
 	/**

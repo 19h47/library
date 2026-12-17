@@ -64,7 +64,7 @@
  *
  * @typedef {Object} Catalog
  * @property {string}                                                   isbn   The ISBN searched, its digits only, empty for none.
- * @property {''|'searching'|'found'|'unknown'|'invalid'|'unreachable'} status Where the search is: the catalogue has the book or not, the ISBN does not exist, or the catalogue did not answer.
+ * @property {''|'searching'|'found'|'unknown'|'invalid'|'unreachable'} status Where the search is: the catalogue has the book or not, the check digit of the ISBN is wrong, or the catalogue did not answer.
  * @property {CatalogBook|null}                                         book   The book found, else none.
  */
 
