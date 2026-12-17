@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-12T14:59:43+00:00\n"
+"POT-Creation-Date: 2026-12-17T14:49:13+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1502,7 +1502,7 @@ msgstr "Retour aux sources"
 msgid "Volume 1 read after a later volume"
 msgstr "Tome 1 lu après un tome suivant"
 
-#: includes/class-bnf.php:174 app/js/components/catalogue-status.js:80
+#: includes/class-bnf.php:174 app/js/components/catalogue-status.js:84
 msgid "The catalogue of the BnF does not answer: try again later."
 msgstr "Le catalogue de la BnF ne répond pas : réessayez plus tard."
 
@@ -3451,6 +3451,10 @@ msgstr "Recherche dans le catalogue de la BnF…"
 msgid "Filled in from the catalogue of the BnF: check what it gives."
 msgstr "Rempli d’après le catalogue de la BnF : vérifiez ce qu’il donne."
 
+#: app/js/components/catalogue-status.js:80
+msgid "This ISBN does not exist: check its digits."
+msgstr "Cet ISBN n’existe pas : vérifiez ses chiffres."
+
 #: app/js/components/checkboxes-field.js:102
 msgid "Uncheck all"
 msgstr "Tout décocher"
@@ -3469,7 +3473,7 @@ msgstr "Sauf %s"
 msgid "The books could not be loaded."
 msgstr "Les livres n’ont pas pu être chargés."
 
-#: app/js/lib/behaviors.js:45 app/js/lib/store.js:1195
+#: app/js/lib/behaviors.js:45 app/js/lib/store.js:1201
 msgid "No book found."
 msgstr "Aucun livre trouvé."
 
@@ -3526,15 +3530,15 @@ msgid_plural "%s other authors"
 msgstr[0] "%s autre autrice ou auteur"
 msgstr[1] "%s autres autrices et auteurs"
 
-#: app/js/lib/store.js:898
+#: app/js/lib/store.js:904
 msgid "Reading undone."
 msgstr "Lecture annulée."
 
-#: app/js/lib/store.js:911
+#: app/js/lib/store.js:917
 msgid "Reading saved."
 msgstr "Lecture enregistrée."
 
-#: app/js/lib/store.js:912
+#: app/js/lib/store.js:918
 msgid "Undo"
 msgstr "Annuler"
 
