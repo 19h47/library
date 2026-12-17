@@ -455,11 +455,9 @@ class Meta {
 	}
 
 	/**
-	 * The control of a book meta, as its registration says: a select of its choices for the rating, a checkbox for a
-	 * boolean, a number with its minimum, maximum and step, or a text with its pattern, anchored in the schema
-	 * and anchored already by HTML.
-	 *
-	 * A rating is chosen rather than typed: a number field reads 7,5 as 75 in Chrome.
+	 * The control of a book meta, as its registration says: a checkbox for a boolean, a number with its minimum, maximum
+	 * and step, or a text with its pattern, anchored in the schema and anchored already by HTML. A rating has its own,
+	 * get_ending_control().
 	 *
 	 * @param string              $key        Meta key.
 	 * @param array<string,mixed> $attributes More attributes, such as its ID or value, or ones that replace those of the registration;
@@ -467,14 +465,6 @@ class Meta {
 	 * @return string HTML.
 	 */
 	public static function get_control( string $key, array $attributes = array() ): string {
-		if ( 'library_rating' === $key ) {
-			$select = Markup::get_select( self::get_rating_choices(), $attributes['value'] ?? null );
-
-			unset( $attributes['value'] );
-
-			return Markup::set_attributes( $select, $attributes + array( 'name' => $key ) );
-		}
-
 		$meta   = get_registered_meta_keys( 'post', 'library_book' )[ $key ];
 		$schema = $meta['show_in_rest']['schema'] ?? array();
 		$type   = match ( true ) {

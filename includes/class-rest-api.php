@@ -1050,12 +1050,11 @@ class Rest_API {
 		$person = $term instanceof WP_Term ? current( Taxonomies::get_top_level_terms( array( $term ) ) ) : null;
 
 		if ( ! $person instanceof WP_Term ) {
-			return new WP_Error( 'library_no_person', get_taxonomy( 'library_person' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_person' );
 		}
 
-		$books       = array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $person->term_id, array( ...$book->author_ids, ...$book->contributor_ids ), true ) );
-		$wishes      = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books       = array_diff_key( $books, $wishes );
+		[ $books, $wishes ] = self::split_wishes( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $person->term_id, array( ...$book->author_ids, ...$book->contributor_ids ), true ) ) );
+
 		$other_names = get_terms(
 			array(
 				'taxonomy'   => 'library_person',
@@ -1096,11 +1095,9 @@ class Rest_API {
 		usort( $wishes, $by_date );
 
 		return rest_ensure_response(
-			array(
-				'id'          => $person->term_id,
+			self::build_page( $person, $books, $wishes, 'author' ) + array(
 				'name'        => $person->name,
 				'other_names' => is_array( $other_names ) ? $other_names : array(),
-				'description' => term_description( $person->term_id ),
 				'series'      => array_map(
 					fn( WP_Term $term ) => array(
 						'id'          => $term->term_id,
@@ -1111,12 +1108,7 @@ class Rest_API {
 					),
 					$series
 				),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
 				'rating'      => Books::get_average_rating( $books ),
-				'completion'  => new Achievements()->get_completion( 'author', $person->term_id ),
 			)
 		);
 	}
@@ -1134,14 +1126,13 @@ class Rest_API {
 		$series = get_term( $request['id'], 'library_series' );
 
 		if ( ! $series instanceof WP_Term ) {
-			return new WP_Error( 'library_no_series', get_taxonomy( 'library_series' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_series' );
 		}
 
-		$books  = Books::sort_in_reading_order( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $series->term_id, $book->series_ids, true ) ) );
-		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books  = array_diff_key( $books, $wishes );
-		$cycle  = $series->parent ? get_term( $series->parent, 'library_series' ) : null;
-		$parts  = get_terms(
+		[ $books, $wishes ] = self::split_wishes( Books::sort_in_reading_order( array_filter( Books::get_shelved(), fn( Book $book ) => in_array( $series->term_id, $book->series_ids, true ) ) ) );
+
+		$cycle = $series->parent ? get_term( $series->parent, 'library_series' ) : null;
+		$parts = get_terms(
 			array(
 				'taxonomy'   => 'library_series',
 				'parent'     => $series->term_id,
@@ -1150,19 +1141,12 @@ class Rest_API {
 		);
 
 		return rest_ensure_response(
-			array(
-				'id'          => $series->term_id,
-				'name'        => Taxonomies::get_series_path( $series ),
-				'cycle'       => self::build_term_link( $cycle, array( Taxonomies::class, 'get_series_path' ) ),
-				'issn'        => Taxonomies::get_issn( $series->term_id ),
-				'description' => term_description( $series->term_id ),
-				'parts'       => array_map( fn( WP_Term $part ) => self::build_term_link( $part ), is_array( $parts ) ? $parts : array() ),
-				'authors'     => self::get_authors_of( $books ),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
-				'completion'  => new Achievements()->get_completion( 'series', $series->term_id ),
+			self::build_page( $series, $books, $wishes, 'series' ) + array(
+				'name'    => Taxonomies::get_series_path( $series ),
+				'cycle'   => self::build_term_link( $cycle, array( Taxonomies::class, 'get_series_path' ) ),
+				'issn'    => Taxonomies::get_issn( $series->term_id ),
+				'parts'   => array_map( fn( WP_Term $part ) => self::build_term_link( $part ), is_array( $parts ) ? $parts : array() ),
+				'authors' => self::get_authors_of( $books ),
 			)
 		);
 	}
@@ -1183,7 +1167,7 @@ class Rest_API {
 		$publisher = get_term( $request['id'], 'library_publisher' );
 
 		if ( ! $publisher instanceof WP_Term ) {
-			return new WP_Error( 'library_no_publisher', get_taxonomy( 'library_publisher' )->labels->not_found, array( 'status' => 404 ) );
+			return self::no_term( 'library_publisher' );
 		}
 
 		$places = array_flip( self::get_collection_order( $publisher ) );
@@ -1215,24 +1199,64 @@ class Rest_API {
 			}
 		);
 
-		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
-		$books  = array_diff_key( $books, $wishes );
+		[ $books, $wishes ] = self::split_wishes( $books );
 
 		return rest_ensure_response(
-			array(
-				'id'          => $publisher->term_id,
+			self::build_page( $publisher, $books, $wishes, 'collection' ) + array(
 				'name'        => Taxonomies::get_collection_name( $publisher ),
 				'publisher'   => self::build_term_link( $top, $path ),
 				'collection'  => self::build_term_link( $parent, $path ),
-				'description' => term_description( $publisher->term_id ),
 				'collections' => array_map( fn( WP_Term $collection ) => self::build_term_link( $collection ), is_array( $collections ) ? $collections : array() ),
 				'authors'     => self::get_authors_of( $books ),
-				'books'       => array_column( $books, 'id' ),
-				'wishes'      => array_column( $wishes, 'id' ),
-				'read_count'  => Books::count_read( $books ),
-				'page_count'  => array_sum( array_column( $books, 'pages' ) ),
-				'completion'  => new Achievements()->get_completion( 'collection', $publisher->term_id ),
 			)
+		);
+	}
+
+	/**
+	 * The error of a term of a page that does not exist: not found, as its taxonomy says it.
+	 *
+	 * @param 'library_person'|'library_series'|'library_publisher' $taxonomy Taxonomy name.
+	 * @return WP_Error
+	 */
+	private static function no_term( string $taxonomy ): WP_Error {
+		$code = 'library_no_' . substr( $taxonomy, strlen( 'library_' ) );
+
+		return new WP_Error( $code, get_taxonomy( $taxonomy )->labels->not_found, array( 'status' => 404 ) );
+	}
+
+	/**
+	 * The books of a page and its wishes apart, books to buy without a reading, each in their order: the rest of the page
+	 * counts none of the wishes.
+	 *
+	 * @param array<int,Book> $books Books, in their order.
+	 * @return array{0:array<int,Book>,1:array<int,Book>}
+	 */
+	private static function split_wishes( array $books ): array {
+		$wishes = array_filter( $books, fn( Book $book ) => $book->is_wish() );
+
+		return array( array_diff_key( $books, $wishes ), $wishes );
+	}
+
+	/**
+	 * What the pages of a person, a series and a publisher share, see Rest_Schemas::page(): the ID of their term, its
+	 * description, their books and wishes, as IDs of the core API, how many of the books are read, their pages, and the
+	 * completion they count for.
+	 *
+	 * @param WP_Term         $term       Term of the page.
+	 * @param array<int,Book> $books      Books, from split_wishes().
+	 * @param array<int,Book> $wishes     Wishes, from split_wishes().
+	 * @param string          $completion Kind of completion, such as series: see Achievements::get_completion().
+	 * @return array<string,mixed>
+	 */
+	private static function build_page( WP_Term $term, array $books, array $wishes, string $completion ): array {
+		return array(
+			'id'          => $term->term_id,
+			'description' => term_description( $term->term_id ),
+			'books'       => array_column( $books, 'id' ),
+			'wishes'      => array_column( $wishes, 'id' ),
+			'read_count'  => Books::count_read( $books ),
+			'page_count'  => array_sum( array_column( $books, 'pages' ) ),
+			'completion'  => new Achievements()->get_completion( $completion, $term->term_id ),
 		);
 	}
 
