@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T16:15:51+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:16:55+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2196,7 +2196,8 @@ msgid "Term ID."
 msgstr "ID du terme."
 
 #: includes/class-rest-schemas.php:79 includes/class-rest-schemas.php:135
-#: includes/class-rest-schemas.php:152 includes/class-rest-schemas.php:528
+#: includes/class-rest-schemas.php:152 includes/class-rest-schemas.php:315
+#: includes/class-rest-schemas.php:528
 msgid "Name, in plain text."
 msgstr "Nom, en texte brut."
 
@@ -2418,10 +2419,6 @@ msgstr ""
 msgid "Term ID, of a publisher or of a collection: its page in the app."
 msgstr ""
 "ID de terme, d’un éditeur ou d’une collection : sa page dans l’application."
-
-#: includes/class-rest-schemas.php:315
-msgid "Name, HTML, as saved."
-msgstr "Nom, en HTML, tel qu’enregistré."
 
 #: includes/class-rest-schemas.php:352
 msgid "ID of the book, none for a book of the catalogue."
@@ -3555,6 +3552,9 @@ msgstr "Lecture enregistrée."
 #: app/js/lib/store.js:923
 msgid "Undo"
 msgstr "Annuler"
+
+#~ msgid "Name, HTML, as saved."
+#~ msgstr "Nom, en HTML, tel qu’enregistré."
 
 #~ msgid "The books could not be loaded."
 #~ msgstr "Les livres n’ont pas pu être chargés."

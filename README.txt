@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.4
+Stable tag: 10.13.5
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,13 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.5 =
+* Fixed: REST API: a meta of a book sent with a value that is none, such as an edition date 2024-13 or -3 pages, is refused, 400 `library_invalid_meta`, rather than clearing the one saved; a value sent empty still clears it.
+* Fixed: REST API: an image a reader may not give as a cover is refused, 403 `library_cannot_cover`, when a book is added, with its copy, edited or shelved; it was dropped without a word when a book was added or edited.
+* Fixed: a search by a name with an ampersand, such as `translator:"Laurel & Hardy"`, finds its books.
+* Changed: REST API: every name the plugin gives is plain text, as its paths were: the `names`, `publisher_names` and `form_name` of a book, its `publisher` in the route of its form, the `name` and `other_names` of a person, and the names of the recap and of the achievements.
+* Code only: one definition of each state of the readings (read dates, reading in progress, the readings the diary and its calendar show), of the writing of a meta, of the terms of a book and of the date of a book; the routes registered once with their schema, the arguments of the book form from its schema, the pages of a person, a series and a publisher sharing their part; quick edit reads its values by their data-key.
 
 = 10.13.4 =
 * Fixed: books list of the admin: the Read checkbox saves the reading again; it did nothing since 9.41.0.

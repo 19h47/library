@@ -312,7 +312,7 @@ class Rest_Schemas {
 			'type'                 => 'object',
 			'properties'           => array(
 				'id'   => self::property( 'integer', __( 'Term ID, of a publisher or of a collection: its page in the app.', 'library' ) ),
-				'name' => self::property( 'string', __( 'Name, HTML, as saved.', 'library' ) ),
+				'name' => self::property( 'string', __( 'Name, in plain text.', 'library' ) ),
 			),
 			'additionalProperties' => false,
 		);
