@@ -1059,7 +1059,7 @@ if ( $form_choices ) {
 
 		<template id="library-edit-person">
 			<li class="library-row">
-				<input class="library-input" name="person" list="library-edit-people" autocomplete="off" aria-label="<?php echo esc_attr( $person_labels->singular_name ); ?>">
+				<input class="app-field library-input" name="person" list="library-edit-people" autocomplete="off" aria-label="<?php echo esc_attr( $person_labels->singular_name ); ?>">
 				<?php Markup::render_component( 'remove-control', array( 'label' => __( 'Remove this person', 'library' ) ) ); ?>
 			</li>
 		</template>

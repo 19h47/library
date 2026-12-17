@@ -21,13 +21,13 @@ $rating = Meta::get_ending_control(
 	null,
 	array(
 		'name'       => 'reading_rating',
-		'class'      => 'library-input',
+		'class'      => 'app-field library-input',
 		'aria-label' => Meta::get_label( 'library_rating' ),
 	)
 );
 ?>
 <reading-row>
 	<?php Markup::render_component( 'reading-period' ); ?>
-	<span class="library-input library-reading-row__unknown"><?php esc_html_e( 'Unknown date', 'library' ); ?></span>
+	<span class="app-field library-input library-reading-row__unknown"><?php esc_html_e( 'Unknown date', 'library' ); ?></span>
 	<?php echo $rating; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by WP_HTML_Tag_Processor, which escapes it. ?>
 </reading-row>
