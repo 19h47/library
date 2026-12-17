@@ -23,13 +23,7 @@ import {
 } from 'library-app/app';
 import { Store } from 'library-app/state';
 import * as api from 'library-app/api';
-import {
-	readingOf,
-	readingsOf,
-	sortedOf,
-	toApiReading,
-	toApiReadingInProgress,
-} from 'library-app/readings';
+import { readingChanges, readingOf } from 'library-app/readings';
 import { getReference, tryRoute } from 'library-app/reference';
 import {
 	achievements,
@@ -49,7 +43,7 @@ import {
 /**
  * @import { Achievements, Book, BookValues, EndedReading, Idea, Month, PageView, Recap, ShelfValues, Stats } from 'library-app/api'
  * @import { Route } from 'library-app/router'
- * @import { BookReading } from 'library-app/readings'
+ * @import { BookReading, ReadingForm } from 'library-app/readings'
  * @import { Catalog, DiaryCalendar, Editing, RecapPage, Loading, Pages, PersonPage, PublisherPage, Reference, Saving, SeriesPage, Terms, Volumes } from 'library-app/parts'
  */
 
@@ -957,61 +951,14 @@ class LibraryStore extends Store {
 	 * It goes through the route of the shelf, which writes the readings at once: the core API, which removes a meta
 	 * value by value, would remove two readings of unknown dates, the same, together.
 	 *
-	 * @param {Object}         reading              The reading, as the form gives it.
-	 * @param {boolean}        reading.read         Whether the book is read.
-	 * @param {boolean}        reading.inProgress   Whether it is being read.
-	 * @param {string}         reading.started      The day its reading in progress started, or empty.
-	 * @param {EndedReading[]} reading.readings     Its readings ended, by their days, each with its rating.
-	 * @param {string}         reading.printedDate  When the copy of the reader was printed, or empty.
-	 * @param {string}         reading.notes        Their notes, as typed.
-	 * @param {File|null}      reading.photo        The photo of their copy picked, uploaded first, if any.
-	 * @param {boolean}        reading.photoRemoved Whether the photo of their copy is removed.
-	 * @param {string}         reading.status       Where it is for the reader, empty on none of their shelves.
+	 * @param {ReadingForm} reading The reading, as the form gives it.
 	 */
-	async saveReading( {
-		read,
-		inProgress,
-		started,
-		readings,
-		printedDate,
-		notes,
-		photo,
-		photoRemoved,
-		status,
-	} ) {
+	async saveReading( reading ) {
 		const { book: id, books } = this.get();
 		const book = books[ id ];
-		const ended = readings.map( toApiReading );
-		const given = inProgress
-			? [ ...ended, toApiReadingInProgress( started ) ]
-			: ended;
+		const { photo, status } = reading;
 		/** @type {ShelfValues} */
-		const copy = {};
-
-		if ( read !== book.read ) {
-			copy.read = read;
-		}
-
-		if ( inProgress !== book.in_progress ) {
-			copy.in_progress = inProgress;
-		}
-
-		// By their days, as the form gives them, in any order.
-		if ( sortedOf( given ) !== sortedOf( readingsOf( book ) ) ) {
-			copy.readings = given;
-		}
-
-		if ( printedDate !== book.printed_date ) {
-			copy.printed_date = printedDate;
-		}
-
-		if ( notes !== book.notes ) {
-			copy.notes = notes;
-		}
-
-		if ( photoRemoved && ! photo && book.copy_cover ) {
-			copy.cover = 0;
-		}
+		const copy = readingChanges( book, reading );
 
 		if (
 			! photo &&
