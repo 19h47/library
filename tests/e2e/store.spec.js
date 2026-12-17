@@ -61,6 +61,64 @@ test.describe( 'Store', () => {
 			.toBe( true );
 	} );
 
+	test( 'the form of a book left before it loads does not open over another page', async ( {
+		page,
+	} ) => {
+		const [ book ] = books;
+		let release;
+		let answered = false;
+		const released = new Promise( ( resolve ) => ( release = resolve ) );
+
+		// The values of the book form answer once the reader has left the book.
+		await page
+			.context()
+			.route(
+				new RegExp(
+					`library(/|%2F)v1(/|%2F)books(/|%2F)${ book.id }($|[?&])`
+				),
+				async ( route ) => {
+					await released;
+					await route.continue();
+					answered = true;
+				}
+			);
+		await openApp( page );
+		await page.getByRole( 'link', { name: 'Store Book 1' } ).click();
+		await page.waitForFunction( () => 'book' === window.store.get().view );
+		await page.getByRole( 'button', { name: 'Edit Book' } ).click();
+		await page.goBack();
+		await page.waitForFunction( () => 'book' !== window.store.get().view );
+		release();
+		await expect.poll( () => answered ).toBe( true );
+
+		// What is checked is that nothing opens once the form answers.
+		// eslint-disable-next-line playwright/no-wait-for-timeout
+		await page.waitForTimeout( 500 );
+		expect(
+			await page.evaluate( () => window.store.get().editing.open )
+		).toBe( false );
+	} );
+
+	test( 'a list refused says why, as the API tells', async ( { page } ) => {
+		const message = 'The diary is refused for the test.';
+
+		await page
+			.context()
+			.route( /library(\/|%2F)v1(\/|%2F)readings/, ( route ) =>
+				route.fulfill( {
+					status: 400,
+					json: {
+						code: 'test_refused',
+						message,
+						data: { status: 400 },
+					},
+				} )
+			);
+		await openApp( page, '&view=diary' );
+
+		await expect( page.getByText( message ) ).toBeVisible();
+	} );
+
 	test( 'the reading form keeps what was typed when the app comes back after a while', async ( {
 		page,
 	} ) => {

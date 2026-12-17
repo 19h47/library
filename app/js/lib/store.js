@@ -350,6 +350,13 @@ class LibraryStore extends Store {
 	#title = '';
 
 	/**
+	 * The digits of the ISBN typed last in the form of a book to add, whose searches alone fill it.
+	 *
+	 * @type {string}
+	 */
+	#isbn = '';
+
+	/**
 	 * The resources: the parts of the state the API fills, each with its state `empty`, how it loads the first time, and
 	 * how it loads again in place, `reload( id )`, after the book `id` was saved, or after a while away, without one.
 	 *
@@ -622,6 +629,7 @@ class LibraryStore extends Store {
 	 * @param {number} [id] The book to edit, 0 for a book to add.
 	 */
 	async openEdit( id = 0 ) {
+		const { view, book: shown } = this.get();
 		let book = null;
 		let error = '';
 
@@ -630,6 +638,11 @@ class LibraryStore extends Store {
 				book = await api.getForm( id );
 			} catch ( fetchError ) {
 				error = api.errorMessage( fetchError );
+			}
+
+			// The reader may have left the page meanwhile: the form does not open over another one.
+			if ( view !== this.get().view || shown !== this.get().book ) {
+				return;
 			}
 		}
 
@@ -663,13 +676,22 @@ class LibraryStore extends Store {
 		const isIsbn = [ 10, 13 ].includes( digits.length );
 		let duplicate = 0;
 
+		this.#isbn = digits;
+
 		if ( isIsbn ) {
 			try {
 				const found = await api.findIsbn( digits );
 
 				await this.#fetchBooks( found ? [ found ] : [] );
 				duplicate = found;
-			} catch {}
+			} catch {
+				// Searched in the catalogue of the BnF all the same: saving refuses an ISBN another book has, and shows that book.
+			}
+		}
+
+		// An ISBN typed again meanwhile has its own searches.
+		if ( digits !== this.#isbn ) {
+			return;
 		}
 
 		/** @type {Catalog} */
@@ -694,7 +716,7 @@ class LibraryStore extends Store {
 		const catalog = { isbn: digits, ...answer };
 
 		this.#update( 'editing', ( current ) =>
-			current.open && ! current.id && digits === current.catalog.isbn
+			current.open && ! current.id && digits === this.#isbn
 				? { catalog }
 				: {}
 		);
@@ -751,17 +773,9 @@ class LibraryStore extends Store {
 
 			return id;
 		} catch ( error ) {
-			// An ISBN the search had not found, such as one of a book added meanwhile: its book shows, as one found.
-			const duplicate = api.takenBook( error );
-
-			if ( duplicate ) {
-				await this.#fetchBooks( [ duplicate ] ).catch( () => {} );
-			}
-
 			this.#update( 'editing', () => ( {
 				loading: false,
 				error: api.errorMessage( error ),
-				...( duplicate && { duplicate } ),
 			} ) );
 
 			return 0;
@@ -789,9 +803,17 @@ class LibraryStore extends Store {
 
 			return id;
 		} catch ( error ) {
+			// An ISBN the search had not found, such as one of a book added meanwhile: its book shows, as one found.
+			const duplicate = api.takenBook( error );
+
+			if ( duplicate ) {
+				await this.#fetchBooks( [ duplicate ] ).catch( () => {} );
+			}
+
 			this.#update( 'editing', () => ( {
 				loading: false,
 				error: api.errorMessage( error ),
+				...( duplicate && { duplicate } ),
 			} ) );
 
 			return 0;

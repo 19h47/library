@@ -200,8 +200,8 @@ class Books_List {
 		$allowed_column_html = array(
 			'input' => array(
 				'type'         => true,
-				'class'        => true,
 				'checked'      => true,
+				'data-part'    => true,
 				'data-post-id' => true,
 				'aria-label'   => true,
 			),

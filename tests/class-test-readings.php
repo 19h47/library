@@ -184,6 +184,26 @@ class Test_Readings extends TestCase {
 	}
 
 	/**
+	 * The books by their latest read date leave a reading abandoned out: a book abandoned last is not the one read last.
+	 *
+	 * @return void
+	 */
+	public function test_the_order_by_read_date_leaves_abandoned_readings_out(): void {
+		$read      = $this->add_book( array( 'shelf' => array( 'readings' => array( '2024-03-02/2024-03-20' ) ) ) );
+		$abandoned = $this->add_book( array( 'shelf' => array( 'readings' => array( '2024-01-01/2024-01-10', '2025-05-01/2025-05-05#abandoned' ) ) ) );
+
+		$this->assertSame(
+			array( $read, $abandoned ),
+			$this->find(
+				array(
+					'include' => array( $read, $abandoned ),
+					'orderby' => 'read',
+				)
+			)
+		);
+	}
+
+	/**
 	 * A reading abandoned ends the one in progress, which gives it its start, without reading the book nor rating it: the
 	 * book is neither read nor being read.
 	 *

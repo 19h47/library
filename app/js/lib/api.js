@@ -499,7 +499,10 @@ export function text( html ) {
  * @return {string} Its message.
  */
 export function errorMessage( error ) {
-	return error?.message ?? __( 'The books could not be loaded.', 'library' );
+	return (
+		error?.message ??
+		__( 'The request failed: try again later.', 'library' )
+	);
 }
 
 /**
@@ -619,20 +622,33 @@ function toForm( item ) {
  */
 
 /**
- * A page of a list of the API, as `options` ask for it, with its totals: see Paged.
+ * A page of a list of the API, as `options` ask for it, with its totals: see Paged. Refused, it throws the error of the
+ * API, as a request parsed does, its message with it.
  *
  * @template T
- * @param {Object}      options          The request.
- * @param {string}      options.path     Its path.
- * @param {AbortSignal} [options.signal] Cancels it.
+ * @param {Object}      options               The request.
+ * @param {string}      options.path          Its path.
+ * @param {AbortSignal} [options.signal]      Cancels it.
+ * @param {string}      [options.totalHeader] The header of how many items the list has in all.
  * @return {Promise<Paged<T>>} The page.
  */
-async function fetchPaged( options ) {
-	const response = await apiFetch( { ...options, parse: false } );
+async function fetchPaged( { totalHeader = 'X-WP-Total', ...options } ) {
+	let response;
+
+	try {
+		response = await apiFetch( { ...options, parse: false } );
+	} catch ( error ) {
+		// Not parsed, a response refused is thrown as it came.
+		if ( error instanceof Response ) {
+			throw await error.json().catch( () => ( {} ) );
+		}
+
+		throw error;
+	}
 
 	return {
 		items: await response.json(),
-		total: Number( response.headers.get( 'X-WP-Total' ) ),
+		total: Number( response.headers.get( totalHeader ) ),
 		pages: Number( response.headers.get( 'X-WP-TotalPages' ) ),
 	};
 }
@@ -915,26 +931,21 @@ function readingFiltersQuery( { forms = [], rating = '' } ) {
  * @return {Promise<{months: Month[], total: number, pages: number}>} Its months, how many readings in all, and how many pages.
  */
 export async function getReadings( page, filters, { signal } = {} ) {
-	const response = await apiFetch( {
+	/** @type {Paged<{month: string, readings: Array<{date: string, book_id: number}>}>} */
+	const { items, total, pages } = await fetchPaged( {
 		path: addQueryArgs( '/library/v1/readings', {
 			page,
 			...readingFiltersQuery( filters ),
 		} ),
-		parse: false,
 		signal,
+		totalHeader: 'X-Library-Reading-Count',
 	} );
-	/** @type {Array<{month: string, readings: Array<{date: string, book_id: number}>}>} */
-	const items = await response.json();
 	const months = items.map( ( { month, readings } ) => ( {
 		month,
 		readings: readings.map( ( { date, book_id: id } ) => ( { date, id } ) ),
 	} ) );
 
-	return {
-		months,
-		total: Number( response.headers.get( 'X-Library-Reading-Count' ) ),
-		pages: Number( response.headers.get( 'X-WP-TotalPages' ) ),
-	};
+	return { months, total, pages };
 }
 
 /**
