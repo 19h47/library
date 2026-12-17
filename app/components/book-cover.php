@@ -35,6 +35,6 @@ Markup::render_tag(
 ?>
 	<img class="library-book-cover__image" data-field="cover" alt="" loading="lazy" hidden>
 	<span class="library-book-cover__frame" data-row="cover_title" hidden>
-		<span class="library-book-cover__title" data-field="cover_title"></span>
+		<span class="library-clamp library-book-cover__title" data-field="cover_title"></span>
 	</span>
 </span>

@@ -33,12 +33,8 @@
 		width: min-content;
 	}
 
-	/* Two lines of the title, small: a longer one ends in an ellipsis. Unprefixed line-clamp is in no stable browser yet: the prefixed one needs its box. */
+	/* Two lines of the title, clamped, small */
 	.library-cover-link__title {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
 		font-size: var(--app-text-s);
 		overflow-wrap: anywhere;
 		hyphens: auto;

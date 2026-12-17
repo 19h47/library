@@ -48,7 +48,7 @@ $keywords = array(
 			<?php Markup::render_icon( 'search' ); ?>
 		</button>
 	</p>
-	<p class="library-strip library-search__keywords" data-list="keywords" hidden>
+	<p class="library-strip" data-list="keywords" hidden>
 		<span class="sr-only"><?php esc_html_e( 'Narrow the search to:', 'library' ); ?></span>
 		<?php foreach ( $keywords as $keyword => $label ) : ?>
 			<button class="app-pill" type="button" data-keyword="<?php echo esc_attr( $keyword ); ?>"><?php echo esc_html( $label ); ?></button>

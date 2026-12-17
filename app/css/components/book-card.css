@@ -13,22 +13,12 @@
 		--library-cover-block-size: auto;
 		--library-cover-frame: none;
 
-		position: relative;
 		align-items: start;
 	}
 
 	.library-book-card:has(> .library-book-cover > .library-book-cover__image:not([hidden])) {
 		grid-template-columns: auto 1fr;
 		column-gap: var(--app-space-m);
-	}
-
-	.library-book-card:hover {
-		border-color: var(--app-line);
-	}
-
-	.library-book-card:has(:focus-visible) {
-		outline: var(--app-focus-outline);
-		outline-offset: var(--app-focus-outline-offset);
 	}
 
 	.library-book-card__body {
@@ -38,8 +28,6 @@
 	}
 
 	.library-book-card__title {
-		font-size: inherit;
-		font-weight: normal;
 		overflow-wrap: anywhere;
 	}
 

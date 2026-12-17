@@ -3,7 +3,7 @@
  */
 
 @layer app.components {
-	/* A sheet, the filters or the choices of a field: on a phone, from the bottom of the screen; beyond, a dialog in the middle, as the one of a book */
+	/* A sheet, the filters or the choices of a field: on a phone, from the bottom of the screen; beyond, a dialog in the middle */
 	.library-sheet {
 		width: 100%;
 		max-width: none;
@@ -34,6 +34,26 @@
 		}
 	}
 
+	/*
+	 * Full screen on a phone, --screen, the form of a book: as high as the screen, its button that closes it fixed where
+	 * the page has its toolbar, the dialog scrolling under it; beyond, a sheet as high as what it holds, within the screen
+	 */
+	.library-sheet--screen {
+		height: 100%;
+		max-height: none;
+		margin: auto;
+		border-top: 0;
+		border-radius: 0;
+
+		&[open] {
+			align-content: start;
+		}
+
+		& > .app-toolbar {
+			position: fixed;
+		}
+	}
+
 	@media (min-width: 42rem) {
 		.library-sheet {
 			width: min(100% - 2 * var(--app-space-l), var(--app-max-width)); /* Exception, a layer over the page: as wide as the column of the app, within the screen */
@@ -42,47 +62,10 @@
 			border: 1px solid var(--app-line);
 			border-radius: var(--app-radius-m);
 		}
-	}
 
-	/* The form of a book, in a dialog: full screen on a phone, its close control where the toolbar is; a panel beyond. */
-	.library-dialog {
-		width: 100%;
-		max-width: none;
-		height: 100%;
-		max-height: none;
-		padding: var(--app-space-l);
-		padding-top: calc(var(--app-toolbar-top) + var(--app-control-size) + var(--app-space-m));
-		border: 0;
-		background: var(--app-bg);
-		color: var(--app-text);
-	}
-
-	.library-dialog[open] {
-		display: grid;
-		gap: var(--app-space-m);
-		align-content: start;
-	}
-
-	.library-dialog::backdrop {
-		background: color-mix(in srgb, var(--app-bg) 70%, transparent);
-	}
-
-	/* Its button that closes it at the corner of the screen, where the page has its toolbar, the dialog scrolling under it */
-	.library-dialog > .app-toolbar {
-		position: fixed;
-		inset: var(--app-toolbar-top) var(--app-space-l) auto auto;
-		z-index: 1;
-	}
-
-	@media (min-width: 42rem) {
-		.library-dialog {
-			width: min(100% - 2 * var(--app-space-l), var(--app-max-width)); /* Exception, a layer over the page: as wide as the column of the app, within the screen */
+		.library-sheet--screen {
 			height: auto;
 			max-height: calc(100% - 2 * var(--app-space-l));
-			margin: auto;
-			padding: var(--app-space-xl);
-			border: 1px solid var(--app-line);
-			border-radius: var(--app-radius-m);
 		}
 	}
 }

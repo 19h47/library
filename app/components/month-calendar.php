@@ -30,7 +30,7 @@ $args = wp_parse_args( $args, array( 'covers' => false ) );
 					<span class="app-text-s app-font-ui library-month-calendar__number" data-part="number" aria-hidden="true"></span>
 					<span class="library-month-calendar__book" data-part="book" hidden>
 						<img class="library-month-calendar__cover" data-field="cover" alt="" loading="lazy" hidden>
-						<span class="library-month-calendar__title" data-part="title"></span>
+						<span class="library-clamp library-month-calendar__title" data-part="title"></span>
 					</span>
 					<span class="app-text-s app-font-ui library-month-calendar__more" data-part="more" aria-hidden="true" hidden></span>
 				</a>

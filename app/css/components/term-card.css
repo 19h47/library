@@ -5,8 +5,6 @@
 
 @layer app.components {
 	.library-term-card__name {
-		font-size: inherit;
-		font-weight: normal;
 		overflow-wrap: anywhere;
 	}
 }

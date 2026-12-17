@@ -233,7 +233,7 @@ if ( $form_choices ) {
 					<library-status class="app-status" hidden></library-status>
 					<library-list>
 						<ul class="app-list"></ul>
-						<div class="library-list__more" data-part="more"></div>
+						<div data-part="more"></div>
 					</library-list>
 				</library-view>
 
@@ -261,8 +261,8 @@ if ( $form_choices ) {
 					</div>
 					<library-diary>
 						<p class="app-status" data-field="status" hidden></p>
-						<div class="library-sections library-diary__months" data-list="months"></div>
-						<div class="library-list__more" data-part="more"></div>
+						<div class="library-sections" data-list="months"></div>
+						<div data-part="more"></div>
 					</library-diary>
 				</library-view>
 
@@ -387,7 +387,7 @@ if ( $form_choices ) {
 					<library-status class="app-status" list="toBuy" hidden></library-status>
 					<library-list list="toBuy">
 						<ul class="app-list"></ul>
-						<div class="library-list__more" data-part="more"></div>
+						<div data-part="more"></div>
 					</library-list>
 				</library-view>
 
@@ -451,7 +451,7 @@ if ( $form_choices ) {
 						<<?php echo esc_html( "library-$term_view" ); ?>>
 							<p class="app-status" data-field="status" hidden></p>
 							<?php Markup::render_component( 'term-header', array( 'lines' => $term_page['lines'] ) ); ?>
-							<ul class="app-list library-term-completion" data-list="completion" hidden></ul>
+							<ul class="app-list" data-list="completion" hidden></ul>
 							<?php // Its wishes, books to buy without a reading, apart from its books: few, all at once. ?>
 							<section class="library-section" data-row="wishes" hidden>
 								<h3 class="library-title">
@@ -482,7 +482,7 @@ if ( $form_choices ) {
 									</library-covers-toggle>
 								</div>
 								<ul class="app-list" data-list="books"></ul>
-								<div class="library-list__more" data-part="more"></div>
+								<div data-part="more"></div>
 							</section>
 						</<?php echo esc_html( "library-$term_view" ); ?>>
 					</library-view>
@@ -645,7 +645,7 @@ if ( $form_choices ) {
 									?>
 								</div>
 								<?php // The day the reading in progress started, while there is one. ?>
-								<div class="library-reading__started" data-part="started" hidden>
+								<div data-part="started" hidden>
 									<?php
 									Markup::render_component(
 										'field',
@@ -663,7 +663,7 @@ if ( $form_choices ) {
 									?>
 								</div>
 								<?php // The readings ended, folded under the line that sums them up, which opens them to change them. ?>
-								<details class="library-disclosure library-reading__details" data-part="readings" hidden>
+								<details class="library-disclosure" data-part="readings" hidden>
 									<summary class="app-text-s app-text-muted app-font-ui app-uppercase" data-field="readings"></summary>
 									<?php
 									Markup::render_component(
@@ -785,7 +785,7 @@ if ( $form_choices ) {
 		</library-notice>
 
 		<library-edit>
-			<dialog class="library-dialog library-edit" id="library-edit-dialog" aria-labelledby="library-edit-heading">
+			<dialog class="library-sheet library-sheet--screen" id="library-edit-dialog" aria-labelledby="library-edit-heading">
 				<?php Markup::render_component( 'dialog-close', array( 'dialog' => 'library-edit-dialog' ) ); ?>
 				<h2
 					class="library-heading"
@@ -793,7 +793,7 @@ if ( $form_choices ) {
 					data-add="<?php echo esc_attr( $labels->add_new_item ); ?>"
 					data-edit="<?php echo esc_attr( $labels->edit_item ); ?>"
 				></h2>
-				<form class="library-form library-edit__form" data-part="form">
+				<form class="library-form" data-part="form">
 					<?php
 					// The fields a book has most, in the order a book in hand gives them: its ISBN first, which tells a book added already.
 					Markup::render_component(
@@ -920,7 +920,6 @@ if ( $form_choices ) {
 						'fields-disclosure',
 						array(
 							'label'  => __( 'More details', 'library' ),
-							'class'  => 'library-edit__details',
 							'fields' => function () use ( $language_labels, $language_choices, $own_language_id ): void {
 								Markup::render_component( 'meta-field', array( 'key' => 'library_subtitle' ) );
 
@@ -1066,8 +1065,8 @@ if ( $form_choices ) {
 		</template>
 
 		<template id="library-diary-recap">
-			<p class="library-diary__recap">
-				<?php Markup::render_component( 'recap-link', array( 'pill' => true ) ); ?>
+			<p>
+				<?php Markup::render_component( 'recap-pill' ); ?>
 			</p>
 		</template>
 

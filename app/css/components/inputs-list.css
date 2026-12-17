@@ -10,22 +10,9 @@
 		display: block;
 	}
 
-	inputs-list > fieldset {
-		display: grid;
+	/* A field, its legend and its description as those of a field: its rows a gap apart */
+	inputs-list > .library-field {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--app-space-s);
-		min-inline-size: 0;
-		border: 0;
-	}
-
-	/* A legend sits apart from the grid of its fieldset: its margin stands for the gap of a label */
-	inputs-list > fieldset > legend {
-		margin-bottom: var(--app-space-xs);
-	}
-
-	/* Its description, under its rows, as the one of a field */
-	inputs-list > fieldset > small {
-		color: var(--app-text-muted);
-		font-size: var(--app-text-s);
 	}
 }

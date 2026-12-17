@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T16:27:25+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:42:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: library\n"
@@ -616,7 +616,7 @@ msgid "Start of the reading"
 msgstr ""
 
 #: admin/partials/library-reading.php:40
-#: app/partials/library-app.php:1033
+#: app/partials/library-app.php:1032
 msgid "Remove this reading"
 msgstr ""
 
@@ -697,7 +697,7 @@ msgid "Added"
 msgstr ""
 
 #: app/components/checkboxes-field.php:60
-#: app/js/components/checkboxes-field.js:103
+#: app/js/components/checkboxes-field.js:108
 msgid "Check all"
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Day"
 msgstr ""
 
-#: app/components/recap-link.php:25
+#: app/components/recap-link.php:16
 msgid "The recap of the year"
 msgstr ""
 
@@ -1011,28 +1011,28 @@ msgstr ""
 msgid "More details"
 msgstr ""
 
-#: app/partials/library-app.php:956
-#: app/partials/library-app.php:967
+#: app/partials/library-app.php:955
+#: app/partials/library-app.php:966
 msgid "Add a language"
 msgstr ""
 
-#: app/partials/library-app.php:991
+#: app/partials/library-app.php:990
 msgid "Excerpt"
 msgstr ""
 
-#: app/partials/library-app.php:1005
+#: app/partials/library-app.php:1004
 msgid "Saving…"
 msgstr ""
 
-#: app/partials/library-app.php:1005
+#: app/partials/library-app.php:1004
 msgid "Save"
 msgstr ""
 
-#: app/partials/library-app.php:1009
+#: app/partials/library-app.php:1008
 msgid "Edit in the dashboard"
 msgstr ""
 
-#: app/partials/library-app.php:1064
+#: app/partials/library-app.php:1063
 msgid "Remove this person"
 msgstr ""
 
@@ -3257,7 +3257,7 @@ msgstr ""
 msgid "The last digit of the ISBN, its check digit, does not match the others: check them."
 msgstr ""
 
-#: app/js/components/checkboxes-field.js:102
+#: app/js/components/checkboxes-field.js:107
 msgid "Uncheck all"
 msgstr ""
 
@@ -3268,7 +3268,7 @@ msgid "Show %s"
 msgstr ""
 
 #. translators: %s: values left out of a filter, e.g. Novel and Essay.
-#: app/js/components/filters-sheet.js:152
+#: app/js/components/filters-sheet.js:151
 #, js-format
 msgid "All but %s"
 msgstr ""

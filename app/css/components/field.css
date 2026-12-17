@@ -74,7 +74,10 @@
 		resize: block;
 	}
 
-	/* A field of the form of a book, to add or edit: its label above it */
+	/*
+	 * A field of the form of a book, to add or edit: its label above it; a fieldset, its legend above its controls, its
+	 * description under them, as a list of inputs or a date by its parts
+	 */
 	.library-field {
 		display: grid;
 		gap: var(--app-space-xs);

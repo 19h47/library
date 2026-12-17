@@ -28,7 +28,7 @@ $title_id = "{$args['id']}-title";
 	</button>
 	<p data-list="chosen" hidden>
 		<?php foreach ( $args['filters'] as $filter => $filter_args ) : ?>
-			<button class="app-pill" type="button" data-filter="<?php echo esc_attr( $filter ); ?>" data-label="<?php echo esc_attr( $filter_args['label'] ); ?>" hidden>
+			<button class="app-pill" type="button" data-filter="<?php echo esc_attr( $filter ); ?>" hidden>
 				<span class="sr-only"><?php esc_html_e( 'Remove the filter:', 'library' ); ?></span>
 				<span data-field="chosen"></span>
 				<?php Markup::render_icon( 'close' ); ?>
