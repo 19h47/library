@@ -1,6 +1,6 @@
 import { store } from 'library-app/store';
 import { Brick } from 'library-app/brick';
-import { ABANDONED, toDays, toInterval } from 'library-app/readings';
+import { ABANDONED, readingChanges, toInterval } from 'library-app/readings';
 import { fill } from 'library-app/dom';
 import { showBusy, showErrors } from 'library-app/behaviors';
 import { today } from 'library-app/format';
@@ -8,6 +8,7 @@ import { formatReadings } from 'library-app/book-lines';
 
 /**
  * @import { EndedReading } from 'library-app/api'
+ * @import { ReadingForm } from 'library-app/readings'
  */
 
 /**
@@ -30,7 +31,7 @@ import { formatReadings } from 'library-app/book-lines';
  * @param {FormData} data The values of the form.
  * @return {EndedReading[]} The readings.
  */
-function readingsOf( data ) {
+function readingsOfForm( data ) {
 	// The values of date inputs and selects are strings.
 	const starts = /** @type {string[]} */ ( data.getAll( 'reading_start' ) );
 	const ends = /** @type {string[]} */ ( data.getAll( 'reading_end' ) );
@@ -50,14 +51,6 @@ function readingsOf( data ) {
 		};
 	} );
 }
-
-// Readings by their days, in any order, to compare: a reading of the day keeps its times once saved.
-const sortedOf = ( /** @type {EndedReading[]} */ readings ) =>
-	JSON.stringify(
-		readings
-			.map( ( reading ) => JSON.stringify( toDays( reading ) ) )
-			.sort()
-	);
 
 /**
  * The reading of the book open, as a form: whether it is read, whether it is being read and since when, which Abandon
@@ -210,21 +203,39 @@ class LibraryReadingElement extends Brick {
 			{ signal }
 		);
 
-		// Whether the form shows the reading of `book` already, such as the one it just saved: it stays as it is, its focus too.
-		const isShown = ( book ) => {
+		/**
+		 * The reading the form gives.
+		 *
+		 * @return {ReadingForm} The reading.
+		 */
+		const valuesOf = () => {
 			const data = new FormData( $form );
 
+			return {
+				read: data.has( 'read' ),
+				inProgress: data.has( 'in_progress' ),
+				// The values of date inputs and selects are strings.
+				started: /** @type {string} */ ( data.get( 'started' ) ?? '' ),
+				readings: readingsOfForm( data ),
+				printedDate: /** @type {string} */ (
+					data.get( 'printed_date' )
+				),
+				notes: $notes.value,
+				photo: $cover.files[ 0 ] ?? null,
+				photoRemoved: data.has( 'cover_removed' ),
+				status: /** @type {string} */ ( data.get( 'status' ) ),
+			};
+		};
+
+		// Whether the form shows the reading of `book` already, such as the one it just saved: it stays as it is, its focus too.
+		const isShown = ( book ) => {
+			const values = valuesOf();
+
 			return (
-				data.has( 'read' ) === book.read &&
-				data.has( 'in_progress' ) === book.in_progress &&
-				( ! book.in_progress ||
-					data.get( 'started' ) === book.started.slice( 0, 10 ) ) &&
-				sortedOf( readingsOf( data ) ) === sortedOf( book.readings ) &&
-				data.get( 'status' ) === book.status &&
-				data.get( 'printed_date' ) === book.printed_date &&
-				data.get( 'notes' ) === book.notes &&
-				! $cover.files.length &&
-				! data.has( 'cover_removed' )
+				! Object.keys( readingChanges( book, values ) ).length &&
+				values.status === book.status &&
+				! values.photo &&
+				! values.photoRemoved
 			);
 		};
 
@@ -246,25 +257,8 @@ class LibraryReadingElement extends Brick {
 		$form.addEventListener(
 			'submit',
 			( event ) => {
-				const data = new FormData( $form );
-
 				event.preventDefault();
-				store.saveReading( {
-					read: data.has( 'read' ),
-					inProgress: data.has( 'in_progress' ),
-					// The values of date inputs and selects are strings.
-					started: /** @type {string} */ (
-						data.get( 'started' ) ?? ''
-					),
-					readings: readingsOf( data ),
-					printedDate: /** @type {string} */ (
-						data.get( 'printed_date' )
-					),
-					notes: $notes.value,
-					photo: $cover.files[ 0 ] ?? null,
-					photoRemoved: data.has( 'cover_removed' ),
-					status: /** @type {string} */ ( data.get( 'status' ) ),
-				} );
+				store.saveReading( valuesOf() );
 			},
 			{ signal }
 		);

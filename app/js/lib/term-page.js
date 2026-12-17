@@ -69,11 +69,14 @@ export class TermPage extends Brick {
 				( state ) => state[ key ],
 				( page ) => {
 					fill( this, {
-						status: formatListStatus( page ),
+						status: formatListStatus( {
+							...page,
+							total: page.books.length,
+						} ),
 						name: page.name,
 						summary: page.name
 							? join( [
-									formatBooks( page.total ),
+									formatBooks( page.books.length ),
 									formatRead( page.read ),
 									page.bookPages &&
 										formatPages( page.bookPages ),
@@ -138,7 +141,7 @@ export class TermPage extends Brick {
 								fillAuthors(
 									$authors,
 									authors,
-									store.get()[ key ].total
+									store.get()[ key ].books.length
 								)
 						),
 				  ]

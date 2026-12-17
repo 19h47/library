@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Library 10.13.5\n"
+"Project-Id-Version: Library 10.13.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T16:16:55+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:27:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: library\n"
@@ -719,7 +719,7 @@ msgstr ""
 
 #. translators: %s: label of a field that must be filled in, e.g. Title.
 #: app/components/field.php:36
-#: app/js/bricks/library-api.js:91
+#: app/js/bricks/library-api.js:92
 #, php-format,js-format
 msgctxt "one field"
 msgid "%s (required)"
@@ -814,7 +814,7 @@ msgstr ""
 
 #: app/partials/library-app.php:168
 #: app/partials/library-app.php:245
-#: app/js/bricks/library-api.js:273
+#: app/js/bricks/library-api.js:274
 #: app/js/bricks/library-book.js:40
 #: app/js/bricks/library-recap.js:262
 #: app/js/components/filters-sheet.js:82
@@ -870,7 +870,7 @@ msgid "Before"
 msgstr ""
 
 #: app/partials/library-app.php:304
-#: app/js/bricks/library-calendar.js:343
+#: app/js/bricks/library-calendar.js:318
 msgid "Up"
 msgstr ""
 
@@ -3018,30 +3018,30 @@ msgstr ""
 msgid "The reading could not be saved."
 msgstr ""
 
-#: app/js/bricks/library-api.js:58
+#: app/js/bricks/library-api.js:59
 msgid "required"
 msgstr ""
 
-#: app/js/bricks/library-api.js:71
+#: app/js/bricks/library-api.js:72
 msgid "read only"
 msgstr ""
 
-#: app/js/bricks/library-api.js:263
+#: app/js/bricks/library-api.js:264
 msgid "No answer"
 msgstr ""
 
 #. translators: %s: number of items of a collection the API gives.
-#: app/js/bricks/library-api.js:266
+#: app/js/bricks/library-api.js:267
 #, js-format
 msgid "%s items"
 msgstr ""
 
-#: app/js/bricks/library-calendar.js:105
+#: app/js/bricks/library-calendar.js:95
 msgid "Finished that day"
 msgstr ""
 
 #. translators: %s: the month or the year Up leads to, such as March 2025 or 2025.
-#: app/js/bricks/library-calendar.js:340
+#: app/js/bricks/library-calendar.js:315
 #, js-format
 msgid "Up to %s"
 msgstr ""
@@ -3278,7 +3278,7 @@ msgid "The request failed: try again later."
 msgstr ""
 
 #: app/js/lib/behaviors.js:45
-#: app/js/lib/store.js:1206
+#: app/js/lib/store.js:1152
 msgid "No book found."
 msgstr ""
 
@@ -3343,14 +3343,14 @@ msgid_plural "%s other authors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/js/lib/store.js:909
+#: app/js/lib/store.js:906
 msgid "Reading undone."
 msgstr ""
 
-#: app/js/lib/store.js:922
+#: app/js/lib/store.js:919
 msgid "Reading saved."
 msgstr ""
 
-#: app/js/lib/store.js:923
+#: app/js/lib/store.js:920
 msgid "Undo"
 msgstr ""

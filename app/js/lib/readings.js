@@ -16,8 +16,23 @@
  * @property {string}      status Where it is for them, empty on none of their shelves.
  */
 
+/**
+ * The reading of a book as its form gives it.
+ *
+ * @typedef {Object} ReadingForm
+ * @property {boolean}        read         Whether the book is read.
+ * @property {boolean}        inProgress   Whether it is being read.
+ * @property {string}         started      The day its reading in progress started, or empty.
+ * @property {EndedReading[]} readings     Its readings ended, by their days, each with its rating.
+ * @property {string}         printedDate  When the copy of the reader was printed, or empty.
+ * @property {string}         notes        Their notes, as typed.
+ * @property {File|null}      photo        The photo of their copy picked, uploaded first, if any.
+ * @property {boolean}        photoRemoved Whether the photo of their copy is removed.
+ * @property {string}         status       Where it is for the reader, empty on none of their shelves.
+ */
+
 // The end of a reading in progress, which has none yet, as an interval of ISO 8601-2 left open: 2026-11-08/..
-export const IN_PROGRESS = '..';
+const IN_PROGRESS = '..';
 // How a reading ended, abandoned, in the choice of its rating on its row of a form, rather than a rating.
 export const ABANDONED = 'abandoned';
 
@@ -124,6 +139,39 @@ export const sortedOf = ( readings ) =>
 	JSON.stringify(
 		readings.map( ( reading ) => JSON.stringify( reading ) ).sort()
 	);
+
+/**
+ * What the form of the reading of `book` changes in the copy of the reader, as the route of its shelf takes it: only what
+ * differs, so a value the form cannot show stays as it is; nothing when it shows the book as it is. The photo picked,
+ * uploaded first, and where the book is apart.
+ *
+ * @param {Book}        book The book.
+ * @param {ReadingForm} form Its reading, as the form gives it.
+ * @return {ShelfValues} What changes.
+ */
+export function readingChanges(
+	book,
+	{ read, inProgress, started, readings, printedDate, notes, photoRemoved }
+) {
+	const ended = readings.map( toApiReading );
+	const given = inProgress
+		? [ ...ended, toApiReadingInProgress( started ) ]
+		: ended;
+
+	return {
+		...( read !== book.read && { read } ),
+		...( inProgress !== book.in_progress && { in_progress: inProgress } ),
+		// By their days, as the form gives them, in any order.
+		...( sortedOf( given ) !== sortedOf( readingsOf( book ) ) && {
+			readings: given,
+		} ),
+		...( printedDate !== book.printed_date && {
+			printed_date: printedDate,
+		} ),
+		...( notes !== book.notes && { notes } ),
+		...( photoRemoved && book.copy_cover && { cover: 0 } ),
+	};
+}
 
 /**
  * The reading of `book`, to put it back as it was: whether it is read and being read, its readings by their days, as the

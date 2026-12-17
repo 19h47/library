@@ -5,7 +5,7 @@ Donate link: https://www.19h47.fr
 Tags: books, library, custom post type, taxonomy, isbn, authors, publishers, languages, reading
 Requires at least: 7.1
 Tested up to: 7.1
-Stable tag: 10.13.5
+Stable tag: 10.13.6
 Requires PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -140,6 +140,10 @@ A field that counts ends in `_count`, such as `read_count` or `book_count`, a fi
 The REST API answers in the language the `Accept-Language` header of the request prefers, among English and the languages the plugin is translated into, French: its descriptions, its schemas, its messages and what the plugin writes, such as the titles of the achievements, but not what the library holds, such as the names of the forms. It says it in `Content-Language`. Without the header, or with none of these languages, it answers in the language of the site, as it does a request that writes, `POST`, `PUT`, `PATCH` or `DELETE`, so that what it saves, such as the name of a cover, does not depend on who sends it; `_locale=user`, which the reading app sends, in the language of the logged-in user.
 
 == Changelog ==
+
+= 10.13.6 =
+* Fixed: reading app: an idea of the week loaded again no longer comes back after the next one asked for meanwhile.
+* Code only: reading app: each request of a resource cancels the one running, the idea, the achievements and the stats too; the reference of the API and the names the form of a book suggests load as the other resources do; what the form of a reading changes is worked out once, for the form and for the store; the books of a page and the volumes of a series count their items rather than keeping a total; the calendar counts its days with the helpers of its state; the book open loads again with the books of the page.
 
 = 10.13.5 =
 * Fixed: REST API: a meta of a book sent with a value that is none, such as an edition date 2024-13 or -3 pages, is refused, 400 `library_invalid_meta`, rather than clearing the one saved; a value sent empty still clears it.

@@ -97,7 +97,7 @@ export function fillPills( $list, $links, pill = 'app-pill' ) {
  * @param {Element} $field The field.
  * @param {Term[]}  people The people.
  */
-export function linkPeople( $field, people ) {
+function linkPeople( $field, people ) {
 	const $links = people.map( ( person ) =>
 		pageLink( 'person', person.id, person.name )
 	);

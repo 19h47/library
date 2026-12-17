@@ -9,18 +9,24 @@
  */
 
 /**
- * A list loaded by pages: its items so far, and where it stands.
+ * A list loaded by pages, its items all known at once, as the books of a page or the volumes of a series: its items so
+ * far, and where it stands; how many it has in all is how many it holds.
  *
  * @template [T=number]
- * @typedef {Object} Pages
+ * @typedef {Object} List
  * @property {T[]}     items    Its items so far, such as the IDs of its books.
- * @property {number}  total    How many it has in all.
  * @property {number}  page     The last page loaded, 0 for none.
- * @property {number}  pages    How many pages it has.
  * @property {boolean} loading  Whether it is loading.
  * @property {boolean} renewing Whether it loads again from its start, its items shown until then.
  * @property {boolean} loaded   Whether it was loaded, or could not be.
  * @property {string}  error    Why it could not be loaded, or empty.
+ */
+
+/**
+ * A list loaded by pages from the API, which says how many items and pages it has in all.
+ *
+ * @template [T=number]
+ * @typedef {List<T> & {total: number, pages: number}} Pages
  */
 
 /**
@@ -35,7 +41,7 @@
 /**
  * The volumes of the series of the book open.
  *
- * @typedef {Pages & {name: string}} Volumes
+ * @typedef {List & {name: string}} Volumes
  */
 
 /**
@@ -68,9 +74,9 @@
  * @property {CatalogBook|null}                                         book   The book found, else none.
  */
 
-/** @typedef {Pages & PersonData & {id: number}} PersonPage The page of the person open. */
-/** @typedef {Pages & SeriesData & {id: number}} SeriesPage The page of the series open. */
-/** @typedef {Pages & PublisherData & {id: number}} PublisherPage The page of the collection open. */
+/** @typedef {List & PersonData & {id: number}} PersonPage The page of the person open. */
+/** @typedef {List & SeriesData & {id: number}} SeriesPage The page of the series open. */
+/** @typedef {List & PublisherData & {id: number}} PublisherPage The page of the collection open. */
 
 /**
  * The reference of the API: its routes, and the requests tried from it, by endpoint.
@@ -83,27 +89,37 @@
 /**
  * The names the form of a book suggests, and whether they are loading or loaded.
  *
- * @typedef {Suggestions & Omit<Loading, 'error'>} Terms
+ * @typedef {Suggestions & Loading} Terms
  */
 
 /**
- * A list loaded by pages: its items so far, and where it stands; `renewing` when it loads again from its start, its items shown until then.
+ * A list loaded by pages, its items all known at once: its items so far, and where it stands; `renewing` when it loads
+ * again from its start, its items shown until then.
+ *
+ * @template T
+ * @param {T[]} [items] Its items so far.
+ * @return {List<T>} The list.
+ */
+export function list( items = [] ) {
+	return {
+		items,
+		page: 0,
+		loading: false,
+		renewing: false,
+		loaded: false,
+		error: '',
+	};
+}
+
+/**
+ * A list loaded by pages from the API, with how many items and pages it has in all: see list().
  *
  * @template T
  * @param {T[]} [items] Its items so far.
  * @return {Pages<T>} The list.
  */
 export function pages( items = [] ) {
-	return {
-		items,
-		total: 0,
-		page: 0,
-		pages: 0,
-		loading: false,
-		renewing: false,
-		loaded: false,
-		error: '',
-	};
+	return { ...list( items ), total: 0, pages: 0 };
 }
 
 /**
@@ -253,6 +269,22 @@ export function calendarOf( id ) {
 }
 
 /**
+ * The day of its year of a day of `month`, from 0 for January 1st.
+ *
+ * @param {number} year  The year.
+ * @param {number} month The month, from 0.
+ * @param {number} day   The day of the month, from 1.
+ * @return {number} The day of the year.
+ */
+export function dayOfYear( year, month, day ) {
+	const dayLength = 24 * 60 * 60 * 1000;
+
+	return (
+		( Date.UTC( year, month, day ) - Date.UTC( year, 0, 1 ) ) / dayLength
+	);
+}
+
+/**
  * The days of the year the calendar shows, from 0 for January 1st: from the first one, then up to the next one, out of
  * them, of the year, the month or the day shown.
  *
@@ -260,13 +292,14 @@ export function calendarOf( id ) {
  * @return {[number, number]} Its first day, and the one after its last.
  */
 export function calendarDays( { scale, year, month, day, levels } ) {
-	const dayOf = ( /** @type {number} */ m, /** @type {number} */ d ) =>
-		( Date.UTC( year, m, d ) - Date.UTC( year, 0, 1 ) ) / 86400000;
 	/** @type {Object<CalendarScale, [number, number]>} */
 	const days = {
 		year: [ 0, levels.length ],
-		month: [ dayOf( month, 1 ), dayOf( month + 1, 1 ) ],
-		day: [ dayOf( month, day ), dayOf( month, day + 1 ) ],
+		month: [ dayOfYear( year, month, 1 ), dayOfYear( year, month + 1, 1 ) ],
+		day: [
+			dayOfYear( year, month, day ),
+			dayOfYear( year, month, day + 1 ),
+		],
 	};
 
 	return days[ scale ];
@@ -367,7 +400,7 @@ export function calendar(
  * @return {Volumes} Its volumes.
  */
 export function volumes( name = '' ) {
-	return { ...pages(), name };
+	return { ...list(), name };
 }
 
 /**
@@ -411,6 +444,7 @@ export function terms() {
 		series: [],
 		loading: false,
 		loaded: false,
+		error: '',
 	};
 }
 
@@ -448,7 +482,7 @@ const PAGE_STATES = {
  */
 export function page( view, id = 0 ) {
 	return {
-		...pages(),
+		...list(),
 		id,
 		name: '',
 		description: '',
