@@ -197,4 +197,82 @@ test.describe( 'BnF', () => {
 			)
 		).toBeVisible();
 	} );
+
+	test( 'an ISBN the search had not found shows its book once refused', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const book = await addBook( requestUtils, {
+			title: 'Added meanwhile',
+			meta: { isbn: '9782070360246' },
+		} );
+
+		// The search of the ISBN finds nothing, as before the book was added; the catalogue has none.
+		await page
+			.context()
+			.route( /isbn(:|%3A)/, ( route ) => route.fulfill( { json: [] } ) );
+		await page.context().route( ROUTE, ( route ) =>
+			route.fulfill( {
+				status: 404,
+				json: { code: 'library_not_in_bnf', message: '', data: {} },
+			} )
+		);
+		await openApp( page );
+		await page.getByRole( 'button', { name: 'Add New Book' } ).click();
+
+		const form = page.locator( 'library-edit' );
+
+		await form.locator( '[name="title"]' ).fill( 'Typed again' );
+		await form.locator( '[name="isbn"]' ).fill( '978-2-07-036024-6' );
+		await form.locator( '[name="form"]' ).selectOption( { index: 1 } );
+		await form.getByRole( 'button', { name: 'Save' } ).click();
+
+		await expect(
+			form.getByRole( 'link', { name: 'Added meanwhile' } )
+		).toHaveAttribute( 'href', new RegExp( `book=${ book.id }` ) );
+	} );
+
+	test( 'the searches of an ISBN typed before leave the form to the one typed last', async ( {
+		page,
+	} ) => {
+		// The search of the ISBN typed first answers after the one typed last; the catalogue has its book alone.
+		await page
+			.context()
+			.route( /isbn(:|%3A)9782266089753/, async ( route ) => {
+				await new Promise( ( resolve ) => setTimeout( resolve, 1000 ) );
+				await route.fulfill( { json: [] } );
+			} );
+		await page.context().route( ROUTE, ( route ) =>
+			route.request().url().includes( '9782266089753' )
+				? route.fulfill( { json: BOOK } )
+				: route.fulfill( {
+						status: 404,
+						json: {
+							code: 'library_not_in_bnf',
+							message: '',
+							data: {},
+						},
+				  } )
+		);
+		await openApp( page );
+		await page.getByRole( 'button', { name: 'Add New Book' } ).click();
+
+		const form = page.locator( 'library-edit' );
+		const isbn = form.locator( '[name="isbn"]' );
+
+		await isbn.fill( '978-2-266-08975-3' );
+		await isbn.press( 'Tab' );
+		await isbn.fill( '978-2-84538-965-6' );
+		await isbn.press( 'Tab' );
+
+		await expect(
+			form.getByText(
+				'The catalogue of the BnF has no book of this ISBN.'
+			)
+		).toBeVisible();
+		// What is checked is that nothing happens once the search typed first answers.
+		// eslint-disable-next-line playwright/no-wait-for-timeout
+		await page.waitForTimeout( 1500 );
+		await expect( form.locator( '[name="title"]' ) ).toHaveValue( '' );
+	} );
 } );

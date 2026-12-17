@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T15:15:58+00:00\n"
+"POT-Creation-Date: 2026-12-17T15:45:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: library\n"
@@ -3018,7 +3018,7 @@ msgstr ""
 msgid "Could not rename the update folder."
 msgstr ""
 
-#: admin/js/library-admin-read.js:77
+#: admin/js/library-admin-read.js:72
 msgid "The reading could not be saved."
 msgstr ""
 
@@ -3277,12 +3277,12 @@ msgstr ""
 msgid "All but %s"
 msgstr ""
 
-#: app/js/lib/api.js:502
-msgid "The books could not be loaded."
+#: app/js/lib/api.js:504
+msgid "The request failed: try again later."
 msgstr ""
 
 #: app/js/lib/behaviors.js:45
-#: app/js/lib/store.js:1184
+#: app/js/lib/store.js:1206
 msgid "No book found."
 msgstr ""
 
@@ -3347,14 +3347,14 @@ msgid_plural "%s other authors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/js/lib/store.js:887
+#: app/js/lib/store.js:909
 msgid "Reading undone."
 msgstr ""
 
-#: app/js/lib/store.js:900
+#: app/js/lib/store.js:922
 msgid "Reading saved."
 msgstr ""
 
-#: app/js/lib/store.js:901
+#: app/js/lib/store.js:923
 msgid "Undo"
 msgstr ""

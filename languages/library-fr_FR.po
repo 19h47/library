@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T15:15:32+00:00\n"
+"POT-Creation-Date: 2026-12-17T15:45:56+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3232,7 +3232,7 @@ msgstr "%s figure déjà parmi les langues."
 msgid "Could not rename the update folder."
 msgstr "Impossible de renommer le dossier de mise à jour."
 
-#: admin/js/library-admin-read.js:77
+#: admin/js/library-admin-read.js:72
 msgid "The reading could not be saved."
 msgstr "La lecture n’a pas pu être enregistrée."
 
@@ -3473,11 +3473,11 @@ msgstr "Afficher %s"
 msgid "All but %s"
 msgstr "Sauf %s"
 
-#: app/js/lib/api.js:502
-msgid "The books could not be loaded."
-msgstr "Les livres n’ont pas pu être chargés."
+#: app/js/lib/api.js:504
+msgid "The request failed: try again later."
+msgstr "La requête a échoué : réessayez plus tard."
 
-#: app/js/lib/behaviors.js:45 app/js/lib/store.js:1184
+#: app/js/lib/behaviors.js:45 app/js/lib/store.js:1206
 msgid "No book found."
 msgstr "Aucun livre trouvé."
 
@@ -3534,17 +3534,20 @@ msgid_plural "%s other authors"
 msgstr[0] "%s autre autrice ou auteur"
 msgstr[1] "%s autres autrices et auteurs"
 
-#: app/js/lib/store.js:887
+#: app/js/lib/store.js:909
 msgid "Reading undone."
 msgstr "Lecture annulée."
 
-#: app/js/lib/store.js:900
+#: app/js/lib/store.js:922
 msgid "Reading saved."
 msgstr "Lecture enregistrée."
 
-#: app/js/lib/store.js:901
+#: app/js/lib/store.js:923
 msgid "Undo"
 msgstr "Annuler"
+
+#~ msgid "The books could not be loaded."
+#~ msgstr "Les livres n’ont pas pu être chargés."
 
 #~ msgid "This ISBN does not exist: check its digits."
 #~ msgstr "Cet ISBN n’existe pas : vérifiez ses chiffres."
