@@ -82,6 +82,9 @@ test.describe( 'Wishes', () => {
 		await expect( books.locator( `[data-id="${ wish.id }"]` ) ).toHaveCount(
 			0
 		);
+		await expect( person.locator( 'library-count' ) ).toHaveText(
+			'3 books'
+		);
 		await expect(
 			person.locator( '[data-field="summary"]' )
 		).toContainText( '3 books' );

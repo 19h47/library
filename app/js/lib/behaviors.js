@@ -6,9 +6,13 @@
  */
 
 import { __ } from 'library-app/app';
+import { PAGE_VIEWS } from 'library-app/api';
 import { store } from 'library-app/store';
 import { formatBooks, formatReadings } from 'library-app/format';
 import { fillBook, renderBook } from 'library-app/render';
+import { calendarReadingCount } from 'library-app/parts';
+
+/** @import { State } from 'library-app/store' */
 
 /**
  * What the list `name` counts, as format.js says it: the readings of the diary and of the calendar, the books of the others.
@@ -22,15 +26,41 @@ export function formatOfList( name ) {
 		: formatBooks;
 }
 
+// How many a list has when it is not its total from the API: the readings of the year, the month or the day the calendar
+// shows, and the books of the page of a person, a series or a collection, whose IDs all come at once.
+/** @type {Object<string, ( state: State ) => number>} */
+const TOTALS = {
+	calendar: ( state ) => calendarReadingCount( state.calendar ),
+	...Object.fromEntries(
+		PAGE_VIEWS.map( ( view ) => [
+			view,
+			( /** @type {State} */ state ) => state[ view ].books.length,
+		] )
+	),
+};
+
 /**
- * How many books a list has, as `format` says it, once it is loaded; that it is loading until then.
+ * How many the list `name` has in all, its books or its readings.
  *
- * @param {{loaded: boolean, total: number}} list     The list.
- * @param {( books: number ) => string}      [format] What it says of its books, their number unless another one.
+ * @param {State}  state The state of the store.
+ * @param {string} name  The list, as the store names it, such as search, diary or series.
+ * @return {number} How many it has.
+ */
+export function totalOf( state, name ) {
+	return TOTALS[ name ]?.( state ) ?? state[ name ].total;
+}
+
+/**
+ * How many the list `name` has, as formatOfList() says it, once it is loaded; that it is loading until then.
+ *
+ * @param {State}  state The state of the store.
+ * @param {string} name  The list, as the store names it, such as search, diary or series.
  * @return {string} What it says.
  */
-export function formatTotal( list, format = formatBooks ) {
-	return list.loaded ? format( list.total ) : __( 'Loading…', 'library' );
+export function formatTotal( state, name ) {
+	return state[ name ].loaded
+		? formatOfList( name )( totalOf( state, name ) )
+		: __( 'Loading…', 'library' );
 }
 
 /**
