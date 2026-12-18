@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-18T17:26:17+00:00\n"
+"POT-Creation-Date: 2026-12-18T18:15:58+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -148,7 +148,7 @@ msgstr "Notes"
 msgid "Reading pile"
 msgstr "Pile à lire"
 
-#: admin/class-dashboard.php:138 includes/class-taxonomies.php:590
+#: admin/class-dashboard.php:138 includes/class-taxonomies.php:615
 msgctxt "library forms general name"
 msgid "Forms"
 msgstr "Formes"
@@ -900,7 +900,7 @@ msgstr "Collections"
 msgid "A year of reading"
 msgstr "Une année de lecture"
 
-#: app/partials/library-app.php:507 includes/class-taxonomies.php:630
+#: app/partials/library-app.php:507 includes/class-taxonomies.php:655
 msgid "Books read"
 msgstr "Livres lus"
 
@@ -1069,20 +1069,20 @@ msgid_plural "%s collections finished"
 msgstr[0] "%s collection terminée"
 msgstr[1] "%s collections terminées"
 
-#: includes/class-achievements.php:572
+#: includes/class-achievements.php:576
 msgid "Complete author"
 msgstr "Œuvre complète"
 
-#: includes/class-achievements.php:573
+#: includes/class-achievements.php:577
 msgid "Series finished"
 msgstr "Série terminée"
 
-#: includes/class-achievements.php:574
+#: includes/class-achievements.php:578
 msgid "Collection finished"
 msgstr "Collection terminée"
 
 #. translators: 1: number of books left, 2: title of a book left.
-#: includes/class-achievements.php:606
+#: includes/class-achievements.php:610
 #, php-format
 msgid "%1$s book left: %2$s"
 msgid_plural "%1$s books left, such as %2$s"
@@ -1090,13 +1090,13 @@ msgstr[0] "%1$s livre restant : %2$s"
 msgstr[1] "%1$s livres restants, dont %2$s"
 
 #. translators: 1: number of books read, 2: number of books.
-#: includes/class-achievements.php:675
+#: includes/class-achievements.php:679
 #, php-format
 msgid "%1$s read of %2$s"
 msgstr "%1$s lus sur %2$s"
 
 #. translators: %s: number of collections read by half or more.
-#: includes/class-achievements.php:684
+#: includes/class-achievements.php:688
 #, php-format
 msgid "%s collection read by half or more"
 msgid_plural "%s collections read by half or more"
@@ -1104,39 +1104,39 @@ msgstr[0] "%s collection lue à moitié ou plus"
 msgstr[1] "%s collections lues à moitié ou plus"
 
 #. translators: %s: number of books read.
-#: includes/class-achievements.php:697 includes/class-achievements.php:1060
+#: includes/class-achievements.php:701 includes/class-achievements.php:1064
 #, php-format
 msgid "%s books read"
 msgstr "%s livres lus"
 
 #. translators: %s: number of pages read.
-#: includes/class-achievements.php:734
+#: includes/class-achievements.php:738
 #, php-format
 msgid "%s pages read"
 msgstr "%s pages lues"
 
-#: includes/class-achievements.php:781
+#: includes/class-achievements.php:785
 msgid "Record year"
 msgstr "Année record"
 
-#: includes/class-achievements.php:787
+#: includes/class-achievements.php:791
 msgid "Record month"
 msgstr "Mois record"
 
 #. translators: %s: number of months.
-#: includes/class-achievements.php:858
+#: includes/class-achievements.php:862
 #, php-format
 msgid "%s months in a row"
 msgstr "%s mois d’affilée"
 
 #. translators: 1: first month, 2: last month, e.g. "January 2024 to June 2025".
-#: includes/class-achievements.php:862
+#: includes/class-achievements.php:866
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "De %1$s à %2$s"
 
 #. translators: %s: most times a book was read again.
-#: includes/class-achievements.php:903
+#: includes/class-achievements.php:907
 #, php-format
 msgid "Read again %s time"
 msgid_plural "Read again %s times"
@@ -1144,74 +1144,74 @@ msgstr[0] "Relu %s fois"
 msgstr[1] "Relu %s fois"
 
 #. translators: %s: year of the first reading of the book.
-#: includes/class-achievements.php:906
+#: includes/class-achievements.php:910
 #, php-format
 msgid "First read in %s"
 msgstr "Lu pour la première fois en %s"
 
 #. translators: 1: what the books did, e.g. "Read on 29 February", 2: number of books, e.g. "3 books".
-#: includes/class-achievements.php:938
+#: includes/class-achievements.php:942
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-#: includes/class-achievements.php:969
+#: includes/class-achievements.php:973
 msgid "Hot off the press"
 msgstr "À chaud"
 
-#: includes/class-achievements.php:969
+#: includes/class-achievements.php:973
 msgid "Read the year it came out"
 msgstr "Lu l’année de sa parution"
 
-#: includes/class-achievements.php:970
+#: includes/class-achievements.php:974
 msgid "Centenarian"
 msgstr "Centenaire"
 
-#: includes/class-achievements.php:970
+#: includes/class-achievements.php:974
 msgid "Read a century or more after it first came out"
 msgstr "Lu un siècle ou plus après sa première parution"
 
-#: includes/class-achievements.php:971
+#: includes/class-achievements.php:975
 msgid "Archaeologist"
 msgstr "Archéologue"
 
-#: includes/class-achievements.php:971
+#: includes/class-achievements.php:975
 msgid "Read while the oldest book of the pile"
 msgstr "Lu alors qu’il était le plus ancien de la pile"
 
-#: includes/class-achievements.php:1028
+#: includes/class-achievements.php:1032
 msgid "Tour of the 20th century"
 msgstr "Tour du XXe siècle"
 
 #. translators: %s: number of decades of the 20th century with a book read.
-#: includes/class-achievements.php:1030
+#: includes/class-achievements.php:1034
 #, php-format
 msgid "%s decades of 10"
 msgstr "%s décennies sur 10"
 
 #. translators: 1: number of books read, 2: books read of a form, in the plural, such as “novels read”.
-#: includes/class-achievements.php:1058
+#: includes/class-achievements.php:1062
 #, php-format
 msgctxt "books read of a form"
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
-#: includes/class-achievements.php:1111
+#: includes/class-achievements.php:1115
 msgid "Jack of all trades"
 msgstr "Touche-à-tout"
 
 #. translators: %s: number of forms, such as novel or comic.
-#: includes/class-achievements.php:1114
+#: includes/class-achievements.php:1118
 #, php-format
 msgid "%s forms in a month"
 msgstr "%s formes en un mois"
 
-#: includes/class-achievements.php:1141
+#: includes/class-achievements.php:1145
 msgid "Tour of the library"
 msgstr "Tour de la bibliothèque"
 
 #. translators: %s: number of forms, such as novel or comic.
-#: includes/class-achievements.php:1150
+#: includes/class-achievements.php:1154
 #, php-format
 msgid "%s form read"
 msgid_plural "%s forms read"
@@ -1219,17 +1219,17 @@ msgstr[0] "%s forme lue"
 msgstr[1] "%s formes lues"
 
 #. translators: %s: forms left to read, such as "Poetry, Drama".
-#: includes/class-achievements.php:1162
+#: includes/class-achievements.php:1166
 #, php-format
 msgid "Still to read: %s"
 msgstr "Encore à lire : %s"
 
-#: includes/class-achievements.php:1198
+#: includes/class-achievements.php:1202
 msgid "Faithful to a translator"
 msgstr "Fidèle à une traductrice ou un traducteur"
 
 #. translators: %s: number of translators with many books read.
-#: includes/class-achievements.php:1208
+#: includes/class-achievements.php:1212
 #, php-format
 msgid "Faithful to %s translator"
 msgid_plural "Faithful to %s translators"
@@ -1237,264 +1237,264 @@ msgstr[0] "Fidèle à %s traductrice ou traducteur"
 msgstr[1] "Fidèle à %s traductrices et traducteurs"
 
 #. translators: %s: number of original languages read.
-#: includes/class-achievements.php:1237 includes/class-achievements.php:1257
+#: includes/class-achievements.php:1241 includes/class-achievements.php:1261
 #, php-format
 msgid "%s original languages"
 msgstr "%s langues d’origine"
 
 #. translators: %s: number of original languages read.
-#: includes/class-achievements.php:1259
+#: includes/class-achievements.php:1263
 #, php-format
 msgid "%s language read"
 msgid_plural "%s languages read"
 msgstr[0] "%s langue lue"
 msgstr[1] "%s langues lues"
 
-#: includes/class-achievements.php:1280
+#: includes/class-achievements.php:1284
 msgid "In the original"
 msgstr "En VO"
 
-#: includes/class-achievements.php:1281
+#: includes/class-achievements.php:1285
 msgid "Read in its original language"
 msgstr "Lu dans sa langue d’origine"
 
-#: includes/class-achievements.php:1290
+#: includes/class-achievements.php:1294
 msgid "Polyglot of the month"
 msgstr "Polyglotte du mois"
 
 #. translators: %s: number of original languages.
-#: includes/class-achievements.php:1293
+#: includes/class-achievements.php:1297
 #, php-format
 msgid "%s original languages in a month"
 msgstr "%s langues d’origine dans le même mois"
 
-#: includes/class-achievements.php:1304
+#: includes/class-achievements.php:1308
 msgid "Rosetta Stone"
 msgstr "Pierre de Rosette"
 
 #. translators: %s: number of original languages.
-#: includes/class-achievements.php:1307
+#: includes/class-achievements.php:1311
 #, php-format
 msgid "%s original languages in a week"
 msgstr "%s langues d’origine dans la même semaine"
 
-#: includes/class-achievements.php:1343
+#: includes/class-achievements.php:1347
 msgid "Go-between"
 msgstr "Passeuse ou passeur"
 
 #. translators: %s: original languages, e.g. "Japanese, English".
-#: includes/class-achievements.php:1346
+#: includes/class-achievements.php:1350
 #, php-format
 msgid "Translated from %s"
 msgstr "Traduit de : %s"
 
-#: includes/class-achievements.php:1409
+#: includes/class-achievements.php:1413
 msgid "Error 404"
 msgstr "Erreur 404"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1411
+#: includes/class-achievements.php:1415
 #, php-format
 msgid "Page not found: a book of %s pages"
 msgstr "Page introuvable : un livre de %s pages"
 
-#: includes/class-achievements.php:1416
+#: includes/class-achievements.php:1420
 msgid "Fahrenheit 451"
 msgstr "Fahrenheit 451"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1418
+#: includes/class-achievements.php:1422
 #, php-format
 msgid "A book of %s pages, the temperature at which paper burns"
 msgstr "Un livre de %s pages, la température à laquelle le papier brûle"
 
-#: includes/class-achievements.php:1421
+#: includes/class-achievements.php:1425
 msgid "The Ultimate Question"
 msgstr "La Grande Question"
 
-#: includes/class-achievements.php:1421
+#: includes/class-achievements.php:1425
 msgid "A book of 42 pages, or the 42nd read of a year"
 msgstr "Un livre de 42 pages, ou la 42ᵉ lecture d’une année"
 
-#: includes/class-achievements.php:1447
+#: includes/class-achievements.php:1451
 msgid "The splits"
 msgstr "Grand écart"
 
 #. translators: 1: number of pages of a short book, 2: number of pages of a long one.
-#: includes/class-achievements.php:1451
+#: includes/class-achievements.php:1455
 #, php-format
 msgid "Under %1$s and over %2$s pages in the same month"
 msgstr "Moins de %1$s et plus de %2$s pages dans le même mois"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1492
+#: includes/class-achievements.php:1496
 #, php-format
 msgid "%s pages read within a year"
 msgstr "%s pages lues en un an"
 
-#: includes/class-achievements.php:1494
+#: includes/class-achievements.php:1498
 msgid "Everest"
 msgstr "Everest"
 
-#: includes/class-achievements.php:1514
+#: includes/class-achievements.php:1518
 msgid "Time machine"
 msgstr "Machine à remonter le temps"
 
 #. translators: %s: number of centuries.
-#: includes/class-achievements.php:1517
+#: includes/class-achievements.php:1521
 #, php-format
 msgid "Works from %s centuries in the same month"
 msgstr "Des œuvres de %s siècles dans le même mois"
 
-#: includes/class-achievements.php:1553
+#: includes/class-achievements.php:1557
 msgid "Twins"
 msgstr "Jumeaux"
 
 #. translators: 1: title of the other book, 2: year both first came out.
-#: includes/class-achievements.php:1557
+#: includes/class-achievements.php:1561
 #, php-format
 msgid "Read the same day as %1$s, both came out in %2$s"
 msgstr "Lu le même jour que %1$s, parus tous deux en %2$s"
 
 #. translators: %s: number of books to read.
-#: includes/class-achievements.php:1583
+#: includes/class-achievements.php:1587
 msgid "Tsundoku"
 msgstr "Tsundoku"
 
 #. translators: %s: number of books to read.
-#: includes/class-achievements.php:1583
+#: includes/class-achievements.php:1587
 #, php-format
 msgid "%s books waiting to be read"
 msgstr "%s livres qui attendent d’être lus"
 
-#: includes/class-achievements.php:1588
+#: includes/class-achievements.php:1592
 msgid "Leap day"
 msgstr "29 février"
 
-#: includes/class-achievements.php:1588
+#: includes/class-achievements.php:1592
 msgid "Read on 29 February"
 msgstr "Lu un 29 février"
 
-#: includes/class-achievements.php:1589
+#: includes/class-achievements.php:1593
 msgid "Pi day"
 msgstr "Jour de π"
 
-#: includes/class-achievements.php:1589
+#: includes/class-achievements.php:1593
 msgid "Read on 14 March"
 msgstr "Lu un 14 mars"
 
-#: includes/class-achievements.php:1590
+#: includes/class-achievements.php:1594
 msgid "New Year's resolution"
 msgstr "Bonne résolution"
 
-#: includes/class-achievements.php:1590
+#: includes/class-achievements.php:1594
 msgid "Read on 1 January"
 msgstr "Lu un 1er janvier"
 
-#: includes/class-achievements.php:1591
+#: includes/class-achievements.php:1595
 msgid "Last of the year"
 msgstr "Dernier de l’année"
 
-#: includes/class-achievements.php:1591
+#: includes/class-achievements.php:1595
 msgid "Read on 31 December"
 msgstr "Lu un 31 décembre"
 
-#: includes/class-achievements.php:1594
+#: includes/class-achievements.php:1598
 msgid "Friday the 13th"
 msgstr "Vendredi 13"
 
-#: includes/class-achievements.php:1595
+#: includes/class-achievements.php:1599
 msgid "Read on a Friday the 13th"
 msgstr "Lu un vendredi 13"
 
-#: includes/class-achievements.php:1600
+#: includes/class-achievements.php:1604
 msgid "Palindrome date"
 msgstr "Date palindrome"
 
-#: includes/class-achievements.php:1601
+#: includes/class-achievements.php:1605
 msgid "Read on a date that reads the same backwards"
 msgstr "Lu un jour dont la date se lit dans les deux sens"
 
-#: includes/class-achievements.php:1606
+#: includes/class-achievements.php:1610
 msgid "Love at first sight"
 msgstr "Coup de foudre"
 
-#: includes/class-achievements.php:1607
+#: includes/class-achievements.php:1611
 msgid "Added and read the same day"
 msgstr "Ajouté et lu le même jour"
 
-#: includes/class-achievements.php:1612
+#: includes/class-achievements.php:1616
 msgid "Brick"
 msgstr "Pavé"
 
 #. translators: %s: number of pages.
-#: includes/class-achievements.php:1614
+#: includes/class-achievements.php:1618
 #, php-format
 msgid "A book of %s pages or more"
 msgstr "Un livre de %s pages ou plus"
 
-#: includes/class-achievements.php:1619
+#: includes/class-achievements.php:1623
 msgid "The one that got away"
 msgstr "Celui qui est parti"
 
 #. translators: %s: rating, out of 10.
-#: includes/class-achievements.php:1621
+#: includes/class-achievements.php:1625
 #, php-format
 msgid "Not kept, rated %s or more"
 msgstr "De passage, noté %s ou plus"
 
-#: includes/class-achievements.php:1626
+#: includes/class-achievements.php:1630
 msgid "Mouthful"
 msgstr "Titre à rallonge"
 
 #. translators: %s: number of characters.
-#: includes/class-achievements.php:1628
+#: includes/class-achievements.php:1632
 #, php-format
 msgid "A title of %s characters or more"
 msgstr "Un titre de %s caractères ou plus"
 
 #. translators: %s: number of books read the same day.
-#: includes/class-achievements.php:1668
+#: includes/class-achievements.php:1672
 msgid "Marathon"
 msgstr "Marathon"
 
 #. translators: %s: number of books read the same day.
-#: includes/class-achievements.php:1668
+#: includes/class-achievements.php:1672
 #, php-format
 msgid "%s books read the same day"
 msgstr "%s livres lus le même jour"
 
-#: includes/class-achievements.php:1697
+#: includes/class-achievements.php:1701
 msgid "Seven days a week"
 msgstr "Sept jours sur sept"
 
 #. translators: %s: number of days.
-#: includes/class-achievements.php:1700
+#: includes/class-achievements.php:1704
 #, php-format
 msgid "A book finished every day for %s days"
 msgstr "Un livre terminé chaque jour pendant %s jours"
 
-#: includes/class-achievements.php:1739
+#: includes/class-achievements.php:1743
 msgid "Hat-trick"
 msgstr "Coup du chapeau"
 
-#: includes/class-achievements.php:1739
+#: includes/class-achievements.php:1743
 msgid "Three books rated 10 in a row"
 msgstr "Trois 10/10 d’affilée"
 
-#: includes/class-achievements.php:1776
+#: includes/class-achievements.php:1780
 msgid "Namesakes"
 msgstr "Homonymes"
 
-#: includes/class-achievements.php:1776
+#: includes/class-achievements.php:1780
 msgid "The same title, different authors"
 msgstr "Même titre, signatures différentes"
 
-#: includes/class-achievements.php:1806
+#: includes/class-achievements.php:1810
 msgid "Back to the start"
 msgstr "Retour aux sources"
 
-#: includes/class-achievements.php:1806
+#: includes/class-achievements.php:1810
 msgid "Volume 1 read after a later volume"
 msgstr "Tome 1 lu après un tome suivant"
 
@@ -3092,123 +3092,123 @@ msgstr ""
 "Pour un magazine, tel que la BnF le donne : quatre chiffres, un tiret, trois "
 "chiffres et un chiffre de contrôle ou X, comme 1168-9188."
 
-#: includes/class-taxonomies.php:545
+#: includes/class-taxonomies.php:570
 msgctxt "library languages general name"
 msgid "Languages"
 msgstr "Langues"
 
-#: includes/class-taxonomies.php:546
+#: includes/class-taxonomies.php:571
 msgctxt "library languages singular name"
 msgid "Language"
 msgstr "Langue"
 
-#: includes/class-taxonomies.php:547
+#: includes/class-taxonomies.php:572
 msgctxt "library languages of a book"
 msgid "Original languages"
 msgstr "Langues d’origine"
 
-#: includes/class-taxonomies.php:548
+#: includes/class-taxonomies.php:573
 msgid "Search Languages"
 msgstr "Rechercher des langues"
 
-#: includes/class-taxonomies.php:549
+#: includes/class-taxonomies.php:574
 msgid "All Languages"
 msgstr "Toutes les langues"
 
-#: includes/class-taxonomies.php:550
+#: includes/class-taxonomies.php:575
 msgid "Edit Language"
 msgstr "Modifier la langue"
 
-#: includes/class-taxonomies.php:551
+#: includes/class-taxonomies.php:576
 msgid "View Language"
 msgstr "Voir la langue"
 
-#: includes/class-taxonomies.php:552
+#: includes/class-taxonomies.php:577
 msgid "Update Language"
 msgstr "Mettre à jour la langue"
 
-#: includes/class-taxonomies.php:553
+#: includes/class-taxonomies.php:578
 msgid "Add New Language"
 msgstr "Ajouter une langue"
 
-#: includes/class-taxonomies.php:554
+#: includes/class-taxonomies.php:579
 msgid "New Language Name"
 msgstr "Nom de la nouvelle langue"
 
-#: includes/class-taxonomies.php:555
+#: includes/class-taxonomies.php:580
 msgid "No languages found."
 msgstr "Aucune langue trouvée."
 
-#: includes/class-taxonomies.php:556
+#: includes/class-taxonomies.php:581
 msgid "No languages"
 msgstr "Aucune langue"
 
-#: includes/class-taxonomies.php:557
+#: includes/class-taxonomies.php:582
 msgid "Languages list navigation"
 msgstr "Navigation de la liste des langues"
 
-#: includes/class-taxonomies.php:558
+#: includes/class-taxonomies.php:583
 msgid "Languages list"
 msgstr "Liste des langues"
 
-#: includes/class-taxonomies.php:559
+#: includes/class-taxonomies.php:584
 msgid "&larr; Back to Languages"
 msgstr "&larr; Retour aux langues"
 
-#: includes/class-taxonomies.php:591
+#: includes/class-taxonomies.php:616
 msgctxt "library forms singular name"
 msgid "Form"
 msgstr "Forme"
 
-#: includes/class-taxonomies.php:592
+#: includes/class-taxonomies.php:617
 msgid "Search Forms"
 msgstr "Rechercher des formes"
 
-#: includes/class-taxonomies.php:593
+#: includes/class-taxonomies.php:618
 msgid "All Forms"
 msgstr "Toutes les formes"
 
-#: includes/class-taxonomies.php:594
+#: includes/class-taxonomies.php:619
 msgid "Edit Form"
 msgstr "Modifier la forme"
 
-#: includes/class-taxonomies.php:595
+#: includes/class-taxonomies.php:620
 msgid "View Form"
 msgstr "Voir la forme"
 
-#: includes/class-taxonomies.php:596
+#: includes/class-taxonomies.php:621
 msgid "Update Form"
 msgstr "Mettre à jour la forme"
 
-#: includes/class-taxonomies.php:597
+#: includes/class-taxonomies.php:622
 msgid "Add New Form"
 msgstr "Ajouter une forme"
 
-#: includes/class-taxonomies.php:598
+#: includes/class-taxonomies.php:623
 msgid "New Form Name"
 msgstr "Nom de la nouvelle forme"
 
-#: includes/class-taxonomies.php:599
+#: includes/class-taxonomies.php:624
 msgid "No forms found."
 msgstr "Aucune forme trouvée."
 
-#: includes/class-taxonomies.php:600
+#: includes/class-taxonomies.php:625
 msgid "No forms"
 msgstr "Aucune forme"
 
-#: includes/class-taxonomies.php:601
+#: includes/class-taxonomies.php:626
 msgid "Forms list navigation"
 msgstr "Navigation de la liste des formes"
 
-#: includes/class-taxonomies.php:602
+#: includes/class-taxonomies.php:627
 msgid "Forms list"
 msgstr "Liste des formes"
 
-#: includes/class-taxonomies.php:603
+#: includes/class-taxonomies.php:628
 msgid "&larr; Back to Forms"
 msgstr "&larr; Retour aux formes"
 
-#: includes/class-taxonomies.php:631
+#: includes/class-taxonomies.php:656
 msgid ""
 "How the achievements of this form name its books read, in the plural, such "
 "as “novels read” or “comics read”. Without it, they say “books read”."
@@ -3218,13 +3218,13 @@ msgstr ""
 "lus »."
 
 #. translators: 1: code typed for a language, e.g. fra; 2: its code in the library, e.g. fr.
-#: includes/class-taxonomies.php:679
+#: includes/class-taxonomies.php:704
 #, php-format
 msgid "The library writes %1$s as %2$s."
 msgstr "%1$s s’écrit %2$s dans la bibliothèque."
 
 #. translators: %s: name or slug typed for a language, e.g. Norvégien.
-#: includes/class-taxonomies.php:684
+#: includes/class-taxonomies.php:709
 #, php-format
 msgid ""
 "%s is neither the name of a language nor its ISO 639 code, such as Norwegian "
@@ -3233,7 +3233,7 @@ msgstr ""
 "%s n’est ni le nom d’une langue ni son code ISO 639, comme norvégien ou no."
 
 #. translators: %s: name of a language, e.g. Norvégien.
-#: includes/class-taxonomies.php:693
+#: includes/class-taxonomies.php:718
 #, php-format
 msgid "%s is already among the languages."
 msgstr "%s figure déjà parmi les langues."
