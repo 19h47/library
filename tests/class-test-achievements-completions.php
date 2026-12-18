@@ -11,6 +11,7 @@ use Library\Achievement_Family;
 use Library\Achievement_Kind;
 use Library\Achievements;
 use Library\Books;
+use Library\Taxonomies;
 use ReflectionProperty;
 use WP_REST_Request;
 
@@ -468,6 +469,23 @@ class Test_Achievements_Completions extends TestCase {
 		$this->assertCount( 1, $series );
 		$this->assertSame( '3 series finished', $series[0]['title'] );
 		$this->assertSame( '2024-04-01', $series[0]['date'] );
+	}
+
+	/**
+	 * A magazine, a series with an ISSN, is not a set to finish: its issues read count for no completion, nor do the ones
+	 * of its special issues, a series of it.
+	 *
+	 * @return void
+	 */
+	public function test_a_magazine_has_no_completion(): void {
+		$this->add_reads( array( '2024-01-01', '2024-02-01' ), array( 'series' => 'White Dwarf' ) );
+		$this->add_reads( array( '2024-03-01', '2024-04-01' ), array( 'series' => 'White Dwarf, Special issues' ) );
+		update_term_meta( Taxonomies::get_path_id( 'library_series', 'White Dwarf' ), 'library_issn', '1168-9188' );
+		$this->add_book( array( 'series' => 'White Dwarf' ) );
+
+		$this->assertArrayNotHasKey( 'series', $this->get_earned() );
+		$this->assertArrayNotHasKey( 'series', $this->get_close() );
+		$this->assertNull( new Achievements()->get_completion( 'series', Taxonomies::get_path_id( 'library_series', 'White Dwarf' ) ) );
 	}
 
 	/**

@@ -514,18 +514,22 @@ class Achievements {
 	 * read, which is not finished without it, but a book wished does not undo the work of an author or a collection, open
 	 * sets of which the reader has what they have.
 	 *
+	 * An issue of a magazine, a series with an ISSN, or one of its series such as its special issues, counts for none: a
+	 * magazine runs on, the reader keeps the issues they want, it is not a set to finish.
+	 *
 	 * @param array<int,Book> $books All the books.
 	 * @return array<string,Completion_Group>
 	 */
 	private static function get_completion_groups( array $books ): array {
-		$groups = array(
+		$groups    = array(
 			'series'     => array(),
 			'author'     => array(),
 			'collection' => array(),
 		);
+		$magazines = Taxonomies::get_magazine_ids();
 
 		foreach ( $books as $book ) {
-			foreach ( $book->series_ids as $series_id ) {
+			foreach ( array_intersect( $book->series_ids, $magazines ) ? array() : $book->series_ids as $series_id ) {
 				$groups['series'][ $series_id ][] = $book;
 			}
 
