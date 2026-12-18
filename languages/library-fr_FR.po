@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T18:00:19+00:00\n"
+"POT-Creation-Date: 2026-12-18T17:26:17+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -818,7 +818,7 @@ msgstr "Dernières lectures"
 #: app/partials/library-app.php:168 app/partials/library-app.php:245
 #: app/js/bricks/library-api.js:274 app/js/bricks/library-book.js:40
 #: app/js/bricks/library-recap.js:262 app/js/components/filters-sheet.js:82
-#: app/js/lib/behaviors.js:33
+#: app/js/lib/behaviors.js:63
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -3487,7 +3487,7 @@ msgstr "Sauf %s"
 msgid "The request failed: try again later."
 msgstr "La requête a échoué : réessayez plus tard."
 
-#: app/js/lib/behaviors.js:45 app/js/lib/store.js:1152
+#: app/js/lib/behaviors.js:75 app/js/lib/store.js:1152
 msgid "No book found."
 msgstr "Aucun livre trouvé."
 
