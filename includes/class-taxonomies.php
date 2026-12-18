@@ -357,6 +357,31 @@ class Taxonomies {
 	}
 
 	/**
+	 * The term IDs of the magazines: the series with an ISSN.
+	 *
+	 * @return int[]
+	 */
+	public static function get_magazine_ids(): array {
+		$term_ids = get_terms(
+			array(
+				'taxonomy'   => 'library_series',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The meta of a handful of series.
+				'meta_query' => array(
+					array(
+						'key'     => 'library_issn',
+						'value'   => '',
+						'compare' => '!=',
+					),
+				),
+			)
+		);
+
+		return is_array( $term_ids ) ? array_map( 'intval', $term_ids ) : array();
+	}
+
+	/**
 	 * The series of a book, the narrowest one, or null.
 	 *
 	 * @param int $book_id Book ID.
