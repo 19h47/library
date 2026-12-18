@@ -52,7 +52,7 @@ Markup::render_tag(
 	Markup::render_tag(
 		Markup::get_select( $days ),
 		array(
-			'class'      => 'library-input',
+			'class'      => 'app-field library-input',
 			'aria-label' => __( 'Day', 'library' ),
 			'data-part'  => 'day',
 		)
@@ -60,13 +60,13 @@ Markup::render_tag(
 	Markup::render_tag(
 		Markup::get_select( $months ),
 		array(
-			'class'      => 'library-input',
+			'class'      => 'app-field library-input',
 			'aria-label' => __( 'Month', 'library' ),
 			'data-part'  => 'month',
 		)
 	);
 	?>
-	<input class="library-input" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" size="5" autocomplete="off" placeholder="<?php esc_attr_e( 'Year', 'library' ); ?>" aria-label="<?php esc_attr_e( 'Year', 'library' ); ?>" data-part="year">
+	<input class="app-field library-input" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" size="5" autocomplete="off" placeholder="<?php esc_attr_e( 'Year', 'library' ); ?>" aria-label="<?php esc_attr_e( 'Year', 'library' ); ?>" data-part="year">
 	<?php if ( '' !== $args['description'] ) : ?>
 		<small id="<?php echo esc_attr( $description_id ); ?>"><?php echo esc_html( $args['description'] ); ?></small>
 	<?php endif; ?>

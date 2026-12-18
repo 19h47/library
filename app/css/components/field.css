@@ -18,29 +18,13 @@
 		margin-bottom: var(--app-space-xs);
 	}
 
-	/* The control of a field of a form, an input, a select or a textarea, such as a read date or the title of a book; a checkbox is the one of its pill */
+	/*
+	 * The control of a field of a form, an input, a select or a textarea, such as a read date or the title of a book: the
+	 * box of the base, .app-field, its height and its padding, a select its chevron; here its states. A checkbox is the
+	 * one of its pill.
+	 */
 	.library-input {
-		/* As a pill or the search, in em of its text */
-		--library-field-padding-inline: 1em;
-		--app-select-padding-inline: var(--library-field-padding-inline);
-
 		min-width: 0;
-		padding-inline-start: var(--library-field-padding-inline);
-		border: 1px solid var(--app-line-soft);
-		border-radius: var(--app-radius-m);
-		background-color: transparent;
-		color: inherit;
-		font: inherit;
-
-		/* A field of one line is as high as a control, its text centered in it, as the search */
-		&:not(textarea) {
-			block-size: var(--app-control-size);
-		}
-
-		/* A field of text ends with its padding; a select, with its chevron after it */
-		&:not(select) {
-			padding-inline-end: var(--library-field-padding-inline);
-		}
 
 		/* Pointed at, its border is firmer; in error, it takes the color of an error, its message under it; out of use, it fades */
 		&:hover:not(:disabled, [aria-invalid="true"]) {
@@ -68,6 +52,7 @@
 	 * only, as wide as their place
 	 */
 	textarea.library-input {
+		block-size: auto;
 		min-block-size: 4lh;
 		padding-block: calc(1em / sqrt(var(--app-phi)));
 		field-sizing: content;

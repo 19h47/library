@@ -238,12 +238,12 @@ $sizes = array(
 			<figure>
 				<figcaption>
 					<h4 class="library-styleguide__name"><code>.library-input</code></h4>
-					<p>The control of a field, which each one carries, as a pill its class: an input, a select and a textarea, as high as a control but the textarea</p>
+					<p>The control of a field, which each one carries, as a pill its class: the box of the base, <code>.app-field</code>, then its states, <code>.library-input</code>; an input, a select and a textarea, as high as a control but the textarea</p>
 				</figcaption>
 				<div class="library-styleguide__frame library-form">
-					<input class="library-input" aria-label="An input" value="An input">
-					<select class="library-input" aria-label="A select"><option>A select</option></select>
-					<textarea class="library-input" aria-label="A textarea">A textarea</textarea>
+					<input class="app-field library-input" aria-label="An input" value="An input">
+					<select class="app-field library-input" aria-label="A select"><option>A select</option></select>
+					<textarea class="app-field library-input" aria-label="A textarea">A textarea</textarea>
 				</div>
 			</figure>
 			<figure>

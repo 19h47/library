@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Library\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/library\n"
-"POT-Creation-Date: 2026-12-17T16:42:05+00:00\n"
+"POT-Creation-Date: 2026-12-17T18:00:19+00:00\n"
 "PO-Revision-Date: 2026-03-06 10:50+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -87,13 +87,15 @@ msgstr "Date de lecture"
 msgid "Read: %s"
 msgstr "Lu : %s"
 
-#: admin/class-books-list.php:160 app/components/reading-row.php:31
+#: admin/class-books-list.php:156 app/components/reading-row.php:31
+#: admin/js/library-admin-read.js:50
 msgid "Unknown date"
 msgstr "Date inconnue"
 
 #. translators: %s: number of readings of a book.
 #. translators: %s: number of readings.
-#: admin/class-books-list.php:164 app/js/lib/format.js:61
+#: admin/class-books-list.php:162 admin/js/library-admin-read.js:53
+#: app/js/lib/format.js:61
 #, php-format
 msgid "%s reading"
 msgid_plural "%s readings"
@@ -101,35 +103,36 @@ msgstr[0] "%s lecture"
 msgstr[1] "%s lectures"
 
 #. translators: %s: rating out of 10, e.g. 7.5/10.
-#: admin/class-books-list.php:179
+#: admin/class-books-list.php:180
 #, php-format
 msgid "Rated %s"
 msgstr "Noté %s"
 
-#: admin/class-books-list.php:324
+#: admin/class-books-list.php:326
 msgid "Table ordered by edition date."
 msgstr "Tableau trié par date d’édition."
 
-#: admin/class-books-list.php:325
+#: admin/class-books-list.php:327
 msgid "Table ordered by printed date."
 msgstr "Tableau trié par date d’impression."
 
-#: admin/class-books-list.php:326
+#: admin/class-books-list.php:328
 msgid "Table ordered by rating."
 msgstr "Tableau trié par note."
 
-#: admin/class-books-list.php:417 admin/class-metaboxes.php:217
+#: admin/class-books-list.php:419 admin/class-metaboxes.php:217
 #: app/partials/library-app.php:192
 msgid "My shelves"
 msgstr "Mes étagères"
 
 #. translators: %s: reading percentage.
-#: admin/class-books-list.php:448 app/js/bricks/library-progress.js:18
+#: admin/class-books-list.php:450 admin/js/library-admin-read.js:67
+#: app/js/bricks/library-progress.js:18
 #, php-format
 msgid "%s%% read"
 msgstr "%s %% lu"
 
-#: admin/class-books-list.php:452
+#: admin/class-books-list.php:454
 msgid "Loading percent read..."
 msgstr "Chargement du pourcentage lu…"
 
@@ -3239,7 +3242,7 @@ msgstr "%s figure déjà parmi les langues."
 msgid "Could not rename the update folder."
 msgstr "Impossible de renommer le dossier de mise à jour."
 
-#: admin/js/library-admin-read.js:72
+#: admin/js/library-admin-read.js:108
 msgid "The reading could not be saved."
 msgstr "La lecture n’a pas pu être enregistrée."
 
