@@ -801,16 +801,18 @@ class Taxonomies {
 		foreach ( $names as $name ) {
 			$term = '' !== sanitize_title( $name ) ? $this->require_language_code( trim( $name ), 'library_language', array() ) : $name;
 
-			if ( is_wp_error( $term ) ) {
-				$response = new WP_Ajax_Response(
-					array(
-						'what' => 'library_language',
-						'data' => $term,
-					)
-				);
-
-				$response->send();
+			if ( ! is_wp_error( $term ) ) {
+				continue;
 			}
+
+			$response = new WP_Ajax_Response(
+				array(
+					'what' => 'library_language',
+					'data' => $term,
+				)
+			);
+
+			$response->send();
 		}
 	}
 

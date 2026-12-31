@@ -656,18 +656,15 @@ class Reading_Idea {
 	 */
 	private static function get_opposite_ideas( array $latest_reads, array $to_read, callable $has_trait, string $all_reason, string $none_reason ): array {
 		$with_trait = count( array_filter( $latest_reads, $has_trait ) );
+		$all_have   = count( $latest_reads ) === $with_trait;
 
-		if ( count( $latest_reads ) === $with_trait ) {
-			$wanted = false;
-			$reason = $all_reason;
-		} elseif ( 0 === $with_trait ) {
-			$wanted = true;
-			$reason = $none_reason;
-		} else {
+		if ( ! $all_have && 0 !== $with_trait ) {
 			return array();
 		}
 
-		$ideas = array();
+		$wanted = ! $all_have;
+		$reason = $all_have ? $all_reason : $none_reason;
+		$ideas  = array();
 
 		foreach ( $to_read as $book ) {
 			if ( $has_trait( $book ) === $wanted ) {

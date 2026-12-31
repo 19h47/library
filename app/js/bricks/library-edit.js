@@ -35,11 +35,13 @@ import { urlOf } from 'library-app/router';
  * @param {number} id The book, 0 for none.
  */
 function openBook( id ) {
-	if ( id ) {
-		navigation
-			.navigate( urlOf( { view: 'book', id } ) )
-			.finished.finally( () => store.closeEdit() );
+	if ( ! id ) {
+		return;
 	}
+
+	navigation
+		.navigate( urlOf( { view: 'book', id } ) )
+		.finished.finally( () => store.closeEdit() );
 }
 
 // Compares names whatever their case and accents.
